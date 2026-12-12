@@ -53,8 +53,14 @@
   }
   .controls {
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
     align-items: center;
+  }
+  .btn.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--accent);
+    color: var(--accent);
   }
   .btn {
     background: var(--panel-alt);
@@ -304,7 +310,9 @@
     <p>RAG retrieves what you already know to ask for. SubQ Savant 1.4 (4M context) reveals what was left out.</p>
   </div>
   <div class="controls">
-    <label class="btn" for="fileInput">Load demo_bundle.json</label>
+    <button class="btn active" id="tabLive" type="button">Live Dec 2026 (News + Law)</button>
+    <button class="btn" id="tabHist" type="button">2.35M Historical Archive</button>
+    <label class="btn" for="fileInput">Load JSON...</label>
     <input type="file" id="fileInput" accept=".json" />
   </div>
 </header>
@@ -535,12 +543,24 @@ fileInput.addEventListener("change", e => {
   reader.readAsText(file);
 });
 
-fetch("./demo_bundle.json")
-  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-  .then(render)
-  .catch(() => {
-    app.innerHTML = `<div class="empty-banner">Could not auto-fetch <code>./demo_bundle.json</code> (if opened via <code>file://</code>, click <b>Load demo_bundle.json</b> above or run <code>python3 -m http.server 8090</code> in <code>viewer/</code>).</div>`;
-  });
+const tabLive = document.getElementById("tabLive");
+const tabHist = document.getElementById("tabHist");
+
+function loadBundle(url, activeBtn) {
+  [tabLive, tabHist].forEach(b => b.classList.remove("active"));
+  if (activeBtn) activeBtn.classList.add("active");
+  fetch(url)
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(render)
+    .catch(() => {
+      app.innerHTML = `<div class="empty-banner">Could not auto-fetch <code>${esc(url)}</code> (if opened via <code>file://</code>, click <b>Load JSON...</b> above or run <code>python3 -m http.server 8090</code> in <code>viewer/</code>).</div>`;
+    });
+}
+
+tabLive.addEventListener("click", () => loadBundle("./live_dec2026_bundle.json", tabLive));
+tabHist.addEventListener("click", () => loadBundle("./demo_bundle.json", tabHist));
+
+loadBundle("./live_dec2026_bundle.json", tabLive);
 </script>
 </body>
 </html>

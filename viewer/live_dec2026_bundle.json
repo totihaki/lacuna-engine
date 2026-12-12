@@ -1,0 +1,949 @@
+{
+  "mission": "Mission 1: Live Dec 2026 Multi-Ecosystem News & Primary Regulatory Synthesis",
+  "batch_id": "mission1_live_1797065588",
+  "doc_count": 333,
+  "total_chars": 871803,
+  "telemetry": [
+    {
+      "pass_name": "mission1_live_dec2026_pass1_entities",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 194504,
+      "cached_tokens": 0,
+      "completion_tokens": 5734,
+      "reasoning_tokens": 3580,
+      "ttft_ms": 5828,
+      "elapsed_ms": 69943
+    },
+    {
+      "pass_name": "mission1_live_dec2026_pass2_patterns",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 194503,
+      "cached_tokens": 194304,
+      "completion_tokens": 5893,
+      "reasoning_tokens": 4671,
+      "ttft_ms": 3023,
+      "elapsed_ms": 75905
+    },
+    {
+      "pass_name": "mission1_live_dec2026_pass3_collisions",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 194488,
+      "cached_tokens": 194304,
+      "completion_tokens": 9306,
+      "reasoning_tokens": 7946,
+      "ttft_ms": 4637,
+      "elapsed_ms": 126255
+    }
+  ],
+  "firewall_report": {
+    "batch_id": "mission1_live_1797065588",
+    "accepted_entities": 24,
+    "accepted_mentions": 68,
+    "rejected_mentions": 0,
+    "accepted_frames": 12,
+    "rejected_frame_edges": 0,
+    "accepted_omissions": 11,
+    "rejected_omissions": 0
+  },
+  "surrealmx_db": "mimir/live_awareness",
+  "surrealmx_counts": {
+    "document": 333,
+    "synthesis_batch": 1,
+    "entity": 24,
+    "mentions": 68,
+    "frame_pattern": 12,
+    "propagates_frame": 62,
+    "omits_fact": 11
+  },
+  "pass1": {
+    "entities": [
+      {
+        "slug": "united_states_federal_reserve",
+        "canonical_name": "United States Federal Reserve",
+        "entity_type": "think_tank",
+        "aliases": [
+          "Fed",
+          "Federal Reserve"
+        ]
+      },
+      {
+        "slug": "donald_trump",
+        "canonical_name": "Donald Trump",
+        "entity_type": "person",
+        "aliases": [
+          "Trump",
+          "President Donald Trump"
+        ]
+      },
+      {
+        "slug": "nvidia",
+        "canonical_name": "Nvidia",
+        "entity_type": "person",
+        "aliases": [
+          "NVIDIA"
+        ]
+      },
+      {
+        "slug": "jensen_huang",
+        "canonical_name": "Jensen Huang",
+        "entity_type": "person",
+        "aliases": [
+          "Huang",
+          "Jensen Huang"
+        ]
+      },
+      {
+        "slug": "anthropic",
+        "canonical_name": "Anthropic",
+        "entity_type": "person",
+        "aliases": [
+          "Anthropic PBC"
+        ]
+      },
+      {
+        "slug": "european_commission",
+        "canonical_name": "European Commission",
+        "entity_type": "person",
+        "aliases": [
+          "EC",
+          "European Commission"
+        ]
+      },
+      {
+        "slug": "ursula_von_der_leyen",
+        "canonical_name": "Ursula von der Leyen",
+        "entity_type": "person",
+        "aliases": [
+          "von der Leyen"
+        ]
+      },
+      {
+        "slug": "alternative_for_germany",
+        "canonical_name": "Alternative for Germany",
+        "entity_type": "person",
+        "aliases": [
+          "AfD",
+          "Alternative für Deutschland",
+          "Alternative for Germany"
+        ]
+      },
+      {
+        "slug": "ulrich_siegmund",
+        "canonical_name": "Ulrich Siegmund",
+        "entity_type": "person",
+        "aliases": [
+          "Siegmund"
+        ]
+      },
+      {
+        "slug": "friedrich_merz",
+        "canonical_name": "Friedrich Merz",
+        "entity_type": "person",
+        "aliases": [
+          "Merz"
+        ]
+      },
+      {
+        "slug": "gadi_eisenkot",
+        "canonical_name": "Gadi Eisenkot",
+        "entity_type": "person",
+        "aliases": [
+          "Eisenkot"
+        ]
+      },
+      {
+        "slug": "benjamin_netanyahu",
+        "canonical_name": "Benjamin Netanyahu",
+        "entity_type": "person",
+        "aliases": [
+          "Netanyahu"
+        ]
+      },
+      {
+        "slug": "hamas",
+        "canonical_name": "Hamas",
+        "entity_type": "person",
+        "aliases": [
+          "Islamic Resistance Movement"
+        ]
+      },
+      {
+        "slug": "united_nations",
+        "canonical_name": "United Nations",
+        "entity_type": "person",
+        "aliases": [
+          "UN",
+          "United Nations General Assembly"
+        ]
+      },
+      {
+        "slug": "united_arab_emirates",
+        "canonical_name": "United Arab Emirates",
+        "entity_type": "person",
+        "aliases": [
+          "UAE",
+          "Emirates"
+        ]
+      },
+      {
+        "slug": "ryanair",
+        "canonical_name": "Ryanair",
+        "entity_type": "person",
+        "aliases": [
+          "Ryanair Holdings"
+        ]
+      },
+      {
+        "slug": "apexx",
+        "canonical_name": "Apexx",
+        "entity_type": "person",
+        "aliases": [
+          "APEXX"
+        ]
+      },
+      {
+        "slug": "bank_of_england",
+        "canonical_name": "Bank of England",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "ofcom",
+        "canonical_name": "Ofcom",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "international_energy_agency",
+        "canonical_name": "International Energy Agency",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "european_central_bank",
+        "canonical_name": "European Central Bank",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "uk_home_office",
+        "canonical_name": "UK Home Office",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "eritrea",
+        "canonical_name": "Eritrea",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "shabana_mahmood",
+        "canonical_name": "Shabana Mahmood",
+        "entity_type": "person",
+        "aliases": []
+      }
+    ],
+    "mentions": [
+      {
+        "doc_id": "L0003",
+        "entity_slug": "united_states_federal_reserve",
+        "canonical_name": "United States Federal Reserve",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0004",
+        "entity_slug": "united_states_federal_reserve",
+        "canonical_name": "United States Federal Reserve",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0026",
+        "entity_slug": "united_states_federal_reserve",
+        "canonical_name": "United States Federal Reserve",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0217",
+        "entity_slug": "united_states_federal_reserve",
+        "canonical_name": "United States Federal Reserve",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0003",
+        "entity_slug": "donald_trump",
+        "canonical_name": "Donald Trump",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0208",
+        "entity_slug": "donald_trump",
+        "canonical_name": "Donald Trump",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0262",
+        "entity_slug": "donald_trump",
+        "canonical_name": "Donald Trump",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0327",
+        "entity_slug": "donald_trump",
+        "canonical_name": "Donald Trump",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0016",
+        "entity_slug": "nvidia",
+        "canonical_name": "Nvidia",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0207",
+        "entity_slug": "nvidia",
+        "canonical_name": "Nvidia",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0265",
+        "entity_slug": "nvidia",
+        "canonical_name": "Nvidia",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0016",
+        "entity_slug": "jensen_huang",
+        "canonical_name": "Jensen Huang",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0207",
+        "entity_slug": "jensen_huang",
+        "canonical_name": "Jensen Huang",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0265",
+        "entity_slug": "jensen_huang",
+        "canonical_name": "Jensen Huang",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0011",
+        "entity_slug": "anthropic",
+        "canonical_name": "Anthropic",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0186",
+        "entity_slug": "anthropic",
+        "canonical_name": "Anthropic",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0185",
+        "entity_slug": "european_commission",
+        "canonical_name": "European Commission",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0206",
+        "entity_slug": "european_commission",
+        "canonical_name": "European Commission",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0236",
+        "entity_slug": "european_commission",
+        "canonical_name": "European Commission",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0185",
+        "entity_slug": "ursula_von_der_leyen",
+        "canonical_name": "Ursula von der Leyen",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0236",
+        "entity_slug": "ursula_von_der_leyen",
+        "canonical_name": "Ursula von der Leyen",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0028",
+        "entity_slug": "alternative_for_germany",
+        "canonical_name": "Alternative for Germany",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0227",
+        "entity_slug": "alternative_for_germany",
+        "canonical_name": "Alternative for Germany",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0245",
+        "entity_slug": "alternative_for_germany",
+        "canonical_name": "Alternative for Germany",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0332",
+        "entity_slug": "alternative_for_germany",
+        "canonical_name": "Alternative for Germany",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0227",
+        "entity_slug": "ulrich_siegmund",
+        "canonical_name": "Ulrich Siegmund",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0245",
+        "entity_slug": "ulrich_siegmund",
+        "canonical_name": "Ulrich Siegmund",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0332",
+        "entity_slug": "ulrich_siegmund",
+        "canonical_name": "Ulrich Siegmund",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0227",
+        "entity_slug": "friedrich_merz",
+        "canonical_name": "Friedrich Merz",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0245",
+        "entity_slug": "friedrich_merz",
+        "canonical_name": "Friedrich Merz",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0332",
+        "entity_slug": "friedrich_merz",
+        "canonical_name": "Friedrich Merz",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0097",
+        "entity_slug": "gadi_eisenkot",
+        "canonical_name": "Gadi Eisenkot",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0208",
+        "entity_slug": "gadi_eisenkot",
+        "canonical_name": "Gadi Eisenkot",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0248",
+        "entity_slug": "gadi_eisenkot",
+        "canonical_name": "Gadi Eisenkot",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0097",
+        "entity_slug": "benjamin_netanyahu",
+        "canonical_name": "Benjamin Netanyahu",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0208",
+        "entity_slug": "benjamin_netanyahu",
+        "canonical_name": "Benjamin Netanyahu",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0248",
+        "entity_slug": "benjamin_netanyahu",
+        "canonical_name": "Benjamin Netanyahu",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0208",
+        "entity_slug": "hamas",
+        "canonical_name": "Hamas",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0218",
+        "entity_slug": "hamas",
+        "canonical_name": "Hamas",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0011",
+        "entity_slug": "united_nations",
+        "canonical_name": "United Nations",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0256",
+        "entity_slug": "united_nations",
+        "canonical_name": "United Nations",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0304",
+        "entity_slug": "united_nations",
+        "canonical_name": "United Nations",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0011",
+        "entity_slug": "united_arab_emirates",
+        "canonical_name": "United Arab Emirates",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0024",
+        "entity_slug": "united_arab_emirates",
+        "canonical_name": "United Arab Emirates",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0220",
+        "entity_slug": "united_arab_emirates",
+        "canonical_name": "United Arab Emirates",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0287",
+        "entity_slug": "ryanair",
+        "canonical_name": "Ryanair",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0296",
+        "entity_slug": "ryanair",
+        "canonical_name": "Ryanair",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0324",
+        "entity_slug": "ryanair",
+        "canonical_name": "Ryanair",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0287",
+        "entity_slug": "apexx",
+        "canonical_name": "Apexx",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0296",
+        "entity_slug": "apexx",
+        "canonical_name": "Apexx",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0324",
+        "entity_slug": "apexx",
+        "canonical_name": "Apexx",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0203",
+        "entity_slug": "bank_of_england",
+        "canonical_name": "Bank of England",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0217",
+        "entity_slug": "bank_of_england",
+        "canonical_name": "Bank of England",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0013",
+        "entity_slug": "ofcom",
+        "canonical_name": "Ofcom",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0022",
+        "entity_slug": "ofcom",
+        "canonical_name": "Ofcom",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0217",
+        "entity_slug": "international_energy_agency",
+        "canonical_name": "International Energy Agency",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0203",
+        "entity_slug": "international_energy_agency",
+        "canonical_name": "International Energy Agency",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0001",
+        "entity_slug": "european_central_bank",
+        "canonical_name": "European Central Bank",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0197",
+        "entity_slug": "european_central_bank",
+        "canonical_name": "European Central Bank",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0064",
+        "entity_slug": "uk_home_office",
+        "canonical_name": "UK Home Office",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0209",
+        "entity_slug": "uk_home_office",
+        "canonical_name": "UK Home Office",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0254",
+        "entity_slug": "uk_home_office",
+        "canonical_name": "UK Home Office",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0064",
+        "entity_slug": "eritrea",
+        "canonical_name": "Eritrea",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0209",
+        "entity_slug": "eritrea",
+        "canonical_name": "Eritrea",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0254",
+        "entity_slug": "eritrea",
+        "canonical_name": "Eritrea",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0064",
+        "entity_slug": "shabana_mahmood",
+        "canonical_name": "Shabana Mahmood",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0209",
+        "entity_slug": "shabana_mahmood",
+        "canonical_name": "Shabana Mahmood",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "L0254",
+        "entity_slug": "shabana_mahmood",
+        "canonical_name": "Shabana Mahmood",
+        "confidence": 0.99
+      }
+    ]
+  },
+  "pass2": {
+    "frames": [
+      {
+        "slug": "mission1_live_1797065588_ai_enabled_cybercrime_wave",
+        "label": "AI-enabled cybercrime wave",
+        "signature_terms": [
+          "AI in the hands of criminal gangs",
+          "AI-driven attacks",
+          "AI-assisted cyberattacks"
+        ],
+        "first_seen_at": "2026-12-11T06:16:00Z",
+        "propagating_doc_ids": [
+          "L0189",
+          "L0212",
+          "L0292",
+          "L0296"
+        ]
+      },
+      {
+        "slug": "mission1_live_1797065588_immigration_system_breaches_and_passport_data_exposure",
+        "label": "Immigration-system breaches and passport-data exposure",
+        "signature_terms": [
+          "immigration systems",
+          "passport data",
+          "security vulnerabilities"
+        ],
+        "first_seen_at": "2026-12-11T09:45:23Z",
+        "propagating_doc_ids": [
+          "L0200",
+          "L0259",
+          "L0283"
+        ]
+      },
+      {
+        "slug": "mission1_live_1797065588_far_right_afd_normalisation_in_germany",
+        "label": "Far-right AfD normalisation in Germany",
+        "signature_terms": [
+          "turning point",
+          "right-wing extremist",
+          "first AfD state premier"
+        ],
+        "first_seen_at": "2026-12-10T15:11:00Z",
+        "propagating_doc_ids": [
+          "L0028",
+          "L0227",
+          "L0245",
+          "L0330",
+          "L0332"
+        ]
+      },
+      {
+        "slug": "mission1_live_1797065588_post_netanyahu_israeli_government_under_eisenkot",
+        "label": "Post-Netanyahu Israeli government under Eisenkot",
+        "signature_terms": [
+          "Eisenkot replaces Netanyahu",
+          "new government",
+          "minority coalition"
+        ],
+        "first_seen_at": "2026-12-10T04:44:44Z",
+        "propagating_doc_ids": [
+          "L0009",
+          "L0012",
+          "L0097",
+          "L0194",
+          "L0208",
+          "L0248",
+          "L0250"
+        ]
+      },
+      {
+        "slug": "mission1_live_1797065588_ukraine_war_deadly_strikes_alongside_trump_mediated_hol",
+        "label": "Ukraine war: deadly strikes alongside Trump-mediated holiday ceasefires",
+        "signature_terms": [
+          "double tap",
+          "holiday ceasefire",
+          "insane, savage"
+        ],
+        "first_seen_at": "2026-12-11T16:40:42Z",
+        "propagating_doc_ids": [
+          "L0229",
+          "L0231",
+          "L0237",
+          "L0262",
+          "L0266",
+          "L0300",
+          "L0312"
+        ]
+      },
+      {
+        "slug": "mission1_live_1797065588_eu_budget_delay_and_ukraine_funding_limbo",
+        "label": "EU budget delay and Ukraine funding limbo",
+        "signature_terms": [
+          "Multiannual Financial Framework",
+          "Ukraine support in limbo",
+          "budget postponement"
+        ],
+        "first_seen_at": "2026-12-10T23:00:00Z",
+        "propagating_doc_ids": [
+          "L0099",
+          "L0185",
+          "L0232",
+          "L0236"
+        ]
+      },
+      {
+        "slug": "mission1_live_1797065588_nvidia_jensen_huang_security_and_chip_export_scandal",
+        "label": "Nvidia/Jensen Huang security and chip-export scandal",
+        "signature_terms": [
+          "chip diversion",
+          "security clearance",
+          "suspected Chinese spy"
+        ],
+        "first_seen_at": "2026-12-10T10:10:25Z",
+        "propagating_doc_ids": [
+          "L0016",
+          "L0207",
+          "L0217",
+          "L0263",
+          "L0265"
+        ]
+      },
+      {
+        "slug": "mission1_live_1797065588_fed_rate_hike_despite_trump_pressure_as_inflation_stays",
+        "label": "Fed rate hike despite Trump pressure as inflation stays above target",
+        "signature_terms": [
+          "independent does not mean isolated",
+          "inflation target",
+          "rate hike"
+        ],
+        "first_seen_at": "2026-12-09T21:02:37Z",
+        "propagating_doc_ids": [
+          "L0003",
+          "L0004",
+          "L0026"
+        ]
+      },
+      {
+        "slug": "mission1_live_1797065588_us_government_shutdown_deadline_and_stopgap_funding",
+        "label": "US government shutdown deadline and stopgap funding",
+        "signature_terms": [
+          "stopgap",
+          "midnight deadline",
+          "keep the government open"
+        ],
+        "first_seen_at": "2026-12-10T07:19:15Z",
+        "propagating_doc_ids": [
+          "L0012",
+          "L0288",
+          "L0289",
+          "L0297",
+          "L0327"
+        ]
+      },
+      {
+        "slug": "mission1_live_1797065588_ai_benchmark_validity_reproducibility_boundaries_and_re",
+        "label": "AI benchmark validity, reproducibility boundaries and receipt-grounded claims",
+        "signature_terms": [
+          "reproducibility level",
+          "paired evidence",
+          "frontier bar"
+        ],
+        "first_seen_at": "2026-12-10T16:08:29Z",
+        "propagating_doc_ids": [
+          "L0034",
+          "L0036",
+          "L0061",
+          "L0072",
+          "L0089"
+        ]
+      },
+      {
+        "slug": "mission1_live_1797065588_milwaukee_mosque_attack_framed_as_targeted_anti_muslim",
+        "label": "Milwaukee mosque attack framed as targeted anti-Muslim violence",
+        "signature_terms": [
+          "targeted attack on the Muslim community",
+          "swastika",
+          "armed bystander"
+        ],
+        "first_seen_at": "2026-12-11T20:37:07Z",
+        "propagating_doc_ids": [
+          "L0258",
+          "L0264",
+          "L0275",
+          "L0276",
+          "L0280",
+          "L0282",
+          "L0295",
+          "L0306",
+          "L0313"
+        ]
+      },
+      {
+        "slug": "mission1_live_1797065588_serbian_explosives_factory_blast_and_mass_casualty_resp",
+        "label": "Serbian explosives-factory blast and mass-casualty response",
+        "signature_terms": [
+          "Prva Iskra",
+          "Baric evacuation",
+          "hundreds injured"
+        ],
+        "first_seen_at": "2026-12-12T06:51:55Z",
+        "propagating_doc_ids": [
+          "L0317",
+          "L0323",
+          "L0326",
+          "L0331",
+          "L0333"
+        ]
+      }
+    ]
+  },
+  "pass3": {
+    "omissions": [
+      {
+        "outlet_doc_id": "L0317",
+        "primary_source_doc_id": "L0333",
+        "fact_key": "al_jazeera_reported_about_700_injured_and_said_deaths_were_feare",
+        "omitted_fact": "Al Jazeera reported about 700 injured and said deaths were feared, but did not confirm the firefighter fatality or the lower injured count reported by FRANCE 24.",
+        "primary_quote": "At least one firefighter was killed and more than 600 people injured, according to Serbian officials."
+      },
+      {
+        "outlet_doc_id": "L0287",
+        "primary_source_doc_id": "L0324",
+        "fact_key": "al_jazeera_attributed_about_500_000_affected_customers_to_ryanai",
+        "omitted_fact": "Al Jazeera attributed about 500,000 affected customers to Ryanair and said no payment information leaked; BBC included Jet2's 75,000 customers and 23 customers whose payment details were accessed, giving 575,000 total.",
+        "primary_quote": "Jet2 said 75,000 customers had their \"limited personal data\" impacted, while 23 customers - who have all been contacted - had payment details accessed."
+      },
+      {
+        "outlet_doc_id": "L0207",
+        "primary_source_doc_id": "L0263",
+        "fact_key": "bbc_framed_huang_s_testimony_around_angry_lawmakers_while_scmp_f",
+        "omitted_fact": "BBC framed Huang's testimony around angry lawmakers, while SCMP framed Congress as overplaying Washington's hand in the US-China tech conflict.",
+        "primary_quote": "Even though Huang was reinstated in his job, he is still being dragged over the congressional coals for the extent to which his company’s advanced artificial intelligence (AI) technology found its way into Chinese hands."
+      },
+      {
+        "outlet_doc_id": "L0009",
+        "primary_source_doc_id": "L0208",
+        "fact_key": "npr_s_brief_item_said_israel_s_parliament_approved_eisenkot_s_go",
+        "omitted_fact": "NPR's brief item said Israel's parliament approved Eisenkot's government but omitted the 58-50 confidence vote, minority-government status, and Netanyahu's vow to fight on.",
+        "primary_quote": "Eisenkot and his fragile coalition of right-wing, ultra-Orthodox Jewish, centrist and left parties won a confidence vote in the Israeli Knesset (parliament) by 58 votes to 50, six weeks after Israel's general election. He now leads a minority government."
+      },
+      {
+        "outlet_doc_id": "L0064",
+        "primary_source_doc_id": "L0254",
+        "fact_key": "the_guardian_s_announcement_story_did_not_carry_the_eritrean_emb",
+        "omitted_fact": "The Guardian's announcement story did not carry the Eritrean embassy's reciprocal-threat response or its disputed claim about asylum-seeker nationality, which BBC later reported alongside the Home Office rebuttal.",
+        "primary_quote": "However, the embassy claimed that between 40% and 60% of asylum seekers in the UK and other European countries who identify as Eritrean were not actually from the country."
+      },
+      {
+        "outlet_doc_id": "L0259",
+        "primary_source_doc_id": "L0283",
+        "fact_key": "bbc_s_passport_breach_report_omitted_the_researcher_s_prior_conv",
+        "omitted_fact": "BBC's passport-breach report omitted the researcher's prior conviction linked to the 2016 Electronic Arts hack, a legal-context detail Al Jazeera included.",
+        "primary_quote": "However, according to the BBC, Zveare was previously convicted in connection with the hacking of video game company Electronic Arts in 2016."
+      },
+      {
+        "outlet_doc_id": "L0182",
+        "primary_source_doc_id": "L0307",
+        "fact_key": "the_guardian_s_pre_expiry_ganges_piece_framed_bangladesh_s_accus",
+        "omitted_fact": "The Guardian's pre-expiry Ganges piece framed Bangladesh's accusation that India was stalling; DW's post-expiry report recorded that the treaty had expired and noted India's stated water needs and demand for flexibility.",
+        "primary_quote": "30-year water-sharing treaty between India and Bangladesh expired at midnight on Friday after the two countries failed to reach an agreement on its renewal."
+      },
+      {
+        "outlet_doc_id": "L0249",
+        "primary_source_doc_id": "L0197",
+        "fact_key": "dw_reported_the_eu_tobacco_tax_deal_as_agreed_increases_the_comm",
+        "omitted_fact": "DW reported the EU tobacco-tax deal as agreed increases; the Commission press release characterises it as a 'general approach' by ministers, not final adoption of the directive.",
+        "primary_quote": "The European Commission welcomes the general approach reached by EU ministers in the Economic and Financial Affairs Council today on the revision of the EU's Tobacco Taxation Directive."
+      },
+      {
+        "outlet_doc_id": "L0093",
+        "primary_source_doc_id": "L0144",
+        "fact_key": "bbc_s_story_on_the_skilled_worker_shortage_list_did_not_mention_",
+        "omitted_fact": "BBC's story on the skilled-worker shortage list did not mention the concurrent Labor Department final rule changing prevailing-wage computation for PERM, H-1B, H-1B1 and E-3 pathways.",
+        "primary_quote": "These amendments will align prevailing wages with the wages paid to similarly employed U.S. workers, strengthen program integrity by discouraging the replacement of U.S. workers, and help ensure U.S. workers' wages and working conditions will not be adversely affected by these visa programs."
+      },
+      {
+        "outlet_doc_id": "L0240",
+        "primary_source_doc_id": "L0199",
+        "fact_key": "bbc_s_cyclone_kaani_report_described_the_twin_cyclone_rarity_but",
+        "omitted_fact": "BBC's Cyclone Kaani report described the twin-cyclone rarity but omitted that Bertrand had just been recorded as the northernmost major tropical cyclone in the southern hemisphere.",
+        "primary_quote": "Tropical Cyclone Bertrand has emerged as something of a meteorological oddity in the Indian Ocean, becoming the northernmost major tropical cyclone ever recorded in the southern hemisphere."
+      },
+      {
+        "outlet_doc_id": "L0227",
+        "primary_source_doc_id": "L0245",
+        "fact_key": "dw_s_afd_premier_analysis_focused_on_merz_denying_cdu_votes_but_",
+        "omitted_fact": "DW's AfD-premier analysis focused on Merz denying CDU votes but omitted the CDU federal executive's unanimous move to expel Mike Mohring for taking a state-secretary post in Siegmund's government.",
+        "primary_quote": "The federal executive committee of the CDU, the party of the chancellor, Friedrich Merz, voted unanimously to exclude Mike Mohring, a former state party chair, after he accepted the invitation from the Alternative für Deutschland’s (AfD) first ever state leader, and the first far-right head in Germany since 1945."
+      }
+    ]
+  }
+}
