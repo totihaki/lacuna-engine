@@ -553,7 +553,7 @@ function loadBundle(url, activeBtn) {
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(render)
     .catch(() => {
-      app.innerHTML = `<div class="empty-banner">Could not auto-fetch <code>${esc(url)}</code> (if opened via <code>file://</code>, click <b>Load JSON...</b> above or run <code>python3 -m http.server 8090</code> in <code>viewer/</code>).</div>`;
+      app.innerHTML = `<div class="empty-banner">Could not auto-fetch <code>${esc(url)}</code> (if opened via <code>file://</code>, click <b>Load JSON...</b> above or run <code>python3 -m http.server 8099</code> in <code>viewer/</code>).</div>`;
     });
 }
 

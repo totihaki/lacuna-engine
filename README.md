@@ -93,8 +93,8 @@ cargo run --release -- corpus-run \
 ### 4. View the Interactive Forensic Demo
 The zero-dependency HTML viewer (`viewer/index.html`) comes pre-populated with our 2.35M-token [`viewer/demo_bundle.json`](viewer/demo_bundle.json) (including the RAG vs. Savant side-by-side comparison):
 ```bash
-cd viewer && python3 -m http.server 8090
-# Open http://localhost:8090
+cd viewer && python3 -m http.server 8099
+# Open http://localhost:8099
 ```
 
 ## License
