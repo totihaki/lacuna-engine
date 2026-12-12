@@ -1,0 +1,14 @@
+{
+  "full_corpus_path": "public_chronicles_full.jsonl",
+  "full_doc_count": 4280,
+  "full_total_chars": 9131586,
+  "full_approx_tokens": 2282896,
+  "by_doc_type": {
+    "primary_gazette": 2118,
+    "periodical": 1230,
+    "primary_record": 932
+  },
+  "sample_corpus_path": "data/sample_corpus_50k.jsonl",
+  "sample_doc_count": 97,
+  "sample_approx_tokens": 47437
+}

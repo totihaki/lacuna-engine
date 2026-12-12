@@ -1,0 +1,101 @@
+# mimir-savant-bridge
+
+**RAG retrieves what you already know to ask for. A 4M-token context window reveals what was left out.**
+
+`mimir-savant-bridge` is a Rust + SurrealDB 4.x macro-synthesis engine built for **SubQ Savant 1.4**. Instead of chunking documents into 500-token fragments for vector search, it packs **2.35M+ tokens** of multilingual historical press dispatches, official gazettes, and primary archival texts into a single chronological dossier and compiles them into a verified knowledge graph in three prefix-cached SSE passes.
+
+Built for the **Subquadratic Contextmaxxing Competition**.
+
+---
+
+## Why This Fails Under Small-Context RAG
+
+Vector retrieval excels at finding isolated facts, but chunking destroys corpus-level signals:
+
+1. **Structural Omissions:** You cannot retrieve a fact that an outlet *failed* to mention. In our 2.35M-token run (`3,030` multilingual documents), Savant paired official British *London Gazette* notices (`chr:ia_london_gazette_1932eb85feb23f2fc580`) against Dutch/French *Delpher* dispatches (`chr:delpher_nl_5b597c673cc56e8015b3`, `chr:delpher_nl_81b1cff3fe0af02b8526`) and the *Annual Register* (`chr:ia_annual_register_0fa7b6a88e95d20adbb0`) to expose omitted troop-wreck losses and unmentioned French naval departures.
+   - **Empirical RAG Comparison (`nomic-embed-text-v1.5`, top-10 cosine over 2,000 vectors):** Top-10 similarity search failed to co-retrieve the omission pair (`rag_retrieved_complete_pair: false`), returning unrelated war-narrative chunks instead.
+2. **Synchronized Framing & Lexicon Propagation:** Across 2.35M tokens, Savant traced *"Invisible government: a small minority engineers mass consent"* directly from Walter Lippmann's *Public Opinion* (1922) to Edward Bernays's *Propaganda* (1928) and tracked 1671 Tower of London crown-theft dispatches across Dutch archives in one pass.
+3. **Global Entity Coreference + Zero-Trust Citation Firewall:** LLMs occasionally mangle long hex IDs at 1M–2.35M scale. Our Rust `CitationFirewall` (`src/firewall.rs`) validates every `DOC_ID` against the locked `synthesis_batch` manifest—empirically catching and dropping **5 mangled IDs** in both our 1.02M and 2.35M runs before committing atomically via `INSERT RELATION ... ON DUPLICATE KEY UPDATE`.
+
+---
+
+## Architecture
+
+```text
+[Local Ingestion] ──► [SurrealDB 4.x: Docs + HNSW/DISKANN Vectors]
+                                     │
+                           (Scoped KNN Cluster)
+                                     ▼
+                       [Smart Batcher (src/batcher.rs)]
+                       Locks 2.35M-token dossier manifest
+                                     │
+         ┌───────────────────────────┴───────────────────────────┐
+         ▼ (Cold Load)                                           ▼ (Warm Prefix Cache: 99.99%)
+[Savant Pass 1: Entities] ──► [Savant Pass 2: Framing] ──► [Savant Pass 3: Omissions]
+         │                               │                               │
+         └───────────────────────────────┼───────────────────────────────┘
+                                         ▼
+                     [Citation Firewall (src/firewall.rs)]
+                     Drops hallucinated DOC_IDs · Atomic Upsert
+                                         │
+                                         ▼
+                [SurrealDB 4.x Graph: mentions · propagates_frame · omits_fact]
+```
+
+---
+
+## Empirical Benchmarks (`subq-savant-1.4`, SSE Streaming)
+
+Recorded in [`benchmarks/results.jsonl`](benchmarks/results.jsonl) against chronological multilingual historical gazettes, periodicals, and primary books:
+
+| Dossier Tier | Pass | Reasoning Effort | Prompt Tokens | Cached Tokens | Cache Hit | TTFT | Total Latency | Firewall Rejections |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| **323K** (`396` docs) | Pass 1 (Entities) | `low` | 323,632 | 0 | 0.0% | 7.60s | 200.73s | 0 |
+| **323K** (`396` docs) | Pass 2 (Framing) | `high` *(cache break)* | 323,610 | 0 | 0.0% | 12.81s | 200.32s | 0 |
+| **323K** (`396` docs) | Pass 3 (Omissions) | `high` *(warm)* | 323,613 | 323,456 | **99.95%** | **2.74s** | 428.32s | 0 |
+| **1.02M** (`1,313` docs) | Pass 1 (Entities) | `low` | 1,026,565 | 0 | 0.0% | 46.75s | 184.42s | 0 |
+| **1.02M** (`1,313` docs) | Pass 2 (Framing) | `low` | 1,026,545 | 1,026,432 | **99.99%** | **8.07s** | 58.49s | 0 |
+| **1.02M** (`1,313` docs) | Pass 3 (Omissions) | `low` | 1,026,548 | 1,026,432 | **99.99%** | **5.23s** | 238.90s | 5 *(dropped)* |
+| **2.35M** (`3,030` docs) | Pass 1 (Entities) | `low` | 2,355,946 | 0 | 0.0% | 74.52s | 263.71s | 5 *(dropped)* |
+| **2.35M** (`3,030` docs) | Pass 2 (Framing) | `low` | 2,355,926 | 2,355,712 | **99.99%** | **12.22s** | 103.40s | 0 |
+| **2.35M** (`3,030` docs) | Pass 3 (Omissions) | `low` | 2,355,929 | 2,355,840 | **99.996%** | **10.17s** | 871.41s | 0 |
+
+### Key Engineering Findings on SubQ Savant 1.4
+1. **Prefix Cache Sensitivity to `reasoning_effort`:** Switching `reasoning_effort` between passes (`low` → `high` in the 323K run) invalidated the prefix cache (`cached_tokens: 0`). Keeping uniform `reasoning_effort` across Passes 1–3 yielded **99.99%–99.996% cache hits** at 1.02M and 2.35M tokens and cut TTFT **6.1×–8.9×** (`74.52s` → `10.17s` at 2.35M tokens).
+2. **SSE Streaming Required for Large Payloads:** Non-streaming requests on >=250K-token payloads risk proxy idle timeouts during hidden reasoning generation. Streaming (`stream: true` + `stream_options: {"include_usage": true}`) maintains live keepalive and logs exact TTFT.
+3. **5-Needle Distant Contradiction Recall (`1.64M` tokens):** Recorded in [`benchmarks/needle_results.json`](benchmarks/needle_results.json) — **5/5 (100.0%)** exact `DOC_ID` pair recall across `1,636,090` prompt tokens (`1,982` docs, `47.62s` TTFT, `69.26s` total).
+
+---
+
+## Quickstart
+
+### 1. Verify the Citation Firewall & Idempotent Graph Writes (Zero External Deps)
+Runs an isolated in-memory SurrealDB (`mem://`) test proving hallucinated `DOC_ID` rejection, `math::max` confidence merging, alias deduplication, and zero duplicate edges across repeated batch runs:
+```bash
+cargo test --test firewall_idempotency -- --nocapture
+```
+
+### 2. Smoke-Test SubQ Savant 1.4 Connectivity
+```bash
+export SUBQ_API_KEY="your_key_here"
+cargo run -- smoke-test
+```
+
+### 3. Run the Bundled Sample Corpus (~50K Tokens)
+```bash
+export SUBQ_API_KEY="your_key_here"
+cargo run --release -- corpus-run \
+  --input data/sample_corpus_50k.jsonl \
+  --max-tokens 60000 \
+  --output-json viewer/sample_out.json
+```
+
+### 4. View the Interactive Forensic Demo
+The zero-dependency HTML viewer (`viewer/index.html`) comes pre-populated with our 2.35M-token [`viewer/demo_bundle.json`](viewer/demo_bundle.json) (including the RAG vs. Savant side-by-side comparison):
+```bash
+cd viewer && python3 -m http.server 8090
+# Open http://localhost:8090
+```
+
+## License
+MIT

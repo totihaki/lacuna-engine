@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mimir-savant-bridge · 4M-Context Macro-Synthesis Viewer</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #131823;
+    --panel-alt: #181f2e;
+    --border: #263044;
+    --text: #e6edf5;
+    --muted: #93a4bd;
+    --accent: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --purple: #a78bfa;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  header {
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #101622 0%, #0b0e14 100%);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .brand h1 span { color: var(--accent); }
+  .brand p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .btn {
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .btn:hover { border-color: var(--accent); }
+  input[type="file"] { display: none; }
+
+  main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 32px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .hero-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .kpi .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .kpi .value {
+    margin-top: 6px;
+    font-size: 26px;
+    font-weight: 700;
+    font-family: var(--mono);
+  }
+  .kpi .sub {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .c-accent { color: var(--accent); }
+  .c-green { color: var(--green); }
+  .c-amber { color: var(--amber); }
+  .c-red { color: var(--red); }
+
+  .section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .section-head .meta {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .pass-card {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .pass-card .title {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-family: var(--mono);
+    font-weight: 600;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  .badge.green {
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--green);
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+  .badge.amber {
+    background: rgba(251, 191, 36, 0.14);
+    color: var(--amber);
+    border-color: rgba(251, 191, 36, 0.35);
+  }
+  .badge.purple {
+    background: rgba(167, 139, 250, 0.14);
+    color: var(--purple);
+    border-color: rgba(167, 139, 250, 0.35);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 900px) {
+    .split { grid-template-columns: 1fr; }
+  }
+  .compare-box {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .compare-box.fail { border-left: 4px solid var(--red); }
+  .compare-box.win { border-left: 4px solid var(--green); }
+  .compare-box h3 { margin: 0 0 8px; font-size: 17px; }
+  .quote {
+    background: #0d121b;
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #d6e2f0;
+    white-space: pre-wrap;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .frame-card {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .frame-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .frame-label { font-size: 18px; font-weight: 700; color: var(--text); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #0d121b;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .chip.doc { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .search-input {
+    width: 300px;
+    max-width: 100%;
+    background: #0d121b;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--text);
+    font-size: 14px;
+  }
+  .entity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 12px;
+  }
+  .entity-card {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .bar-bg {
+    height: 6px;
+    background: #0d121b;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .bar-fill { height: 100%; background: var(--green); }
+  .empty-banner {
+    padding: 40px;
+    text-align: center;
+    color: var(--muted);
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1><span>mimir-savant-bridge</span> · 4M-Context Forensic Viewer</h1>
+    <p>RAG retrieves what you already know to ask for. SubQ Savant 1.4 (4M context) reveals what was left out.</p>
+  </div>
+  <div class="controls">
+    <label class="btn" for="fileInput">Load demo_bundle.json</label>
+    <input type="file" id="fileInput" accept=".json" />
+  </div>
+</header>
+
+<main id="app">
+  <div class="empty-banner">Loading <code>demo_bundle.json</code>... (or drop/select a bundle JSON file above)</div>
+</main>
+
+<script>
+const app = document.getElementById("app");
+const fileInput = document.getElementById("fileInput");
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function fmtNum(n) {
+  return Number(n || 0).toLocaleString("en-US");
+}
+
+function render(data) {
+  const telem = data.telemetry || [];
+  const p1 = telem[0] || {};
+  const p2 = telem[1] || {};
+  const p3 = telem[2] || {};
+  const fw = data.firewall_report || {};
+  const totalRejections = (fw.rejected_mentions || 0) + (fw.rejected_frame_edges || 0) + (fw.rejected_omissions || 0);
+  const p2Hit = p2.prompt_tokens ? ((p2.cached_tokens / p2.prompt_tokens) * 100).toFixed(1) : "0.0";
+  const p3Hit = p3.prompt_tokens ? ((p3.cached_tokens / p3.prompt_tokens) * 100).toFixed(1) : "0.0";
+
+  const frames = [...(data.pass2?.frames || [])].sort((a, b) => (a.first_seen_at || "").localeCompare(b.first_seen_at || ""));
+  const omissions = data.pass3?.omissions || [];
+  const entities = data.pass1?.entities || [];
+  const mentions = data.pass1?.mentions || [];
+
+  const mentionStats = new Map();
+  for (const m of mentions) {
+    const cur = mentionStats.get(m.canonical_name) || { count: 0, maxConf: 0 };
+    cur.count += 1;
+    cur.maxConf = Math.max(cur.maxConf, m.confidence || 0);
+    mentionStats.set(m.canonical_name, cur);
+  }
+
+  const rag = data.rag_comparison;
+
+  app.innerHTML = `
+    <section class="hero-bar">
+      <div class="kpi">
+        <div class="label">Single-Pass Context</div>
+        <div class="value c-accent">${fmtNum(p1.prompt_tokens || data.approx_tokens)} tok</div>
+        <div class="sub">${fmtNum(data.doc_count)} docs · 1 pass · No chunked RAG</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Prefix Cache Hit (Pass 2 / 3)</div>
+        <div class="value c-green">${p2Hit}% / ${p3Hit}%</div>
+        <div class="sub">${fmtNum(p2.cached_tokens || 0)} cached tokens ($0.01/M)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Synthesized Graph Signals</div>
+        <div class="value">${fmtNum(fw.accepted_entities)} / ${fmtNum(fw.accepted_frames)} / ${fmtNum(fw.accepted_omissions)}</div>
+        <div class="sub">Entities · Frames · Omissions committed</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Citation Firewall Rejections</div>
+        <div class="value ${totalRejections === 0 ? "c-green" : "c-amber"}">${totalRejections}</div>
+        <div class="sub">Zero hallucinated DOC_IDs reach SurrealDB</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>3-Pass Prefix-Cached Telemetry (<code>subq-savant-1.4</code>)</h2>
+        <div class="meta">batch: ${esc(data.batch_id)}</div>
+      </div>
+      <div class="telemetry-grid">
+        ${telem.map(t => {
+          const hit = t.prompt_tokens ? ((t.cached_tokens / t.prompt_tokens) * 100).toFixed(1) : "0.0";
+          return `
+            <div class="pass-card">
+              <div class="title">
+                <span>${esc(t.pass_name)}</span>
+                <span class="badge ${t.cached_tokens > 0 ? "green" : ""}">${t.cached_tokens > 0 ? hit + "% cached" : "Cold load"}</span>
+              </div>
+              <div style="font-family:var(--mono);font-size:13px;color:var(--muted)">
+                Prompt: <b>${fmtNum(t.prompt_tokens)}</b> · Cached: <b>${fmtNum(t.cached_tokens)}</b><br/>
+                Output: <b>${fmtNum(t.completion_tokens)}</b> (Reasoning: <b>${fmtNum(t.reasoning_tokens)}</b>)<br/>
+                TTFT: <b>${((t.ttft_ms || t.elapsed_ms) / 1000).toFixed(2)}s</b> · Total: <b>${(t.elapsed_ms / 1000).toFixed(2)}s</b>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </section>
+
+    ${rag ? `
+    <section class="section">
+      <div class="section-head">
+        <h2>RAG vs. Savant 4M Single-Pass Side-by-Side</h2>
+        <div class="meta">Embedding: ${esc(rag.embedding_model)} · Searched ${fmtNum(rag.corpus_vectors_searched)} vectors (top-${rag.top_k})</div>
+      </div>
+      <div class="split">
+        <div class="compare-box fail">
+          <h3>Chunked Vector RAG (Top-${rag.top_k} Cosine) — <span class="c-red">${rag.rag_retrieved_complete_pair ? "PARTIAL" : "FAILED TO CO-RETRIEVE"}</span></h3>
+          <div style="font-size:14px;color:var(--muted);margin-bottom:8px;">Query: <em>${esc(rag.rag_query)}</em></div>
+          <p style="font-size:14px;">${esc(rag.why_rag_failed)}</p>
+          <div class="chips">
+            ${(rag.top_10_rag_hits || []).slice(0, 5).map(h => `<span class="chip">${esc(h.doc_id)} (${h.cosine_similarity})</span>`).join("")}
+          </div>
+        </div>
+        <div class="compare-box win">
+          <h3>SubQ Savant 1.4 Single-Pass — <span class="c-green">CAUGHT IN ONE PASS</span></h3>
+          ${rag.savant_single_pass_catch.type === "structural_omission" ? `
+            <div class="chips" style="margin-bottom:8px;">
+              <span class="chip doc">Outlet: ${esc(rag.savant_single_pass_catch.outlet_doc_id)}</span>
+              <span class="chip doc">Primary: ${esc(rag.savant_single_pass_catch.primary_source_doc_id)}</span>
+            </div>
+            <div><b>Omitted Fact:</b> ${esc(rag.savant_single_pass_catch.finding)}</div>
+            <div class="quote">${esc(rag.savant_single_pass_catch.primary_quote)}</div>
+          ` : `
+            <div><b>Frame:</b> ${esc(rag.savant_single_pass_catch.label)}</div>
+            <div style="font-size:14px;color:var(--muted)">First seen: ${esc(rag.savant_single_pass_catch.first_seen_at)}</div>
+          `}
+        </div>
+      </div>
+    </section>` : ""}
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Synchronized Framing & Lexicon Propagation Timeline</h2>
+        <div class="meta">${frames.length} detected frames sorted by earliest appearance</div>
+      </div>
+      <div class="timeline">
+        ${frames.map(f => `
+          <div class="frame-card">
+            <div class="frame-top">
+              <div class="frame-label">${esc(f.label)}</div>
+              <span class="badge purple">first_seen_at: ${esc(f.first_seen_at)}</span>
+            </div>
+            <div class="chips">
+              ${(f.signature_terms || []).map(t => `<span class="chip">term: ${esc(t)}</span>`).join("")}
+              ${(f.propagating_doc_ids || []).map(id => `<span class="chip doc">${esc(id)}</span>`).join("")}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Structural Omission & Contradiction Matrix</h2>
+        <div class="meta">${omissions.length} verified cross-document omissions</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%">Outlet / Account</th>
+            <th style="width:18%">Primary Source</th>
+            <th style="width:30%">Omitted / Contradicted Fact</th>
+            <th style="width:34%">Verbatim Primary Quote</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${omissions.map(o => `
+            <tr>
+              <td><span class="chip doc">${esc(o.outlet_doc_id)}</span></td>
+              <td><span class="chip doc">${esc(o.primary_source_doc_id)}</span></td>
+              <td>${esc(o.omitted_fact)}</td>
+              <td><div class="quote" style="margin:0;">${esc(o.primary_quote)}</div></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Canonical Entity & Alias Graph</h2>
+        <input id="entityFilter" class="search-input" placeholder="Filter entities or aliases..." />
+      </div>
+      <div class="entity-grid" id="entityGrid"></div>
+    </section>
+  `;
+
+  const grid = document.getElementById("entityGrid");
+  const filterInput = document.getElementById("entityFilter");
+
+  function renderEntities(q) {
+    const ql = (q || "").toLowerCase();
+    const list = entities.filter(e =>
+      e.canonical_name.toLowerCase().includes(ql) ||
+      (e.aliases || []).some(a => a.toLowerCase().includes(ql))
+    );
+    grid.innerHTML = list.map(e => {
+      const st = mentionStats.get(e.canonical_name) || { count: 0, maxConf: 0 };
+      const pct = Math.round(st.maxConf * 100);
+      return `
+        <div class="entity-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>${esc(e.canonical_name)}</strong>
+            <span class="badge">${esc(e.entity_type)}</span>
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin-top:6px;">
+            Mentions: <b>${st.count}</b> · Peak confidence: <b>${pct}%</b>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          <div class="chips">
+            ${(e.aliases || []).map(a => `<span class="chip">${esc(a)}</span>`).join("")}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  renderEntities("");
+  filterInput.addEventListener("input", e => renderEntities(e.target.value));
+}
+
+fileInput.addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try { render(JSON.parse(ev.target.result)); }
+    catch (err) { app.innerHTML = `<div class="empty-banner">Invalid JSON: ${esc(err)}</div>`; }
+  };
+  reader.readAsText(file);
+});
+
+fetch("./demo_bundle.json")
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(render)
+  .catch(() => {
+    app.innerHTML = `<div class="empty-banner">Could not auto-fetch <code>./demo_bundle.json</code> (if opened via <code>file://</code>, click <b>Load demo_bundle.json</b> above or run <code>python3 -m http.server 8090</code> in <code>viewer/</code>).</div>`;
+  });
+</script>
+</body>
+</html>

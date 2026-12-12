@@ -1,0 +1,503 @@
+use chrono::Utc;
+use clap::{Parser, Subcommand};
+use mimir_savant_bridge::batcher::SmartBatcher;
+use mimir_savant_bridge::firewall::{CitationFirewall, validate_against_manifest};
+use mimir_savant_bridge::models::{DemoBundle, DocSummary, LockedDossier};
+use mimir_savant_bridge::savant::{PassTelemetry, SavantClient};
+use serde::Deserialize;
+use std::collections::HashSet;
+use std::fs::{self, File, OpenOptions};
+use std::io::{BufRead, BufReader, Write};
+use std::path::PathBuf;
+use surrealdb::engine::any;
+use surrealdb::opt::auth::Root;
+use surrealdb::opt::{Config, WebsocketConfig};
+use uuid::Uuid;
+
+#[derive(Parser)]
+#[command(
+    name = "mimir-savant-bridge",
+    about = "Rust + SurrealDB 4.0 macro-synthesis engine for SubQ Savant 1.4 (4M context)"
+)]
+struct Cli {
+    #[command(subcommand)]
+    command: Commands,
+}
+
+#[derive(Subcommand)]
+enum Commands {
+    /// Run a minimal connectivity smoke test against SubQ Savant 1.4
+    SmokeTest,
+
+    /// Pack local .md/.txt files up to a token budget and run all 3 prefix-cached Savant passes
+    DossierTest {
+        /// Directory containing .md or .txt documents
+        #[arg(long)]
+        dir: PathBuf,
+        /// Approximate token budget (4 chars/token heuristic)
+        #[arg(long, default_value_t = 100_000)]
+        max_tokens: usize,
+        /// Path to append JSONL telemetry
+        #[arg(long, default_value = "benchmarks/results.jsonl")]
+        log_file: PathBuf,
+    },
+
+    /// Pack a chronological JSONL corpus, run 3 prefix-cached Savant passes, and optionally commit via CitationFirewall
+    CorpusRun {
+        /// Path to input JSONL (each line: doc_id, source, published_at, body, optional doc_type)
+        #[arg(long)]
+        input: PathBuf,
+        /// Approximate token budget (4 chars/token heuristic)
+        #[arg(long, default_value_t = 2_500_000)]
+        max_tokens: usize,
+        /// Optional path to write full DemoBundle JSON (for HTML viewer and forensic reports)
+        #[arg(long)]
+        output_json: Option<PathBuf>,
+        /// Path to append JSONL telemetry
+        #[arg(long, default_value = "benchmarks/results.jsonl")]
+        log_file: PathBuf,
+        /// Optional SurrealDB WebSocket URL (e.g. ws://127.0.0.1:8001) to seed & run live CitationFirewall commit
+        #[arg(long)]
+        surreal_url: Option<String>,
+        #[arg(long, default_value = "mimir")]
+        ns: String,
+        #[arg(long, default_value = "awareness")]
+        db: String,
+        /// SurrealDB username (or set SURREAL_USER env var)
+        #[arg(long)]
+        surreal_user: Option<String>,
+        /// SurrealDB password (or set SURREAL_PASS env var)
+        #[arg(long)]
+        surreal_pass: Option<String>,
+        /// Canonical glossary hint injected into Pass 1
+        #[arg(
+            long,
+            default_value = "- British Crown / Privy Council (org)\n- Dutch Republic / States General (org)\n- East India Company (org)\n- Parliament of Great Britain (org)"
+        )]
+        glossary: String,
+    },
+
+    /// Run full SurrealDB SmartBatcher -> Savant 3-Pass -> CitationFirewall pipeline
+    Synthesize {
+        #[arg(long, default_value = "ws://127.0.0.1:8000")]
+        surreal_url: String,
+        #[arg(long, default_value = "mimir")]
+        ns: String,
+        #[arg(long, default_value = "awareness")]
+        db: String,
+        #[arg(long, default_value_t = 2_500_000)]
+        max_tokens: i64,
+        #[arg(long, default_value_t = 30)]
+        lookback_days: i64,
+    },
+}
+
+#[derive(Debug, Deserialize)]
+struct InputDocRecord {
+    doc_id: String,
+    source: String,
+    published_at: String,
+    body: String,
+    #[serde(default = "default_doc_type")]
+    doc_type: String,
+}
+
+fn default_doc_type() -> String {
+    "article".to_string()
+}
+
+fn load_api_key() -> Result<String, Box<dyn std::error::Error>> {
+    let _ = dotenvy::dotenv();
+    if std::env::var("SUBQ_API_KEY").is_err() {
+        let _ = dotenvy::from_path("../.env");
+    }
+    Ok(std::env::var("SUBQ_API_KEY")?)
+}
+
+fn append_telemetry(
+    path: &PathBuf,
+    rows: &[PassTelemetry],
+) -> Result<(), Box<dyn std::error::Error>> {
+    if let Some(parent) = path.parent() {
+        if !parent.as_os_str().is_empty() {
+            fs::create_dir_all(parent)?;
+        }
+    }
+    let mut f = OpenOptions::new().create(true).append(true).open(path)?;
+    for row in rows {
+        writeln!(f, "{}", serde_json::to_string(row)?)?;
+    }
+    Ok(())
+}
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    tracing_subscriber::fmt()
+        .with_env_filter(
+            tracing_subscriber::EnvFilter::try_from_default_env()
+                .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("mimir_savant_bridge=info")),
+        )
+        .init();
+    let cli = Cli::parse();
+
+    match cli.command {
+        Commands::SmokeTest => {
+            let api_key = load_api_key()?;
+            let savant = SavantClient::new(api_key)?;
+            let (reply, telemetry) = savant.smoke_test().await?;
+            println!("Reply: {}", reply.trim());
+            println!("Telemetry: {}", serde_json::to_string_pretty(&telemetry)?);
+        }
+
+        Commands::DossierTest {
+            dir,
+            max_tokens,
+            log_file,
+        } => {
+            let api_key = load_api_key()?;
+            let mut entries: Vec<PathBuf> = fs::read_dir(&dir)?
+                .filter_map(|e| e.ok().map(|e| e.path()))
+                .filter(|p| {
+                    p.is_file()
+                        && matches!(
+                            p.extension().and_then(|s| s.to_str()),
+                            Some("md" | "txt")
+                        )
+                })
+                .collect();
+            entries.sort();
+
+            let max_chars = max_tokens * 4;
+            let mut prefix = String::new();
+            let mut valid_doc_ids = HashSet::new();
+            let mut total_chars = 0usize;
+
+            for (idx, path) in entries.into_iter().enumerate() {
+                let raw = match fs::read_to_string(&path) {
+                    Ok(s) => s,
+                    Err(_) => continue,
+                };
+                if total_chars >= max_chars {
+                    break;
+                }
+                let remaining = max_chars.saturating_sub(total_chars);
+                let slice: String = raw.chars().take(remaining).collect();
+                let fname = path
+                    .file_name()
+                    .and_then(|s| s.to_str())
+                    .unwrap_or("unknown");
+                let doc_id = format!("doc:local_{:04}", idx + 1);
+                valid_doc_ids.insert(doc_id.clone());
+
+                let block = format!(
+                    "=== DOC_ID: {} | SOURCE: {} | DATE: 2026-12-12T00:00:00Z ===\n{}\n\n",
+                    doc_id,
+                    fname,
+                    slice.trim()
+                );
+                total_chars += block.len();
+                prefix.push_str(&block);
+            }
+
+            let batch_id = format!("bench_{}", Uuid::now_v7().simple());
+            let approx_tokens = (total_chars / 4) as i64;
+            println!(
+                "Locked local dossier {} ({} docs, ~{} tokens)",
+                batch_id,
+                valid_doc_ids.len(),
+                approx_tokens
+            );
+
+            let dossier = LockedDossier {
+                batch_id,
+                total_tokens: approx_tokens,
+                serialized_prefix: prefix,
+                valid_doc_ids,
+            };
+
+            let savant = SavantClient::new(api_key)?.with_max_tokens(24_576);
+            let bundle = savant
+                .run_three_pass_synthesis(
+                    &dossier,
+                    "- European Commission (org)\n- European Union (org)",
+                )
+                .await?;
+
+            append_telemetry(&log_file, &bundle.telemetry)?;
+            println!(
+                "Summary: {} entities, {} mentions, {} frames, {} omissions",
+                bundle.pass1.entities.len(),
+                bundle.pass1.mentions.len(),
+                bundle.pass2.frames.len(),
+                bundle.pass3.omissions.len()
+            );
+            println!(
+                "Telemetry:\n{}",
+                serde_json::to_string_pretty(&bundle.telemetry)?
+            );
+        }
+
+        Commands::CorpusRun {
+            input,
+            max_tokens,
+            output_json,
+            log_file,
+            surreal_url,
+            ns,
+            db: db_name,
+            surreal_user,
+            surreal_pass,
+            glossary,
+        } => {
+            let api_key = load_api_key()?;
+            let file = File::open(&input)?;
+            let reader = BufReader::new(file);
+            let mut records = Vec::new();
+            for line in reader.lines() {
+                let line = line?;
+                let trimmed = line.trim();
+                if trimmed.is_empty() {
+                    continue;
+                }
+                let rec: InputDocRecord = serde_json::from_str(trimmed)?;
+                records.push(rec);
+            }
+
+            records.sort_by(|a, b| {
+                a.published_at
+                    .cmp(&b.published_at)
+                    .then_with(|| a.doc_id.cmp(&b.doc_id))
+            });
+
+            let max_chars = max_tokens * 4;
+            let mut prefix = String::with_capacity(max_chars.min(16 * 1024 * 1024));
+            let mut valid_doc_ids = HashSet::new();
+            let mut doc_summaries = Vec::new();
+            let mut total_chars = 0usize;
+
+            for rec in records {
+                if !valid_doc_ids.insert(rec.doc_id.clone()) {
+                    continue;
+                }
+                let header = format!(
+                    "=== DOC_ID: {} | SOURCE: {} | DATE: {} | TYPE: {} ===\n",
+                    rec.doc_id, rec.source, rec.published_at, rec.doc_type
+                );
+                let body_clean = rec.body.trim();
+                let block_len = header.len() + body_clean.len() + 2;
+                if total_chars + block_len > max_chars && !doc_summaries.is_empty() {
+                    valid_doc_ids.remove(&rec.doc_id);
+                    break;
+                }
+                prefix.push_str(&header);
+                prefix.push_str(body_clean);
+                prefix.push_str("\n\n");
+                total_chars += block_len;
+                doc_summaries.push(DocSummary {
+                    doc_id: rec.doc_id,
+                    source: rec.source,
+                    published_at: rec.published_at,
+                    doc_type: rec.doc_type,
+                    approx_tokens: (block_len / 4) as i64,
+                });
+            }
+
+            let batch_id = format!("batch_{}", Uuid::now_v7().simple());
+            let approx_tokens = (total_chars / 4) as i64;
+            println!(
+                "Locked corpus dossier {} ({} docs, ~{} tokens, {} bytes)",
+                batch_id,
+                doc_summaries.len(),
+                approx_tokens,
+                prefix.len()
+            );
+
+            let dossier = LockedDossier {
+                batch_id: batch_id.clone(),
+                total_tokens: approx_tokens,
+                serialized_prefix: prefix,
+                valid_doc_ids,
+            };
+
+            let savant = SavantClient::new(api_key)?.with_max_tokens(32_768);
+            let bundle = savant.run_three_pass_synthesis(&dossier, &glossary).await?;
+            append_telemetry(&log_file, &bundle.telemetry)?;
+
+            let mut firewall_report = validate_against_manifest(
+                &dossier,
+                bundle.pass1.clone(),
+                bundle.pass2.clone(),
+                bundle.pass3.clone(),
+            )
+            .report;
+
+            // Persist output_json immediately so a completed Savant synthesis is never lost
+            if let Some(ref out_path) = output_json {
+                if let Some(parent) = out_path.parent() {
+                    if !parent.as_os_str().is_empty() {
+                        fs::create_dir_all(parent)?;
+                    }
+                }
+                let prelim = DemoBundle {
+                    batch_id: batch_id.clone(),
+                    doc_count: doc_summaries.len(),
+                    approx_tokens,
+                    doc_sources: doc_summaries.clone(),
+                    telemetry: bundle.telemetry.clone(),
+                    firewall_report: firewall_report.clone(),
+                    pass1: bundle.pass1.clone(),
+                    pass2: bundle.pass2.clone(),
+                    pass3: bundle.pass3.clone(),
+                };
+                fs::write(out_path, serde_json::to_string_pretty(&prelim)?)?;
+            }
+
+            if let Some(url) = surreal_url {
+                let config = Config::new()
+                    .websocket(WebsocketConfig::new().max_message_size(Some(128 * 1024 * 1024)))?;
+                let db = any::connect((url, config)).await?;
+                let u = surreal_user.or_else(|| std::env::var("SURREAL_USER").ok());
+                let p = surreal_pass.or_else(|| std::env::var("SURREAL_PASS").ok());
+                if let (Some(username), Some(password)) = (u, p) {
+                    db.signin(Root { username, password }).await?;
+                }
+                db.use_ns(&ns).use_db(&db_name).await?;
+
+                // Seed the locked documents in 200-doc chunks using deterministic record IDs to avoid query timeout
+                let mut seed_rows = Vec::with_capacity(doc_summaries.len());
+                for d in &doc_summaries {
+                    let pub_dt = chrono::DateTime::parse_from_rfc3339(&d.published_at)
+                        .map(|dt| dt.with_timezone(&Utc))
+                        .unwrap_or_else(|_| Utc::now());
+                    let slug = mimir_savant_bridge::firewall::slugify(&d.doc_id);
+                    seed_rows.push(serde_json::json!({
+                        "slug": slug,
+                        "doc_id": d.doc_id,
+                        "source": d.source,
+                        "published_at": pub_dt.to_rfc3339(),
+                        "content_hash": format!("h_{}", d.doc_id),
+                        "body": format!("Loaded in batch {}", batch_id),
+                        "token_count": d.approx_tokens,
+                    }));
+                }
+
+                let chunk_sql = "
+                    BEGIN TRANSACTION;
+                    FOR $d IN $docs {
+                        UPSERT type::record('document', $d.slug) SET
+                            doc_id = $d.doc_id,
+                            source = $d.source,
+                            published_at = type::datetime($d.published_at),
+                            content_hash = $d.content_hash,
+                            body = $d.body,
+                            token_count = $d.token_count,
+                            synth_status = 'batched'
+                        RETURN NONE;
+                    };
+                    COMMIT TRANSACTION;
+                ";
+                for chunk in seed_rows.chunks(200) {
+                    db.query(chunk_sql)
+                        .bind(("docs", chunk.to_vec()))
+                        .await?
+                        .check()?;
+                }
+
+                let manifest_ids: Vec<String> =
+                    doc_summaries.iter().map(|d| d.doc_id.clone()).collect();
+                let batch_sql = "
+                    UPSERT type::record('synthesis_batch', $batch_id) SET
+                        batch_id = $batch_id,
+                        total_tokens = $total_tokens,
+                        doc_ids = $doc_ids,
+                        status = 'locked'
+                    RETURN NONE;
+                ";
+                db.query(batch_sql)
+                    .bind(("batch_id", batch_id.clone()))
+                    .bind(("total_tokens", approx_tokens))
+                    .bind(("doc_ids", manifest_ids))
+                    .await?
+                    .check()?;
+
+                let firewall = CitationFirewall::new(db, "subq-savant-1.4");
+                firewall_report = firewall
+                    .verify_and_commit(
+                        &dossier,
+                        bundle.pass1.clone(),
+                        bundle.pass2.clone(),
+                        bundle.pass3.clone(),
+                    )
+                    .await?;
+            }
+
+            let demo_bundle = DemoBundle {
+                batch_id,
+                doc_count: doc_summaries.len(),
+                approx_tokens,
+                doc_sources: doc_summaries,
+                telemetry: bundle.telemetry.clone(),
+                firewall_report: firewall_report.clone(),
+                pass1: bundle.pass1,
+                pass2: bundle.pass2,
+                pass3: bundle.pass3,
+            };
+
+            if let Some(out_path) = output_json {
+                let json_str = serde_json::to_string_pretty(&demo_bundle)?;
+                fs::write(&out_path, json_str)?;
+                println!("Wrote DemoBundle to {}", out_path.display());
+            }
+
+            println!(
+                "Firewall report:\n{}",
+                serde_json::to_string_pretty(&firewall_report)?
+            );
+            println!(
+                "Telemetry:\n{}",
+                serde_json::to_string_pretty(&bundle.telemetry)?
+            );
+        }
+
+        Commands::Synthesize {
+            surreal_url,
+            ns,
+            db: db_name,
+            max_tokens,
+            lookback_days,
+        } => {
+            let api_key = load_api_key()?;
+            let config = Config::new()
+                .websocket(WebsocketConfig::new().max_message_size(Some(128 * 1024 * 1024)))?;
+            let db = any::connect((surreal_url, config)).await?;
+            db.use_ns(&ns).use_db(&db_name).await?;
+
+            let batcher = SmartBatcher::new(db.clone(), max_tokens, 1500, 100);
+            let seed_embedding: Vec<f32> = vec![0.0; 768];
+            let dossier = batcher
+                .build_and_lock_dossier(seed_embedding, lookback_days)
+                .await?;
+
+            let savant = SavantClient::new(api_key)?.with_max_tokens(24_576);
+            let bundle = savant
+                .run_three_pass_synthesis(&dossier, "- European Commission (org)\n- NATO (org)")
+                .await?;
+
+            let firewall = CitationFirewall::new(db, "subq-savant-1.4");
+            let report = firewall
+                .verify_and_commit(&dossier, bundle.pass1, bundle.pass2, bundle.pass3)
+                .await?;
+
+            println!(
+                "Firewall commit report:\n{}",
+                serde_json::to_string_pretty(&report)?
+            );
+            println!(
+                "Pass telemetry:\n{}",
+                serde_json::to_string_pretty(&bundle.telemetry)?
+            );
+        }
+    }
+
+    Ok(())
+}
