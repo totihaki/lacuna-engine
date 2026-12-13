@@ -1,5 +1,6 @@
 use mimir_savant_bridge::models::{LockedDossier, Pass1EntityOutput};
 use mimir_savant_bridge::savant::{ReasoningEffort, SavantClient, SavantError};
+use mimir_savant_bridge::showcases::{all_showcases, get_showcase, ShowcaseEngine};
 use serde_json::json;
 use std::collections::HashSet;
 use wiremock::matchers::{header, method, path};
@@ -159,4 +160,101 @@ async fn sse_retries_429_and_detects_truncation() {
         }
         other => panic!("Unexpected error variant: {other:?}"),
     }
+}
+
+#[tokio::test]
+async fn showcase_registry_and_custom_three_pass_execution() {
+    let specs = all_showcases();
+    assert_eq!(specs.len(), 3);
+    let polyglot = get_showcase(ShowcaseEngine::PolyglotEtymology);
+    assert_eq!(polyglot.id, "polyglot-etymology");
+    assert_eq!(polyglot.default_db, "polyglot_etymology");
+
+    let server = MockServer::start().await;
+
+    let p1_json = json!({
+        "entities": [{
+            "canonical_name": "Franz Bopp",
+            "entity_type": "person",
+            "aliases": ["Bopp"]
+        }],
+        "mentions": [{
+            "doc_id": "DOC-001",
+            "canonical_name": "Franz Bopp",
+            "confidence": 0.98
+        }]
+    })
+    .to_string();
+    let p2_json = json!({
+        "frames": [{
+            "label": "Proto-IE to Uralic lexical boundary",
+            "signature_terms": ["vesi", "udaká", "water"],
+            "first_seen_at": "1833-01-01T00:00:00Z",
+            "propagating_doc_ids": ["DOC-001"]
+        }]
+    })
+    .to_string();
+    let p3_json = json!({
+        "omissions": [{
+            "outlet_doc_id": "DOC-001",
+            "primary_source_doc_id": "DOC-002",
+            "omitted_fact": "Dravidian cognates falsify Indo-European-only root reconstruction.",
+            "primary_quote": "Dravidian roots constitute an independent family."
+        }]
+    })
+    .to_string();
+
+    Mock::given(method("POST"))
+        .and(path("/v1/chat/completions"))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .insert_header("content-type", "text/event-stream")
+                .set_body_string(sse_body_for_pass1(0, "stop", &p1_json)),
+        )
+        .up_to_n_times(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("POST"))
+        .and(path("/v1/chat/completions"))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .insert_header("content-type", "text/event-stream")
+                .set_body_string(sse_body_for_pass1(120_000, "stop", &p2_json)),
+        )
+        .up_to_n_times(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("POST"))
+        .and(path("/v1/chat/completions"))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .insert_header("content-type", "text/event-stream")
+                .set_body_string(sse_body_for_pass1(120_000, "stop", &p3_json)),
+        )
+        .up_to_n_times(1)
+        .mount(&server)
+        .await;
+
+    let client = SavantClient::new("mock-secret")
+        .unwrap()
+        .with_base_url(format!("{}/v1/chat/completions", server.uri()));
+    let mut dossier = make_dossier("showcase-polyglot-mock");
+    dossier.valid_doc_ids.insert("DOC-002".to_string());
+
+    let bundle = client
+        .run_three_pass_with_prompts(
+            &dossier,
+            polyglot.pass1_prompt,
+            polyglot.pass2_prompt,
+            polyglot.pass3_prompt,
+        )
+        .await
+        .expect("3-pass showcase synthesis should succeed");
+
+    assert_eq!(bundle.pass1.entities[0].canonical_name, "Franz Bopp");
+    assert_eq!(bundle.pass2.frames.len(), 1);
+    assert_eq!(bundle.pass3.omissions.len(), 1);
+    assert_eq!(bundle.telemetry.len(), 3);
+    assert_eq!(bundle.telemetry[1].cached_tokens, 120_000);
+    assert_eq!(bundle.telemetry[2].cached_tokens, 120_000);
 }

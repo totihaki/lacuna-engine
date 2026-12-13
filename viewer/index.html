@@ -313,6 +313,7 @@
     <button class="btn active" id="tabLive" type="button">Live Dec 2026 (News + Law)</button>
     <button class="btn" id="tabHist" type="button">2.35M Historical Archive</button>
     <button class="btn" id="tabDiff" type="button">255-Year Edition Diff (1771→2026)</button>
+    <button class="btn" id="tabEty" type="button">Polyglot Etymology (Multilingual 4M)</button>
     <label class="btn" for="fileInput">Load JSON...</label>
     <input type="file" id="fileInput" accept=".json" />
   </div>
@@ -547,9 +548,10 @@ fileInput.addEventListener("change", e => {
 const tabLive = document.getElementById("tabLive");
 const tabHist = document.getElementById("tabHist");
 const tabDiff = document.getElementById("tabDiff");
+const tabEty = document.getElementById("tabEty");
 
 function loadBundle(url, activeBtn) {
-  [tabLive, tabHist, tabDiff].forEach(b => b.classList.remove("active"));
+  [tabLive, tabHist, tabDiff, tabEty].forEach(b => b.classList.remove("active"));
   if (activeBtn) activeBtn.classList.add("active");
   fetch(url)
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -562,6 +564,7 @@ function loadBundle(url, activeBtn) {
 tabLive.addEventListener("click", () => loadBundle("./live_dec2026_bundle.json", tabLive));
 tabHist.addEventListener("click", () => loadBundle("./demo_bundle.json", tabHist));
 tabDiff.addEventListener("click", () => loadBundle("./edition_diff_1771_2026_bundle.json", tabDiff));
+tabEty.addEventListener("click", () => loadBundle("./polyglot_etymology_bundle.json", tabEty));
 
 loadBundle("./live_dec2026_bundle.json", tabLive);
 </script>

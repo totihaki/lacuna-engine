@@ -1,0 +1,938 @@
+{
+  "mission": "Polyglot Etymology & Comparative Philology Showcase (IE + Sino-Tibetan + Dravidian + Uralic + Afro-Asiatic)",
+  "batch_id": "polyglot_etymology_v1",
+  "doc_count": 32,
+  "total_chars": 2584146,
+  "telemetry": [
+    {
+      "pass_name": "polyglot_etymology_pass1_entities",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 966887,
+      "cached_tokens": 0,
+      "completion_tokens": 8096,
+      "reasoning_tokens": 5950,
+      "ttft_ms": 30145,
+      "elapsed_ms": 134290
+    },
+    {
+      "pass_name": "polyglot_etymology_pass2_patterns",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 966883,
+      "cached_tokens": 966656,
+      "completion_tokens": 8153,
+      "reasoning_tokens": 5947,
+      "ttft_ms": 5160,
+      "elapsed_ms": 127007
+    },
+    {
+      "pass_name": "polyglot_etymology_pass3_collisions",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 966900,
+      "cached_tokens": 966656,
+      "completion_tokens": 11960,
+      "reasoning_tokens": 10976,
+      "ttft_ms": 6447,
+      "elapsed_ms": 188041
+    }
+  ],
+  "firewall_report": {
+    "batch_id": "polyglot_etymology_v1",
+    "accepted_entities": 40,
+    "accepted_mentions": 50,
+    "rejected_mentions": 0,
+    "accepted_frames": 12,
+    "rejected_frame_edges": 0,
+    "accepted_omissions": 10,
+    "rejected_omissions": 0
+  },
+  "surrealmx_db": "mimir/polyglot_etymology",
+  "surrealmx_counts": {
+    "document": 32,
+    "synthesis_batch": 1,
+    "entity": 40,
+    "mentions": 50,
+    "frame_pattern": 12,
+    "propagates_frame": 60,
+    "omits_fact": 10
+  },
+  "pass1": {
+    "entities": [
+      {
+        "slug": "franz_bopp",
+        "canonical_name": "Franz Bopp",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "friedrich_max_m_ller",
+        "canonical_name": "Friedrich Max Müller",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "monier_monier_williams",
+        "canonical_name": "Monier Monier-Williams",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "robert_caldwell",
+        "canonical_name": "Robert Caldwell",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "walter_w_skeat",
+        "canonical_name": "Walter W. Skeat",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "richard_chenevix_trench",
+        "canonical_name": "Richard Chenevix Trench",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "john_earle",
+        "canonical_name": "John Earle",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "archibald_henry_sayce",
+        "canonical_name": "Archibald Henry Sayce",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "william_dwight_whitney",
+        "canonical_name": "William Dwight Whitney",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "otto_b_htlingk",
+        "canonical_name": "Otto Böhtlingk",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "rudolph_roth",
+        "canonical_name": "Rudolph Roth",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "theodor_goldst_cker",
+        "canonical_name": "Theodor Goldstücker",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "hermann_gundert",
+        "canonical_name": "Hermann Gundert",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "ferdinand_kittel",
+        "canonical_name": "Ferdinand Kittel",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "george_uglow_pope",
+        "canonical_name": "George Uglow Pope",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "j_brigel",
+        "canonical_name": "J. Brigel",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "henry_yule",
+        "canonical_name": "Henry Yule",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "christian_lassen",
+        "canonical_name": "Christian Lassen",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "eug_ne_burnouf",
+        "canonical_name": "Eugène Burnouf",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "georg_curtius",
+        "canonical_name": "Georg Curtius",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "theodor_benfey",
+        "canonical_name": "Theodor Benfey",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "horace_hayman_wilson",
+        "canonical_name": "Horace Hayman Wilson",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "jacob_grimm",
+        "canonical_name": "Jacob Grimm",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "august_friedrich_pott",
+        "canonical_name": "August Friedrich Pott",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "john_horne_tooke",
+        "canonical_name": "John Horne Tooke",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "john_wilkins",
+        "canonical_name": "John Wilkins",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "gottfried_wilhelm_leibniz",
+        "canonical_name": "Gottfried Wilhelm Leibniz",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "john_locke",
+        "canonical_name": "John Locke",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "p_ini",
+        "canonical_name": "Pāṇini",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "dionysius_thrax",
+        "canonical_name": "Dionysius Thrax",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "henry_thomas_colebrooke",
+        "canonical_name": "Henry Thomas Colebrooke",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "john_muir",
+        "canonical_name": "John Muir",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "slug": "glottolog",
+        "canonical_name": "Glottolog",
+        "entity_type": "org",
+        "aliases": []
+      },
+      {
+        "slug": "wals",
+        "canonical_name": "WALS",
+        "entity_type": "org",
+        "aliases": []
+      },
+      {
+        "slug": "clts",
+        "canonical_name": "CLTS",
+        "entity_type": "org",
+        "aliases": []
+      },
+      {
+        "slug": "concepticon",
+        "canonical_name": "Concepticon",
+        "entity_type": "org",
+        "aliases": []
+      },
+      {
+        "slug": "northeuralex",
+        "canonical_name": "NorthEuraLex",
+        "entity_type": "org",
+        "aliases": []
+      },
+      {
+        "slug": "asjp",
+        "canonical_name": "ASJP",
+        "entity_type": "org",
+        "aliases": []
+      },
+      {
+        "slug": "openmultilingualwordnet",
+        "canonical_name": "OpenMultilingualWordnet",
+        "entity_type": "org",
+        "aliases": []
+      },
+      {
+        "slug": "unihan",
+        "canonical_name": "Unihan",
+        "entity_type": "org",
+        "aliases": []
+      }
+    ],
+    "mentions": [
+      {
+        "doc_id": "ETY-TXT-003",
+        "entity_slug": "franz_bopp",
+        "canonical_name": "Franz Bopp",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-004",
+        "entity_slug": "franz_bopp",
+        "canonical_name": "Franz Bopp",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-001",
+        "entity_slug": "friedrich_max_m_ller",
+        "canonical_name": "Friedrich Max Müller",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-019",
+        "entity_slug": "friedrich_max_m_ller",
+        "canonical_name": "Friedrich Max Müller",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-CMP-001",
+        "entity_slug": "monier_monier_williams",
+        "canonical_name": "Monier Monier-Williams",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-009",
+        "entity_slug": "robert_caldwell",
+        "canonical_name": "Robert Caldwell",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-010",
+        "entity_slug": "robert_caldwell",
+        "canonical_name": "Robert Caldwell",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-005",
+        "entity_slug": "walter_w_skeat",
+        "canonical_name": "Walter W. Skeat",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-006",
+        "entity_slug": "walter_w_skeat",
+        "canonical_name": "Walter W. Skeat",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-011",
+        "entity_slug": "richard_chenevix_trench",
+        "canonical_name": "Richard Chenevix Trench",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-012",
+        "entity_slug": "richard_chenevix_trench",
+        "canonical_name": "Richard Chenevix Trench",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-015",
+        "entity_slug": "john_earle",
+        "canonical_name": "John Earle",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-016",
+        "entity_slug": "john_earle",
+        "canonical_name": "John Earle",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-019",
+        "entity_slug": "archibald_henry_sayce",
+        "canonical_name": "Archibald Henry Sayce",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-020",
+        "entity_slug": "archibald_henry_sayce",
+        "canonical_name": "Archibald Henry Sayce",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-020",
+        "entity_slug": "william_dwight_whitney",
+        "canonical_name": "William Dwight Whitney",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-017",
+        "entity_slug": "otto_b_htlingk",
+        "canonical_name": "Otto Böhtlingk",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-017",
+        "entity_slug": "rudolph_roth",
+        "canonical_name": "Rudolph Roth",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-017",
+        "entity_slug": "theodor_goldst_cker",
+        "canonical_name": "Theodor Goldstücker",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-009",
+        "entity_slug": "hermann_gundert",
+        "canonical_name": "Hermann Gundert",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-010",
+        "entity_slug": "hermann_gundert",
+        "canonical_name": "Hermann Gundert",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-010",
+        "entity_slug": "ferdinand_kittel",
+        "canonical_name": "Ferdinand Kittel",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-010",
+        "entity_slug": "george_uglow_pope",
+        "canonical_name": "George Uglow Pope",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-009",
+        "entity_slug": "j_brigel",
+        "canonical_name": "J. Brigel",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-009",
+        "entity_slug": "henry_yule",
+        "canonical_name": "Henry Yule",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-010",
+        "entity_slug": "henry_yule",
+        "canonical_name": "Henry Yule",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-017",
+        "entity_slug": "christian_lassen",
+        "canonical_name": "Christian Lassen",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-017",
+        "entity_slug": "eug_ne_burnouf",
+        "canonical_name": "Eugène Burnouf",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-004",
+        "entity_slug": "georg_curtius",
+        "canonical_name": "Georg Curtius",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-020",
+        "entity_slug": "georg_curtius",
+        "canonical_name": "Georg Curtius",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-017",
+        "entity_slug": "theodor_benfey",
+        "canonical_name": "Theodor Benfey",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-017",
+        "entity_slug": "horace_hayman_wilson",
+        "canonical_name": "Horace Hayman Wilson",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-005",
+        "entity_slug": "jacob_grimm",
+        "canonical_name": "Jacob Grimm",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-020",
+        "entity_slug": "august_friedrich_pott",
+        "canonical_name": "August Friedrich Pott",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-007",
+        "entity_slug": "john_horne_tooke",
+        "canonical_name": "John Horne Tooke",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-001",
+        "entity_slug": "john_wilkins",
+        "canonical_name": "John Wilkins",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-001",
+        "entity_slug": "gottfried_wilhelm_leibniz",
+        "canonical_name": "Gottfried Wilhelm Leibniz",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-002",
+        "entity_slug": "john_locke",
+        "canonical_name": "John Locke",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-003",
+        "entity_slug": "p_ini",
+        "canonical_name": "Pāṇini",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-003",
+        "entity_slug": "dionysius_thrax",
+        "canonical_name": "Dionysius Thrax",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-009",
+        "entity_slug": "henry_thomas_colebrooke",
+        "canonical_name": "Henry Thomas Colebrooke",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TXT-017",
+        "entity_slug": "john_muir",
+        "canonical_name": "John Muir",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TAX-001",
+        "entity_slug": "glottolog",
+        "canonical_name": "Glottolog",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TAX-001",
+        "entity_slug": "wals",
+        "canonical_name": "WALS",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-TAX-001",
+        "entity_slug": "clts",
+        "canonical_name": "CLTS",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-CMP-001",
+        "entity_slug": "concepticon",
+        "canonical_name": "Concepticon",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-CMP-001",
+        "entity_slug": "northeuralex",
+        "canonical_name": "NorthEuraLex",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-CMP-001",
+        "entity_slug": "asjp",
+        "canonical_name": "ASJP",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-CMP-001",
+        "entity_slug": "openmultilingualwordnet",
+        "canonical_name": "OpenMultilingualWordnet",
+        "confidence": 1.0
+      },
+      {
+        "doc_id": "ETY-CMP-001",
+        "entity_slug": "unihan",
+        "canonical_name": "Unihan",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "pass2": {
+    "frames": [
+      {
+        "slug": "polyglot_etymology_v1_indo_european_consonantal_shift_grimm_s_law_linking_sanskr",
+        "label": "Indo-European consonantal shift (Grimm's law) linking Sanskrit, Greek, Latin and Germanic",
+        "signature_terms": [
+          "Skt. pitar ~ Lat. pater ~ E. father",
+          "Skt. pad- ~ E. foot",
+          "Skt. tan- ~ E. thunder",
+          "Skt. dasha ~ E. ten",
+          "Goth. tunthus ~ E. tooth",
+          "Lat. cornu ~ E. horn",
+          "Skt. saptan ~ Gk. hepta ~ Lat. septem"
+        ],
+        "first_seen_at": "1880-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ETY-TXT-002",
+          "ETY-TXT-015",
+          "ETY-TXT-016",
+          "ETY-TXT-017",
+          "ETY-TXT-019",
+          "ETY-TXT-020"
+        ]
+      },
+      {
+        "slug": "polyglot_etymology_v1_uralic_cognate_strata_in_northeuralex_finno_ugric_and_samo",
+        "label": "Uralic cognate strata in NorthEuraLex: Finno-Ugric and Samoyedic correspondences",
+        "signature_terms": [
+          "Finnish vesi ~ Hungarian viz 'water'",
+          "Finnish tuli ~ Hungarian tuz 'fire'",
+          "Finnish kuu ~ Hungarian hold 'moon'",
+          "Northern Sami cahci ~ Tundra Nenets i? 'water'",
+          "Finnish kolme ~ Hungarian harom 'three'",
+          "Finnish nelja ~ Hungarian negy 'four'",
+          "Finnish sata ~ Hungarian szaz 'hundred'"
+        ],
+        "first_seen_at": "2026-12-13T00:00:00Z",
+        "propagating_doc_ids": [
+          "ETY-CMP-001",
+          "ETY-CMP-002",
+          "ETY-CMP-003",
+          "ETY-CMP-009",
+          "ETY-CMP-010"
+        ]
+      },
+      {
+        "slug": "polyglot_etymology_v1_dravidian_agglutinative_morphology_and_its_contact_with_sa",
+        "label": "Dravidian agglutinative morphology and its contact with Sanskrit",
+        "signature_terms": [
+          "Tamil al 'person'",
+          "Telugu alu 'woman'",
+          "Tamil kan 'eye'",
+          "Sanskrit akshi 'eye'",
+          "Tamil nadu 'country'",
+          "Kanarese karpu 'black'",
+          "Tamil iru 'two'",
+          "Brahui Dravidian element"
+        ],
+        "first_seen_at": "1880-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ETY-TXT-009",
+          "ETY-TXT-010",
+          "ETY-TXT-017",
+          "ETY-TXT-019",
+          "ETY-CMP-001"
+        ]
+      },
+      {
+        "slug": "polyglot_etymology_v1_semitic_triliteralism_and_the_nominal_origin_of_the_verb",
+        "label": "Semitic triliteralism and the nominal origin of the verb",
+        "signature_terms": [
+          "Arabic KTB 'write'",
+          "Arabic KaTaBa 'he wrote'",
+          "Arabic KiTaB 'book'",
+          "Hebrew shesh 'six'",
+          "Hebrew ekkad 'one'",
+          "Ethiopic gabarcu 'I made'",
+          "Assyrian daijacu 'I mature corn'",
+          "Aramaic corsai 'throne'"
+        ],
+        "first_seen_at": "1880-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ETY-TXT-015",
+          "ETY-TXT-017",
+          "ETY-TXT-019",
+          "ETY-TXT-020",
+          "ETY-CMP-001"
+        ]
+      },
+      {
+        "slug": "polyglot_etymology_v1_sinitic_and_indo_chinese_monosyllabism_tone_and_script",
+        "label": "Sinitic and Indo-Chinese monosyllabism, tone and script",
+        "signature_terms": [
+          "Chinese ta 'great; greatly'",
+          "Chinese ly 'plough; ox'",
+          "Annamitic ba 'three'",
+          "Cochin-Chinese thap 'ten'",
+          "Cantonese chap 'ten'",
+          "Chinese tone distinctions",
+          "Nagari versus Roman transliteration"
+        ],
+        "first_seen_at": "1880-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ETY-TXT-001",
+          "ETY-TXT-004",
+          "ETY-TXT-015",
+          "ETY-TXT-016",
+          "ETY-TXT-017",
+          "ETY-CMP-001"
+        ]
+      },
+      {
+        "slug": "polyglot_etymology_v1_semantic_drift_specialization_generalization_and_metaphor",
+        "label": "Semantic drift: specialization, generalization and metaphor in word meaning",
+        "signature_terms": [
+          "wonder -> marvel -> admiration",
+          "hap -> chance -> accident",
+          "beginning -> entrance -> commencement",
+          "mouth -> embouchure -> aestuary",
+          "right = ordered",
+          "just = commanded",
+          "German selig 'blessed' ~ E. silly",
+          "German Lust 'pleasure' ~ E. lust"
+        ],
+        "first_seen_at": "1880-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ETY-TXT-007",
+          "ETY-TXT-008",
+          "ETY-TXT-011",
+          "ETY-TXT-012",
+          "ETY-TXT-019",
+          "ETY-TXT-020"
+        ]
+      },
+      {
+        "slug": "polyglot_etymology_v1_latin_french_doublets_and_the_norman_reshaping_of_english",
+        "label": "Latin-French doublets and the Norman reshaping of English",
+        "signature_terms": [
+          "abbreviate : abridge",
+          "balsam : balm",
+          "cadence : chance",
+          "captain : chieftain",
+          "sacristan : sexton",
+          "royal : regal",
+          "pursue : persecute",
+          "cow : beef"
+        ],
+        "first_seen_at": "1880-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ETY-TXT-005",
+          "ETY-TXT-011",
+          "ETY-TXT-012",
+          "ETY-TXT-016"
+        ]
+      },
+      {
+        "slug": "polyglot_etymology_v1_phonetic_decay_emphasis_and_dialectic_regeneration",
+        "label": "Phonetic decay, emphasis and dialectic regeneration",
+        "signature_terms": [
+          "Latin pilus -> periwig -> wig",
+          "Old French meisme -> French meme",
+          "Polynesian orang -> rang, olan, la",
+          "Tahitian po -> mi 'night'",
+          "Kafir ukuhlonipa taboo",
+          "A.S. heafod -> head",
+          "Latin semetipsissimum -> meme"
+        ],
+        "first_seen_at": "1880-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ETY-TXT-002",
+          "ETY-TXT-008",
+          "ETY-TXT-016",
+          "ETY-TXT-019",
+          "ETY-TXT-020"
+        ]
+      },
+      {
+        "slug": "polyglot_etymology_v1_root_theory_monosyllabism_verbal_versus_nominal_roots",
+        "label": "Root theory: monosyllabism, verbal versus nominal roots",
+        "signature_terms": [
+          "Sanskrit as-mi 'I am'",
+          "Sanskrit ad-mi 'I eat'",
+          "Sanskrit vid 'know'",
+          "Chinese ta as noun/verb",
+          "Accadian dugud 'heavy'",
+          "Ba-ntu polysyllabic roots",
+          "Semitic triliteral root"
+        ],
+        "first_seen_at": "1880-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ETY-TXT-002",
+          "ETY-TXT-004",
+          "ETY-TXT-017",
+          "ETY-TXT-019",
+          "ETY-TXT-020"
+        ]
+      },
+      {
+        "slug": "polyglot_etymology_v1_nunnation_and_affix_accretion_in_dravidian_aryan_and_basqu",
+        "label": "Nunnation and affix accretion in Dravidian, Aryan and Basque",
+        "signature_terms": [
+          "Sanskrit euphonic n before c",
+          "Greek teu-men",
+          "Basque mendian 'in the mountain'",
+          "Tamil adu / Telugu di 'that'",
+          "Latin examen",
+          "A.S. a- in a-going",
+          "Dravidian -n plural suffix"
+        ],
+        "first_seen_at": "1880-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ETY-TXT-002",
+          "ETY-TXT-004",
+          "ETY-TXT-010",
+          "ETY-TXT-016",
+          "ETY-TXT-020"
+        ]
+      },
+      {
+        "slug": "polyglot_etymology_v1_loanword_strata_from_arabic_persian_turkish_malay_and_hind",
+        "label": "Loanword strata from Arabic, Persian, Turkish, Malay and Hindustani",
+        "signature_terms": [
+          "Arabic algebra",
+          "Arabic alcohol",
+          "Persian shawl",
+          "Turkish kiosk",
+          "Malay bamboo",
+          "Hindustani punch",
+          "Chinese tea",
+          "Dutch yacht"
+        ],
+        "first_seen_at": "1880-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ETY-TXT-005",
+          "ETY-TXT-011",
+          "ETY-TXT-012"
+        ]
+      },
+      {
+        "slug": "polyglot_etymology_v1_typological_classification_versus_genealogical_philology_w",
+        "label": "Typological classification versus genealogical philology (WALS/Glottolog anchors)",
+        "signature_terms": [
+          "SOV word order",
+          "prefixing versus suffixing",
+          "inclusive/exclusive pronouns",
+          "uvular consonants",
+          "numeral bases",
+          "sex-based gender"
+        ],
+        "first_seen_at": "1880-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ETY-TAX-001",
+          "ETY-TXT-009",
+          "ETY-TXT-015",
+          "ETY-TXT-019",
+          "ETY-TXT-020"
+        ]
+      }
+    ]
+  },
+  "pass3": {
+    "omissions": [
+      {
+        "outlet_doc_id": "ETY-TXT-017",
+        "primary_source_doc_id": "ETY-CMP-001",
+        "fact_key": "ety_txt_017_treats_sanskrit_water_as_a_noun_and_gives_no_notice_",
+        "omitted_fact": "ETY-TXT-017 treats Sanskrit 'water' as a noun and gives no notice that OMW's Japanese synset equivalents are verbal ('to pour; irrigate'), so the semantic drift between the Sanskrit noun and the Japanese synset is omitted.",
+        "primary_quote": "jpn: 注ぐ, 注水+する, 潅漑+する"
+      },
+      {
+        "outlet_doc_id": "ETY-TXT-017",
+        "primary_source_doc_id": "ETY-CMP-001",
+        "fact_key": "the_moon_entry_does_not_record_that_omw_s_persian_equivalent_is_",
+        "omitted_fact": "The moon entry does not record that OMW's Persian equivalent is 'to wander' (سرگردان بودن), a semantic drift away from the celestial noun.",
+        "primary_quote": "fas: سرگردان بودن"
+      },
+      {
+        "outlet_doc_id": "ETY-TXT-017",
+        "primary_source_doc_id": "ETY-CMP-001",
+        "fact_key": "the_wind_entry_does_not_record_that_omw_s_japanese_equivalents_m",
+        "omitted_fact": "The wind entry does not record that OMW's Japanese equivalents mean 'to lift/hang up', not 'wind'.",
+        "primary_quote": "jpn: つり上げる, 吊るし上げる, 吊し上げる"
+      },
+      {
+        "outlet_doc_id": "ETY-TXT-017",
+        "primary_source_doc_id": "ETY-CMP-004",
+        "fact_key": "the_ear_entry_does_not_record_that_omw_s_persian_equivalent_is_w",
+        "omitted_fact": "The ear entry does not record that OMW's Persian equivalent is 'wing' (جناح), a homonym/semantic drift absent from the Sanskrit comparanda.",
+        "primary_quote": "fas: جناح"
+      },
+      {
+        "outlet_doc_id": "ETY-TXT-017",
+        "primary_source_doc_id": "ETY-CMP-005",
+        "fact_key": "the_blood_entry_does_not_record_that_omw_s_japanese_equivalents_",
+        "omitted_fact": "The blood entry does not record that OMW's Japanese equivalents are 'temperament/mental state' rather than the bodily fluid.",
+        "primary_quote": "jpn: 気質, 精神状態, 血気"
+      },
+      {
+        "outlet_doc_id": "ETY-TXT-017",
+        "primary_source_doc_id": "ETY-CMP-006",
+        "fact_key": "the_fish_entry_does_not_record_that_omw_s_japanese_equivalent_is",
+        "omitted_fact": "The fish entry does not record that OMW's Japanese equivalent is the verb 'to angle' (釣る), not the noun 'fish'.",
+        "primary_quote": "jpn: 釣る"
+      },
+      {
+        "outlet_doc_id": "ETY-TXT-017",
+        "primary_source_doc_id": "ETY-CMP-007",
+        "fact_key": "the_drink_entry_does_not_record_that_omw_s_japanese_equivalents_",
+        "omitted_fact": "The drink entry does not record that OMW's Japanese equivalents are 'go up; look up; take' (上がる, 仰ぐ, 取る), a drift away from 'drink'.",
+        "primary_quote": "jpn: 上がる, 仰ぐ, 取る"
+      },
+      {
+        "outlet_doc_id": "ETY-TXT-017",
+        "primary_source_doc_id": "ETY-CMP-008",
+        "fact_key": "the_sleep_entry_does_not_record_that_omw_s_japanese_equivalents_",
+        "omitted_fact": "The sleep entry does not record that OMW's Japanese equivalents are verb/auxiliary forms (寐る, 寝る, ねね+する), not a stable noun.",
+        "primary_quote": "jpn: ねね+する, 寐る, 寝る"
+      },
+      {
+        "outlet_doc_id": "ETY-TXT-009",
+        "primary_source_doc_id": "ETY-CMP-009",
+        "fact_key": "caldwell_s_dravidian_numeral_comparison_invokes_scythian_affinit",
+        "omitted_fact": "Caldwell's Dravidian numeral comparison invokes Scythian affinities but omits the Uralic form 'kaksi' for TWO, present in the comparative matrix.",
+        "primary_quote": "Finnish[Uralic]: kaksi"
+      },
+      {
+        "outlet_doc_id": "ETY-TXT-015",
+        "primary_source_doc_id": "ETY-CMP-004",
+        "fact_key": "earle_s_low_dutch_teutonic_account_of_english_omits_the_uralic_h",
+        "omitted_fact": "Earle's Low Dutch/Teutonic account of English omits the Uralic hand form 'käsi,kämmen' recorded in the cross-family matrix.",
+        "primary_quote": "Finnish[Uralic]: käsi,kämmen"
+      }
+    ]
+  }
+}

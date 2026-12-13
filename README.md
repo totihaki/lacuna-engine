@@ -4,7 +4,17 @@
 
 `mimir-savant-bridge` is a Rust + SurrealDB 4.x macro-synthesis engine built for **SubQ Savant 1.4**. Instead of chunking documents into 500-token fragments for vector search, it packs **2.35M+ tokens** of multilingual historical press dispatches, official gazettes, and primary archival texts into a single chronological dossier and compiles them into a verified knowledge graph in three prefix-cached SSE passes.
 
-Built for the **Subquadratic Contextmaxxing Competition**.
+Built for the **Subquadratic Contextmaxxing Competition** as a modular **Core Engine + Showcase Engines** suite.
+
+---
+
+## Core Engine + Showcase Architecture
+
+- **Core Engine (`src/`):** `SmartBatcher` (`src/batcher.rs`), prefix-cached SSE `SavantClient` (`src/savant.rs`, supporting custom base URLs & 3-pass prompt templates), zero-trust `CitationFirewall` (`src/firewall.rs`), and `ShowcaseSpec` registry (`src/showcases.rs`).
+- **Showcase Engines (`showcases/` + `cargo run -- showcase --engine <id>`):**
+  1. **`propaganda-analysis`** ([guide](showcases/propaganda-analysis/README.md)): Isolates omitted primary facts & synchronized press framing across `2.35M+` tokens of newspapers, cables & statutory decrees.
+  2. **`edition-diff`** ([guide](showcases/edition-diff/README.md)): Tracks `255` years (`1771 → 1842 → 1911 → 1920–1922 → 2026`) of encyclopedia terminological shifts & witness erasure in a single pass.
+  3. **`polyglot-etymology`** ([guide](showcases/polyglot-etymology/README.md)): Synthesizes *Concepticon*, *NorthEuraLex*, *ASJP*, *WALS*, *Glottolog*, *CLTS*, *OpenMultilingualWordnet*, *Monier-Williams Sanskrit*, and *Unicode Unihan* alongside 19th-century comparative grammars across Indo-European, Sinitic/CJK, Dravidian, Uralic & Afro-Asiatic families (`967K` tokens, `0` firewall rejections).
 
 ---
 
@@ -62,6 +72,9 @@ Recorded in [`benchmarks/results.jsonl`](benchmarks/results.jsonl) against chron
 | **328K Diff** (`147` strata, `1771→2026`) | Pass 1 (Entities) | `low` | 328,022 | 0 | 0.0% | 9.20s | 122.35s | 0 |
 | **328K Diff** (`147` strata, `1771→2026`) | Pass 2 (Patterns) | `low` | 327,988 | 327,808 | **99.9%** | **2.62s** | 41.76s | 0 |
 | **328K Diff** (`147` strata, `1771→2026`) | Pass 3 (Collisions) | `low` | 328,052 | 327,808 | **99.9%** | **1.47s** | 67.68s | 0 |
+| **967K Polyglot** (`32` docs, `2.58M` chars) | Pass 1 (Entities) | `low` | 966,887 | 0 | 0.0% | 30.14s | 134.29s | 0 |
+| **967K Polyglot** (`32` docs, `2.58M` chars) | Pass 2 (Patterns) | `low` | 966,883 | 966,656 | **99.98%** | **5.16s** | 127.01s | 0 |
+| **967K Polyglot** (`32` docs, `2.58M` chars) | Pass 3 (Collisions) | `low` | 966,900 | 966,656 | **99.97%** | **6.45s** | 188.04s | 0 |
 
 ### Key Engineering Findings on SubQ Savant 1.4
 1. **Prefix Cache Sensitivity to `reasoning_effort`:** Switching `reasoning_effort` between passes (`low` → `high` in the 323K run) invalidated the prefix cache (`cached_tokens: 0`). Keeping uniform `reasoning_effort` across Passes 1–3 yielded **99.99%–99.996% cache hits** at 1.02M and 2.35M tokens and cut TTFT **6.1×–8.9×** (`74.52s` → `10.17s` at 2.35M tokens).
@@ -84,7 +97,14 @@ export SUBQ_API_KEY="your_key_here"
 cargo run -- smoke-test
 ```
 
-### 3. Run the Bundled Sample Corpus (~50K Tokens)
+### 3. List or Run a Showcase Engine
+```bash
+cargo run -- showcase --list
+export SUBQ_API_KEY="your_key_here"
+cargo run --release -- showcase --engine polyglot-etymology
+```
+
+### 4. Run Any Custom JSONL Corpus (~50K–2.5M Tokens)
 ```bash
 export SUBQ_API_KEY="your_key_here"
 cargo run --release -- corpus-run \
@@ -93,11 +113,12 @@ cargo run --release -- corpus-run \
   --output-json viewer/sample_out.json
 ```
 
-### 4. View the Interactive Forensic Demo (3-Tab Explorer)
-The zero-dependency HTML viewer (`viewer/index.html`) comes pre-populated with three selectable synthesis bundles:
+### 5. View the Interactive Forensic Demo (4-Tab Explorer)
+The zero-dependency HTML viewer (`viewer/index.html`) comes pre-populated with four selectable synthesis bundles:
 - **Live Dec 2026 (News + Law)** ([`viewer/live_dec2026_bundle.json`](viewer/live_dec2026_bundle.json))
 - **2.35M Historical Archive** ([`viewer/demo_bundle.json`](viewer/demo_bundle.json), including the RAG vs. Savant side-by-side comparison)
-- **255-Year Edition Diff (1771→2026)** ([`viewer/edition_diff_1771_2026_bundle.json`](viewer/edition_diff_1771_2026_bundle.json), tracking paradigm shifts & omissions across `1771`, `1842`, `1911`, `1920 Americana`, `1921 Collier's`, `1922 Britannica`, and `2026 Wikipedia`)
+- **255-Year Edition Diff (1771→2026)** ([`viewer/edition_diff_1771_2026_bundle.json`](viewer/edition_diff_1771_2026_bundle.json))
+- **Polyglot Etymology (Multilingual 4M)** ([`viewer/polyglot_etymology_bundle.json`](viewer/polyglot_etymology_bundle.json))
 
 ```bash
 cd viewer && python3 -m http.server 8099

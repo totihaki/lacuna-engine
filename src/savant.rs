@@ -252,15 +252,12 @@ impl SavantClient {
     }
 
     /// Runs Pass 1 (cold load), Pass 2 (cached), and Pass 3 (cached) sequentially
-    /// against the locked dossier prefix.
+    /// against the locked dossier prefix using default propaganda/omission prompts.
     pub async fn run_three_pass_synthesis(
         &self,
         dossier: &LockedDossier,
         canonical_glossary: &str,
     ) -> Result<SynthesisBundle, SavantError> {
-        let mut telemetry = Vec::with_capacity(3);
-        let tier_label = format!("~{}k_tokens", (dossier.total_tokens / 1000).max(1));
-
         let pass1_prompt = format!(
             "TASK: PASS 1 — GLOBAL ENTITY & COREFERENCE RESOLUTION.\n\
              Existing canonical glossary (reuse these exact names where applicable):\n{}\n\n\
@@ -269,23 +266,45 @@ impl SavantClient {
              Emit mentions using ONLY exact DOC_ID strings from the dossier headers. Reason briefly and emit compact JSON.",
             canonical_glossary
         );
+        let pass2_prompt = "TASK: PASS 2 — SYNCHRONIZED FRAMING & LEXICON PROPAGATION.\n\
+             Scan the full chronological dossier for coordinated talking points, unusual shared metaphors, \
+             shared dispatch narratives, or abrupt terminology shifts appearing across distinct outlets/dates within narrow time windows. \
+             Identify up to 8 high-signal narrative frames. Record the earliest RFC3339 timestamp (first_seen_at) where each frame appears and list \
+             all propagating_doc_ids using ONLY exact DOC_ID strings from the dossier headers. Reason briefly and emit compact JSON.";
+        let pass3_prompt = "TASK: PASS 3 — STRUCTURAL OMISSION & CONTRADICTION MATRIX.\n\
+             Compare primary records, official decrees, or detailed reports against competing outlet/chronicle accounts \
+             in the dossier. Flag up to 8 material facts, caveats, or factual contradictions present in one source (primary_source_doc_id) that a specific \
+             later or competing account (outlet_doc_id) omits or contradicts. Include a verbatim primary_quote and cite ONLY \
+             exact DOC_ID strings from the dossier headers. Reason briefly and emit compact JSON.";
+
+        self.run_three_pass_with_prompts(dossier, &pass1_prompt, pass2_prompt, pass3_prompt)
+            .await
+    }
+
+    /// Runs custom 3-pass domain-specific prompts (used by Showcase Engines) sequentially
+    /// against the cached prefix of a locked dossier.
+    pub async fn run_three_pass_with_prompts(
+        &self,
+        dossier: &LockedDossier,
+        pass1_prompt: &str,
+        pass2_prompt: &str,
+        pass3_prompt: &str,
+    ) -> Result<SynthesisBundle, SavantError> {
+        let mut telemetry = Vec::with_capacity(3);
+        let tier_label = format!("~{}k_tokens", (dossier.total_tokens / 1000).max(1));
+
         let (pass1, t1): (Pass1EntityOutput, PassTelemetry) = self
             .execute_custom_pass(
                 "pass1_entities",
                 &tier_label,
                 dossier,
-                &pass1_prompt,
+                pass1_prompt,
                 ReasoningEffort::Low,
                 schema_pass1_entities(),
             )
             .await?;
         telemetry.push(t1);
 
-        let pass2_prompt = "TASK: PASS 2 — SYNCHRONIZED FRAMING & LEXICON PROPAGATION.\n\
-             Scan the full chronological dossier for coordinated talking points, unusual shared metaphors, \
-             shared dispatch narratives, or abrupt terminology shifts appearing across distinct outlets/dates within narrow time windows. \
-             Identify up to 8 high-signal narrative frames. Record the earliest RFC3339 timestamp (first_seen_at) where each frame appears and list \
-             all propagating_doc_ids using ONLY exact DOC_ID strings from the dossier headers. Reason briefly and emit compact JSON.";
         let (pass2, t2): (Pass2FramingOutput, PassTelemetry) = self
             .execute_custom_pass(
                 "pass2_framing",
@@ -298,11 +317,6 @@ impl SavantClient {
             .await?;
         telemetry.push(t2);
 
-        let pass3_prompt = "TASK: PASS 3 — STRUCTURAL OMISSION & CONTRADICTION MATRIX.\n\
-             Compare primary records, official decrees, or detailed reports against competing outlet/chronicle accounts \
-             in the dossier. Flag up to 8 material facts, caveats, or factual contradictions present in one source (primary_source_doc_id) that a specific \
-             later or competing account (outlet_doc_id) omits or contradicts. Include a verbatim primary_quote and cite ONLY \
-             exact DOC_ID strings from the dossier headers. Reason briefly and emit compact JSON.";
         let (pass3, t3): (Pass3OmissionOutput, PassTelemetry) = self
             .execute_custom_pass(
                 "pass3_omissions",
