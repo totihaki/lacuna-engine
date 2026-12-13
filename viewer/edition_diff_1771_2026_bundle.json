@@ -1,0 +1,1131 @@
+{
+  "mission": "255-Year Encyclopedia Edition-Diff Audit (1771 -> 2026)",
+  "batch_id": "edition_diff_1771_2026",
+  "doc_count": 147,
+  "total_chars": 1501027,
+  "telemetry": [
+    {
+      "pass_name": "edition_diff_1771_2026_pass1_entities",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 328022,
+      "cached_tokens": 0,
+      "completion_tokens": 14341,
+      "reasoning_tokens": 10141,
+      "ttft_ms": 9203,
+      "elapsed_ms": 122353
+    },
+    {
+      "pass_name": "edition_diff_1771_2026_pass2_patterns",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 327988,
+      "cached_tokens": 327808,
+      "completion_tokens": 4109,
+      "reasoning_tokens": 2846,
+      "ttft_ms": 2618,
+      "elapsed_ms": 41761
+    },
+    {
+      "pass_name": "edition_diff_1771_2026_pass3_collisions",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 328052,
+      "cached_tokens": 327808,
+      "completion_tokens": 5525,
+      "reasoning_tokens": 4226,
+      "ttft_ms": 1471,
+      "elapsed_ms": 67680
+    }
+  ],
+  "firewall_report": {
+    "batch_id": "edition_diff_1771_2026",
+    "accepted_entities": 40,
+    "accepted_mentions": 70,
+    "rejected_mentions": 0,
+    "accepted_frames": 12,
+    "rejected_frame_edges": 0,
+    "accepted_omissions": 10,
+    "rejected_omissions": 0
+  },
+  "surrealmx_db": "mimir/edition_evolution",
+  "surrealmx_counts": {
+    "document": 147,
+    "synthesis_batch": 1,
+    "entity": 69,
+    "mentions": 70,
+    "frame_pattern": 12,
+    "propagates_frame": 52,
+    "omits_fact": 10
+  },
+  "pass1": {
+    "entities": [
+      {
+        "slug": "ephraim_chambers",
+        "canonical_name": "Ephraim Chambers",
+        "entity_type": "person",
+        "aliases": [
+          "Mr Chambers",
+          "Chambers"
+        ]
+      },
+      {
+        "slug": "julius_caesar",
+        "canonical_name": "Julius Caesar",
+        "entity_type": "person",
+        "aliases": [
+          "Caesar",
+          "Julius Cæsar"
+        ]
+      },
+      {
+        "slug": "sir_isaac_newton",
+        "canonical_name": "Sir Isaac Newton",
+        "entity_type": "person",
+        "aliases": [
+          "Newton",
+          "Sir Isaac Newton"
+        ]
+      },
+      {
+        "slug": "louis_xiv",
+        "canonical_name": "Louis XIV",
+        "entity_type": "person",
+        "aliases": [
+          "Louis XIV."
+        ]
+      },
+      {
+        "slug": "gottfried_wilhelm_leibniz",
+        "canonical_name": "Gottfried Wilhelm Leibniz",
+        "entity_type": "person",
+        "aliases": [
+          "Leibnitz",
+          "Leibniz"
+        ]
+      },
+      {
+        "slug": "james_bradley",
+        "canonical_name": "James Bradley",
+        "entity_type": "person",
+        "aliases": [
+          "Dr Bradley"
+        ]
+      },
+      {
+        "slug": "edmond_halley",
+        "canonical_name": "Edmond Halley",
+        "entity_type": "person",
+        "aliases": [
+          "Dr Halley"
+        ]
+      },
+      {
+        "slug": "marcus_vitruvius_pollio",
+        "canonical_name": "Marcus Vitruvius Pollio",
+        "entity_type": "person",
+        "aliases": [
+          "Vitruvius"
+        ]
+      },
+      {
+        "slug": "paracelsus",
+        "canonical_name": "Paracelsus",
+        "entity_type": "person",
+        "aliases": [
+          "PARACELSUS"
+        ]
+      },
+      {
+        "slug": "william_gilbert",
+        "canonical_name": "William Gilbert",
+        "entity_type": "person",
+        "aliases": [
+          "Gilbert"
+        ]
+      },
+      {
+        "slug": "ren_descartes",
+        "canonical_name": "René Descartes",
+        "entity_type": "person",
+        "aliases": [
+          "Descartes"
+        ]
+      },
+      {
+        "slug": "james_clerk_maxwell",
+        "canonical_name": "James Clerk Maxwell",
+        "entity_type": "person",
+        "aliases": [
+          "Clerk Maxwell",
+          "Maxwell"
+        ]
+      },
+      {
+        "slug": "michael_faraday",
+        "canonical_name": "Michael Faraday",
+        "entity_type": "person",
+        "aliases": [
+          "Faraday"
+        ]
+      },
+      {
+        "slug": "john_dalton",
+        "canonical_name": "John Dalton",
+        "entity_type": "person",
+        "aliases": [
+          "Dalton"
+        ]
+      },
+      {
+        "slug": "antoine_lavoisier",
+        "canonical_name": "Antoine Lavoisier",
+        "entity_type": "person",
+        "aliases": [
+          "Lavoisier"
+        ]
+      },
+      {
+        "slug": "j_ns_jacob_berzelius",
+        "canonical_name": "Jöns Jacob Berzelius",
+        "entity_type": "person",
+        "aliases": [
+          "Berzelius",
+          "J. J. Berzelius"
+        ]
+      },
+      {
+        "slug": "eratosthenes",
+        "canonical_name": "Eratosthenes",
+        "entity_type": "person",
+        "aliases": [
+          "Eratosthenes"
+        ]
+      },
+      {
+        "slug": "hipparchus",
+        "canonical_name": "Hipparchus",
+        "entity_type": "person",
+        "aliases": [
+          "Hipparchus"
+        ]
+      },
+      {
+        "slug": "manetho",
+        "canonical_name": "Manetho",
+        "entity_type": "person",
+        "aliases": [
+          "Manetho"
+        ]
+      },
+      {
+        "slug": "benjamin_franklin",
+        "canonical_name": "Benjamin Franklin",
+        "entity_type": "person",
+        "aliases": [
+          "Franklin",
+          "Benjamin Franklin"
+        ]
+      },
+      {
+        "slug": "alessandro_volta",
+        "canonical_name": "Alessandro Volta",
+        "entity_type": "person",
+        "aliases": [
+          "Volta",
+          "Alessandro Volta"
+        ]
+      },
+      {
+        "slug": "henry_cavendish",
+        "canonical_name": "Henry Cavendish",
+        "entity_type": "person",
+        "aliases": [
+          "Cavendish",
+          "Henry Cavendish"
+        ]
+      },
+      {
+        "slug": "nevil_maskelyne",
+        "canonical_name": "Nevil Maskelyne",
+        "entity_type": "person",
+        "aliases": [
+          "Maskelyne",
+          "Nevil Maskelyne"
+        ]
+      },
+      {
+        "slug": "karl_pearson",
+        "canonical_name": "Karl Pearson",
+        "entity_type": "person",
+        "aliases": [
+          "PEARSON, KARL"
+        ]
+      },
+      {
+        "slug": "albert_einstein",
+        "canonical_name": "Albert Einstein",
+        "entity_type": "person",
+        "aliases": [
+          "EINSTEIN, ALBERT",
+          "Einstein"
+        ]
+      },
+      {
+        "slug": "hans_christian_rsted",
+        "canonical_name": "Hans Christian Ørsted",
+        "entity_type": "person",
+        "aliases": [
+          "OERSTED, Hans Christian",
+          "Oersted"
+        ]
+      },
+      {
+        "slug": "woodrow_wilson",
+        "canonical_name": "Woodrow Wilson",
+        "entity_type": "person",
+        "aliases": [
+          "Woodrow Wilson"
+        ]
+      },
+      {
+        "slug": "herbert_hoover",
+        "canonical_name": "Herbert Hoover",
+        "entity_type": "person",
+        "aliases": [
+          "HOOVER, HERBERT CLARK"
+        ]
+      },
+      {
+        "slug": "david_lloyd_george",
+        "canonical_name": "David Lloyd George",
+        "entity_type": "person",
+        "aliases": [
+          "LLOYD GEORGE, DAVID"
+        ]
+      },
+      {
+        "slug": "edward_jenner",
+        "canonical_name": "Edward Jenner",
+        "entity_type": "person",
+        "aliases": [
+          "Jenner"
+        ]
+      },
+      {
+        "slug": "archimedes",
+        "canonical_name": "Archimedes",
+        "entity_type": "person",
+        "aliases": [
+          "Archimedes"
+        ]
+      },
+      {
+        "slug": "zosimos_of_panopolis",
+        "canonical_name": "Zosimos of Panopolis",
+        "entity_type": "person",
+        "aliases": [
+          "Zosimos of Panopolis"
+        ]
+      },
+      {
+        "slug": "francis_galton",
+        "canonical_name": "Francis Galton",
+        "entity_type": "person",
+        "aliases": [
+          "Galton"
+        ]
+      },
+      {
+        "slug": "guglielmo_marconi",
+        "canonical_name": "Guglielmo Marconi",
+        "entity_type": "person",
+        "aliases": [
+          "Marconi"
+        ]
+      },
+      {
+        "slug": "hippocrates",
+        "canonical_name": "Hippocrates",
+        "entity_type": "person",
+        "aliases": [
+          "Hippocrates"
+        ]
+      },
+      {
+        "slug": "federal_reserve_system",
+        "canonical_name": "Federal Reserve System",
+        "entity_type": "org",
+        "aliases": [
+          "Federal Reserve",
+          "Fed"
+        ]
+      },
+      {
+        "slug": "deutsche_bank",
+        "canonical_name": "Deutsche Bank",
+        "entity_type": "org",
+        "aliases": [
+          "Deutsche Bank"
+        ]
+      },
+      {
+        "slug": "boston_university",
+        "canonical_name": "Boston University",
+        "entity_type": "org",
+        "aliases": [
+          "Boston University"
+        ]
+      },
+      {
+        "slug": "royal_society_of_london",
+        "canonical_name": "Royal Society of London",
+        "entity_type": "org",
+        "aliases": [
+          "Royal Society"
+        ]
+      },
+      {
+        "slug": "lick_observatory",
+        "canonical_name": "Lick Observatory",
+        "entity_type": "org",
+        "aliases": [
+          "Lick Observatory"
+        ]
+      }
+    ],
+    "mentions": [
+      {
+        "doc_id": "ED-1771-001",
+        "entity_slug": "ephraim_chambers",
+        "canonical_name": "Ephraim Chambers",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED-1771-005",
+        "entity_slug": "julius_caesar",
+        "canonical_name": "Julius Caesar",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "ED-1771-013",
+        "entity_slug": "sir_isaac_newton",
+        "canonical_name": "Sir Isaac Newton",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1771-015",
+        "entity_slug": "louis_xiv",
+        "canonical_name": "Louis XIV",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1771-015",
+        "entity_slug": "gottfried_wilhelm_leibniz",
+        "canonical_name": "Gottfried Wilhelm Leibniz",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED-1771-008",
+        "entity_slug": "james_bradley",
+        "canonical_name": "James Bradley",
+        "confidence": 0.96
+      },
+      {
+        "doc_id": "ED-1771-020",
+        "entity_slug": "edmond_halley",
+        "canonical_name": "Edmond Halley",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "ED-1771-026",
+        "entity_slug": "marcus_vitruvius_pollio",
+        "canonical_name": "Marcus Vitruvius Pollio",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1842-001",
+        "entity_slug": "paracelsus",
+        "canonical_name": "Paracelsus",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-001",
+        "entity_slug": "william_gilbert",
+        "canonical_name": "William Gilbert",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-001",
+        "entity_slug": "ren_descartes",
+        "canonical_name": "René Descartes",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-001",
+        "entity_slug": "james_clerk_maxwell",
+        "canonical_name": "James Clerk Maxwell",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-001",
+        "entity_slug": "michael_faraday",
+        "canonical_name": "Michael Faraday",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-005",
+        "entity_slug": "john_dalton",
+        "canonical_name": "John Dalton",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-005",
+        "entity_slug": "antoine_lavoisier",
+        "canonical_name": "Antoine Lavoisier",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-005",
+        "entity_slug": "j_ns_jacob_berzelius",
+        "canonical_name": "Jöns Jacob Berzelius",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED-1911-006",
+        "entity_slug": "eratosthenes",
+        "canonical_name": "Eratosthenes",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-006",
+        "entity_slug": "hipparchus",
+        "canonical_name": "Hipparchus",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-006",
+        "entity_slug": "manetho",
+        "canonical_name": "Manetho",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-007",
+        "entity_slug": "benjamin_franklin",
+        "canonical_name": "Benjamin Franklin",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-007",
+        "entity_slug": "alessandro_volta",
+        "canonical_name": "Alessandro Volta",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-008",
+        "entity_slug": "henry_cavendish",
+        "canonical_name": "Henry Cavendish",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-008",
+        "entity_slug": "nevil_maskelyne",
+        "canonical_name": "Nevil Maskelyne",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED-1921-008",
+        "entity_slug": "karl_pearson",
+        "canonical_name": "Karl Pearson",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1921-010",
+        "entity_slug": "albert_einstein",
+        "canonical_name": "Albert Einstein",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1920-011",
+        "entity_slug": "hans_christian_rsted",
+        "canonical_name": "Hans Christian Ørsted",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1922-007",
+        "entity_slug": "woodrow_wilson",
+        "canonical_name": "Woodrow Wilson",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1922-013",
+        "entity_slug": "herbert_hoover",
+        "canonical_name": "Herbert Hoover",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1922-005",
+        "entity_slug": "david_lloyd_george",
+        "canonical_name": "David Lloyd George",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-038",
+        "entity_slug": "edward_jenner",
+        "canonical_name": "Edward Jenner",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-003",
+        "entity_slug": "archimedes",
+        "canonical_name": "Archimedes",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-002",
+        "entity_slug": "zosimos_of_panopolis",
+        "canonical_name": "Zosimos of Panopolis",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "ED-2026-018",
+        "entity_slug": "francis_galton",
+        "canonical_name": "Francis Galton",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-040",
+        "entity_slug": "guglielmo_marconi",
+        "canonical_name": "Guglielmo Marconi",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-028",
+        "entity_slug": "hippocrates",
+        "canonical_name": "Hippocrates",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-019",
+        "entity_slug": "federal_reserve_system",
+        "canonical_name": "Federal Reserve System",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED-1920-006",
+        "entity_slug": "deutsche_bank",
+        "canonical_name": "Deutsche Bank",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1920-010",
+        "entity_slug": "boston_university",
+        "canonical_name": "Boston University",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-007",
+        "entity_slug": "royal_society_of_london",
+        "canonical_name": "Royal Society of London",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED-1921-001",
+        "entity_slug": "lick_observatory",
+        "canonical_name": "Lick Observatory",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-003",
+        "entity_slug": "galileo_galilei",
+        "canonical_name": "Galileo Galilei",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1921-007",
+        "entity_slug": "humphry_davy",
+        "canonical_name": "Humphry Davy",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-005",
+        "entity_slug": "j_j_thomson",
+        "canonical_name": "J. J. Thomson",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-005",
+        "entity_slug": "ernest_rutherford",
+        "canonical_name": "Ernest Rutherford",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-005",
+        "entity_slug": "niels_bohr",
+        "canonical_name": "Niels Bohr",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1922-002",
+        "entity_slug": "henry_moseley",
+        "canonical_name": "Henry Moseley",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED-2026-028",
+        "entity_slug": "florence_nightingale",
+        "canonical_name": "Florence Nightingale",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-028",
+        "entity_slug": "john_snow",
+        "canonical_name": "John Snow",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-028",
+        "entity_slug": "robert_koch",
+        "canonical_name": "Robert Koch",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-028",
+        "entity_slug": "edwin_chadwick",
+        "canonical_name": "Edwin Chadwick",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-028",
+        "entity_slug": "joseph_bazalgette",
+        "canonical_name": "Joseph Bazalgette",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED-2026-032",
+        "entity_slug": "marcus_vitruvius_pollio",
+        "canonical_name": "Marcus Vitruvius Pollio",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-008",
+        "entity_slug": "ptolemy",
+        "canonical_name": "Ptolemy",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-008",
+        "entity_slug": "robert_hooke",
+        "canonical_name": "Robert Hooke",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-008",
+        "entity_slug": "christiaan_huygens",
+        "canonical_name": "Christiaan Huygens",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-008",
+        "entity_slug": "johannes_kepler",
+        "canonical_name": "Johannes Kepler",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-005",
+        "entity_slug": "aristotle",
+        "canonical_name": "Aristotle",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-005",
+        "entity_slug": "democritus",
+        "canonical_name": "Democritus",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-005",
+        "entity_slug": "epicurus",
+        "canonical_name": "Epicurus",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-005",
+        "entity_slug": "lucretius",
+        "canonical_name": "Lucretius",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-005",
+        "entity_slug": "robert_boyle",
+        "canonical_name": "Robert Boyle",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-001",
+        "entity_slug": "thomas_young",
+        "canonical_name": "Thomas Young",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-1911-001",
+        "entity_slug": "augustin_jean_fresnel",
+        "canonical_name": "Augustin-Jean Fresnel",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-030",
+        "entity_slug": "john_harrison",
+        "canonical_name": "John Harrison",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED-2026-030",
+        "entity_slug": "vasco_da_gama",
+        "canonical_name": "Vasco da Gama",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-030",
+        "entity_slug": "christopher_columbus",
+        "canonical_name": "Christopher Columbus",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-030",
+        "entity_slug": "ferdinand_magellan",
+        "canonical_name": "Ferdinand Magellan",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-040",
+        "entity_slug": "heinrich_hertz",
+        "canonical_name": "Heinrich Hertz",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED-2026-040",
+        "entity_slug": "reginald_fessenden",
+        "canonical_name": "Reginald Fessenden",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED-2026-040",
+        "entity_slug": "edwin_howard_armstrong",
+        "canonical_name": "Edwin Howard Armstrong",
+        "confidence": 0.98
+      }
+    ]
+  },
+  "pass2": {
+    "frames": [
+      {
+        "slug": "edition_diff_1771_2026_alchemy_to_chemistry_transmutation_renamed_as_early_chemi",
+        "label": "Alchemy to chemistry: transmutation renamed as early chemical practice",
+        "signature_terms": [
+          "alchemy",
+          "transmutation",
+          "philosopher's stone",
+          "prima materia",
+          "iatrochemistry",
+          "chemistry"
+        ],
+        "first_seen_at": "1771-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED-1771-001",
+          "ED-1911-003",
+          "ED-1920-001",
+          "ED-2026-002"
+        ]
+      },
+      {
+        "slug": "edition_diff_1771_2026_astronomy_from_positional_observation_to_astrophysics_and",
+        "label": "Astronomy from positional observation to astrophysics and cosmology",
+        "signature_terms": [
+          "astronomy",
+          "astrometry",
+          "astrophysics",
+          "celestial mechanics",
+          "parallax",
+          "precession",
+          "cosmology"
+        ],
+        "first_seen_at": "1771-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED-1771-028",
+          "ED-1771-008",
+          "ED-1911-004",
+          "ED-1920-002",
+          "ED-1922-001",
+          "ED-2026-004"
+        ]
+      },
+      {
+        "slug": "edition_diff_1771_2026_chronology_from_sacred_computation_to_archaeological_deep",
+        "label": "Chronology from sacred computation to archaeological deep time",
+        "signature_terms": [
+          "chronology",
+          "Anno Mundi",
+          "Assyriology",
+          "archaeology",
+          "radiocarbon dating",
+          "deep time"
+        ],
+        "first_seen_at": "1771-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED-1771-002",
+          "ED-1911-006",
+          "ED-1920-008",
+          "ED-2026-012"
+        ]
+      },
+      {
+        "slug": "edition_diff_1771_2026_calendar_from_julian_gregorian_reform_to_plural_algorithm",
+        "label": "Calendar from Julian/Gregorian reform to plural algorithmic timekeeping",
+        "signature_terms": [
+          "calendar",
+          "Julian calendar",
+          "Gregorian calendar",
+          "intercalation",
+          "lunar cycle",
+          "fiscal calendar"
+        ],
+        "first_seen_at": "1771-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED-1771-005",
+          "ED-1771-014",
+          "ED-1920-005",
+          "ED-2026-008"
+        ]
+      },
+      {
+        "slug": "edition_diff_1771_2026_electricity_from_subtle_fluid_to_electromagnetic_field_an",
+        "label": "Electricity from subtle fluid to electromagnetic field and engineering",
+        "signature_terms": [
+          "electric fluid",
+          "Leyden jar",
+          "electromagnetism",
+          "voltaic pile",
+          "Faraday induction",
+          "electric field"
+        ],
+        "first_seen_at": "1771-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED-1771-024",
+          "ED-1771-025",
+          "ED-1911-007",
+          "ED-1920-011",
+          "ED-1921-007",
+          "ED-2026-017"
+        ]
+      },
+      {
+        "slug": "edition_diff_1771_2026_atom_from_indivisible_particle_to_quantum_structured_matt",
+        "label": "Atom from indivisible particle to quantum-structured matter",
+        "signature_terms": [
+          "atom",
+          "atomic weight",
+          "Daltonian theory",
+          "electron",
+          "nucleus",
+          "isotope",
+          "quantum orbital"
+        ],
+        "first_seen_at": "1771-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED-1771-023",
+          "ED-1911-005",
+          "ED-1922-002",
+          "ED-2026-005"
+        ]
+      },
+      {
+        "slug": "edition_diff_1771_2026_aether_erased_into_relativity_and_interferometric_null_re",
+        "label": "Aether erased into relativity and interferometric null results",
+        "signature_terms": [
+          "aether",
+          "ether",
+          "luminiferous medium",
+          "interferometer",
+          "Michelson-Morley experiment",
+          "special relativity",
+          "general relativity"
+        ],
+        "first_seen_at": "1911-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED-1911-001",
+          "ED-1921-016",
+          "ED-1922-011",
+          "ED-1922-016",
+          "ED-2026-025",
+          "ED-2026-036"
+        ]
+      },
+      {
+        "slug": "edition_diff_1771_2026_gravitation_from_newtonian_attraction_to_relativistic_spa",
+        "label": "Gravitation from Newtonian attraction to relativistic spacetime curvature",
+        "signature_terms": [
+          "gravitation",
+          "inverse square law",
+          "gravitational constant",
+          "general relativity",
+          "spacetime curvature",
+          "equivalence principle"
+        ],
+        "first_seen_at": "1911-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED-1911-008",
+          "ED-2026-022"
+        ]
+      },
+      {
+        "slug": "edition_diff_1771_2026_miasma_and_quarantine_displaced_by_germ_theory_and_vaccin",
+        "label": "Miasma and quarantine displaced by germ theory and vaccination",
+        "signature_terms": [
+          "miasma",
+          "contagion",
+          "quarantine",
+          "germ theory",
+          "vaccination",
+          "herd immunity"
+        ],
+        "first_seen_at": "1920-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED-1920-022",
+          "ED-1920-024",
+          "ED-2026-028",
+          "ED-2026-035",
+          "ED-2026-038"
+        ]
+      },
+      {
+        "slug": "edition_diff_1771_2026_sovereign_immunity_narrowed_into_restrictive_state_immuni",
+        "label": "Sovereign immunity narrowed into restrictive state immunity and Crown liability",
+        "signature_terms": [
+          "sovereign immunity",
+          "crown immunity",
+          "rex non potest peccare",
+          "state immunity",
+          "restrictive immunity",
+          "waiver of immunity"
+        ],
+        "first_seen_at": "1920-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED-1920-023",
+          "ED-2026-037"
+        ]
+      },
+      {
+        "slug": "edition_diff_1771_2026_monetary_authority_from_gold_bimetallic_standard_to_centr",
+        "label": "Monetary authority from gold/bimetallic standard to central banking and fiat inflation",
+        "signature_terms": [
+          "gold standard",
+          "bimetallism",
+          "central bank",
+          "Federal Reserve",
+          "inflation",
+          "fiat money",
+          "monetary policy"
+        ],
+        "first_seen_at": "1920-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED-1920-006",
+          "ED-1922-007",
+          "ED-1922-010",
+          "ED-2026-007",
+          "ED-2026-010",
+          "ED-2026-019",
+          "ED-2026-021"
+        ]
+      },
+      {
+        "slug": "edition_diff_1771_2026_eugenics_from_hereditarian_reform_to_discredited_coercion",
+        "label": "Eugenics from hereditarian reform to discredited coercion and liberal eugenics",
+        "signature_terms": [
+          "eugenics",
+          "positive eugenics",
+          "negative eugenics",
+          "sterilisation",
+          "degeneration",
+          "liberal eugenics"
+        ],
+        "first_seen_at": "1921-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED-1921-008",
+          "ED-2026-018"
+        ]
+      }
+    ]
+  },
+  "pass3": {
+    "omissions": [
+      {
+        "outlet_doc_id": "ED-2026-002",
+        "primary_source_doc_id": "ED-1771-001",
+        "fact_key": "the_1771_text_places_alchemy_inside_chambers_s_classification_of",
+        "omitted_fact": "The 1771 text places alchemy inside Chambers's classification of chemistry as one of the 'latent powers and properties of bodies'; the 2026 Alchemy article instead treats it as an ancient protoscientific tradition with Hellenistic Egyptian, Islamic, Indian, Chinese and European histories, etymology and modern scholarly debates, dropping the 1771 classificatory frame.",
+        "primary_quote": "ALCHEMY. NATURAL MAGIC, &c."
+      },
+      {
+        "outlet_doc_id": "ED-2026-012",
+        "primary_source_doc_id": "ED-1771-002",
+        "fact_key": "the_1771_preface_presents_chronology_as_part_of_a_general_encycl",
+        "omitted_fact": "The 1771 preface presents chronology as part of a general encyclopedia's universal history; the 2026 Chronology article defines it as a science of arranging events, calendars, eras, prehistory, synchronism and dating methods, without the 1771 editorial promise.",
+        "primary_quote": "general view of universal history and chronology"
+      },
+      {
+        "outlet_doc_id": "ED-2026-004",
+        "primary_source_doc_id": "ED-1771-003",
+        "fact_key": "the_1771_volume_presents_astronomy_as_a_dictionary_article_compi",
+        "omitted_fact": "The 1771 volume presents astronomy as a dictionary article compiled by a named contributor; the 2026 Astronomy article treats it as a natural science with subfields, observational methods, history and astrophysics, omitting personal compiler attribution.",
+        "primary_quote": "Astronomy and Navigation were compiled, the one by Dr Thomas Thomson, and the other by Dr Andrew Mackay"
+      },
+      {
+        "outlet_doc_id": "ED-2026-030",
+        "primary_source_doc_id": "ED-1771-004",
+        "fact_key": "the_1771_text_lists_navigation_among_mathematical_articles_furni",
+        "omitted_fact": "The 1771 text lists navigation among mathematical articles furnished by Andrew Mackay; the 2026 Navigation article defines navigation as the monitoring and control of craft movement across land, sea, air and space, with a history from Polynesian wayfinding to GNSS, omitting the 1771 contributor list.",
+        "primary_quote": "Navigation, Paralax, Pendulum, Projection of the Sphere, and Ship-Building, were furnished by the late Andrew Mackay"
+      },
+      {
+        "outlet_doc_id": "ED-2026-008",
+        "primary_source_doc_id": "ED-1771-005",
+        "fact_key": "the_1771_work_embeds_calendar_material_under_the_letter_a_includ",
+        "omitted_fact": "The 1771 work embeds calendar material under the letter A, including dominical letters and Roman voting ballots; the 2026 Calendar article presents calendars as systems for organizing days, with solar, lunar and lunisolar types and Gregorian, religious, national and fiscal uses, not the 1771 dominical-letter entry.",
+        "primary_quote": "A, in the Julian calendar, is the first of the seven DOMINICAL letters."
+      },
+      {
+        "outlet_doc_id": "ED-2026-033",
+        "primary_source_doc_id": "ED-1771-008",
+        "fact_key": "the_1771_passage_treats_precession_only_as_a_small_correction_in",
+        "omitted_fact": "The 1771 passage treats precession only as a small correction in Bradley's aberration observations aimed at detecting annual parallax; the 2026 Precession article defines precession generally, distinguishes torque-free and torque-induced cases, and covers axial, apsidal and nodal astronomical precession.",
+        "primary_quote": "allowing for the difference of declination on account of the precession of the equinox."
+      },
+      {
+        "outlet_doc_id": "ED-2026-005",
+        "primary_source_doc_id": "ED-1771-023",
+        "fact_key": "the_1771_text_uses_atom_in_a_metaphysical_critique_of_sound_and_",
+        "omitted_fact": "The 1771 text uses 'atom' in a metaphysical critique of sound and ethereal explanations; the 2026 Atom article presents atoms as the basic particles of chemical elements, with nuclei, electrons, isotopes, quantum orbitals and subatomic structure, dropping the 1771 polemic.",
+        "primary_quote": "merely a mode of existence competent to every atom of matter"
+      },
+      {
+        "outlet_doc_id": "ED-2026-017",
+        "primary_source_doc_id": "ED-1771-024",
+        "fact_key": "the_1771_article_debates_whether_the_electrical_fluid_is_the_med",
+        "omitted_fact": "The 1771 article debates whether the electrical fluid is the medium of sound, citing exhausted-receiver experiments and meteors; the 2026 Electricity article treats electricity as charge, current, field and electromagnetism, with no discussion of sound propagation.",
+        "primary_quote": "the electrical fluid will naturally occur as the proper one"
+      },
+      {
+        "outlet_doc_id": "ED-2026-039",
+        "primary_source_doc_id": "ED-1771-026",
+        "fact_key": "the_1771_text_cites_vitruvius_narrowly_as_an_authority_on_the_ar",
+        "omitted_fact": "The 1771 text cites Vitruvius narrowly as an authority on the architectural abacus; the 2026 Vitruvius article gives a full biography and account of De architectura, its scope, human proportions, rediscovery and the 2026 identification of his basilica at Fano.",
+        "primary_quote": "Vitruvius tells us the abacus was originally intended to represent a square tile laid over an urn, or rather over a basket."
+      },
+      {
+        "outlet_doc_id": "ED-2026-003",
+        "primary_source_doc_id": "ED-1771-030",
+        "fact_key": "the_1771_entry_gives_a_compressed_anecdotal_life_of_archimedes_c",
+        "omitted_fact": "The 1771 entry gives a compressed anecdotal life of Archimedes centered on inventions and his death; the 2026 Archimedes article details his mathematics, method of exhaustion, mechanical method, writings, war machines and legacy, replacing the 1771 summary.",
+        "primary_quote": "He was killed by a Roman soldier, who struck him on the head with a sword, while he was engaged in drawing a geometrical figure on the sand."
+      }
+    ]
+  }
+}

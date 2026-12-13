@@ -144,6 +144,7 @@ struct CompletionTokensDetails {
 pub struct SavantClient {
     http: reqwest::Client,
     api_key: String,
+    base_url: String,
     max_tokens: u32,
 }
 
@@ -158,8 +159,14 @@ impl SavantClient {
         Ok(Self {
             http,
             api_key: api_key.into(),
+            base_url: SAVANT_BASE_URL.to_string(),
             max_tokens: DEFAULT_MAX_TOKENS,
         })
+    }
+
+    pub fn with_base_url(mut self, base_url: impl Into<String>) -> Self {
+        self.base_url = base_url.into();
+        self
     }
 
     pub fn with_max_tokens(mut self, max_tokens: u32) -> Self {
@@ -195,7 +202,7 @@ impl SavantClient {
 
         let resp = self
             .http
-            .post(SAVANT_BASE_URL)
+            .post(&self.base_url)
             .headers(headers)
             .json(&payload)
             .send()
@@ -400,7 +407,7 @@ impl SavantClient {
             let attempt_start = Instant::now();
             match self
                 .http
-                .post(SAVANT_BASE_URL)
+                .post(&self.base_url)
                 .headers(headers.clone())
                 .json(&payload)
                 .send()

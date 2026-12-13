@@ -59,6 +59,9 @@ Recorded in [`benchmarks/results.jsonl`](benchmarks/results.jsonl) against chron
 | **2.35M** (`3,030` docs) | Pass 1 (Entities) | `low` | 2,355,946 | 0 | 0.0% | 74.52s | 263.71s | 5 *(dropped)* |
 | **2.35M** (`3,030` docs) | Pass 2 (Framing) | `low` | 2,355,926 | 2,355,712 | **99.99%** | **12.22s** | 103.40s | 0 |
 | **2.35M** (`3,030` docs) | Pass 3 (Omissions) | `low` | 2,355,929 | 2,355,840 | **99.996%** | **10.17s** | 871.41s | 0 |
+| **328K Diff** (`147` strata, `1771→2026`) | Pass 1 (Entities) | `low` | 328,022 | 0 | 0.0% | 9.20s | 122.35s | 0 |
+| **328K Diff** (`147` strata, `1771→2026`) | Pass 2 (Patterns) | `low` | 327,988 | 327,808 | **99.9%** | **2.62s** | 41.76s | 0 |
+| **328K Diff** (`147` strata, `1771→2026`) | Pass 3 (Collisions) | `low` | 328,052 | 327,808 | **99.9%** | **1.47s** | 67.68s | 0 |
 
 ### Key Engineering Findings on SubQ Savant 1.4
 1. **Prefix Cache Sensitivity to `reasoning_effort`:** Switching `reasoning_effort` between passes (`low` → `high` in the 323K run) invalidated the prefix cache (`cached_tokens: 0`). Keeping uniform `reasoning_effort` across Passes 1–3 yielded **99.99%–99.996% cache hits** at 1.02M and 2.35M tokens and cut TTFT **6.1×–8.9×** (`74.52s` → `10.17s` at 2.35M tokens).
@@ -69,10 +72,10 @@ Recorded in [`benchmarks/results.jsonl`](benchmarks/results.jsonl) against chron
 
 ## Quickstart
 
-### 1. Verify the Citation Firewall & Idempotent Graph Writes (Zero External Deps)
-Runs an isolated in-memory SurrealDB (`mem://`) test proving hallucinated `DOC_ID` rejection, `math::max` confidence merging, alias deduplication, and zero duplicate edges across repeated batch runs:
+### 1. Verify the Citation Firewall, Idempotent Graph Writes & SSE Streaming Client (Zero External Deps)
+Runs the in-memory SurrealDB (`mem://`) Citation Firewall suite AND the `wiremock` SSE integration tests (`SavantClient::with_base_url`, `x-session-id` / `prompt_cache_key` headers, `429` backoff retry, and `TruncatedByReasoning` detection):
 ```bash
-cargo test --test firewall_idempotency -- --nocapture
+cargo test -- --nocapture
 ```
 
 ### 2. Smoke-Test SubQ Savant 1.4 Connectivity
@@ -90,8 +93,12 @@ cargo run --release -- corpus-run \
   --output-json viewer/sample_out.json
 ```
 
-### 4. View the Interactive Forensic Demo
-The zero-dependency HTML viewer (`viewer/index.html`) comes pre-populated with our 2.35M-token [`viewer/demo_bundle.json`](viewer/demo_bundle.json) (including the RAG vs. Savant side-by-side comparison):
+### 4. View the Interactive Forensic Demo (3-Tab Explorer)
+The zero-dependency HTML viewer (`viewer/index.html`) comes pre-populated with three selectable synthesis bundles:
+- **Live Dec 2026 (News + Law)** ([`viewer/live_dec2026_bundle.json`](viewer/live_dec2026_bundle.json))
+- **2.35M Historical Archive** ([`viewer/demo_bundle.json`](viewer/demo_bundle.json), including the RAG vs. Savant side-by-side comparison)
+- **255-Year Edition Diff (1771→2026)** ([`viewer/edition_diff_1771_2026_bundle.json`](viewer/edition_diff_1771_2026_bundle.json), tracking paradigm shifts & omissions across `1771`, `1842`, `1911`, `1920 Americana`, `1921 Collier's`, `1922 Britannica`, and `2026 Wikipedia`)
+
 ```bash
 cd viewer && python3 -m http.server 8099
 # Open http://localhost:8099
