@@ -1,0 +1,1293 @@
+{
+  "batch_id": "batch_01a274fc3ee3777e8182897d4952e8ff",
+  "doc_count": 95,
+  "approx_tokens": 3507445,
+  "doc_sources": [
+    {
+      "doc_id": "P0006",
+      "source": "WLB_lyra_lectures_on_the_science_of_language.txt",
+      "published_at": "1880-01-01",
+      "doc_type": "classical_philology_treatise",
+      "approx_tokens": 2037
+    },
+    {
+      "doc_id": "P0007",
+      "source": "WLB_lyra_lectures_on_the_science_of_language.txt",
+      "published_at": "1880-01-01",
+      "doc_type": "classical_philology_treatise",
+      "approx_tokens": 2035
+    },
+    {
+      "doc_id": "P0008",
+      "source": "wishlist_wave5/WLB_lyra_a_sanskrit_english_dictionary.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31347
+    },
+    {
+      "doc_id": "P0009",
+      "source": "wishlist_mega20/WLB_lyra_a_dictionary_of_the_gaelic_language.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31369
+    },
+    {
+      "doc_id": "P0010",
+      "source": "wishlist_wave1/WLB_lyra_lectures_on_the_science_of_language.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31321
+    },
+    {
+      "doc_id": "P0011",
+      "source": "wishlist_mega20/WLB_lyra_an_etymological_dictionary_of_the_gaelic_languag.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31405
+    },
+    {
+      "doc_id": "P0012",
+      "source": "wishlist_wave2/WLB_lyra_an_etymological_dictionary_of_the_english_langua.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31760
+    },
+    {
+      "doc_id": "P0013",
+      "source": "wishlist_wave6/WLB_lyra_introduction_to_the_science_of_language.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31747
+    },
+    {
+      "doc_id": "P0014",
+      "source": "wishlist_mega20/WLB_lyra_an_american_dictionary_of_the_english_language.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31318
+    },
+    {
+      "doc_id": "P0015",
+      "source": "wishlist_mega20/WLB_lyra_an_anglo_saxon_dictionary.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31505
+    },
+    {
+      "doc_id": "P0016",
+      "source": "wishlist_mega20/WLB_lyra_the_english_language.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31423
+    },
+    {
+      "doc_id": "P0017",
+      "source": "wishlist_wave3/WLC_pascal_a_history_of_inventions_and_discoveries.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31331
+    },
+    {
+      "doc_id": "P0018",
+      "source": "wishlist_mega20/WLB_lyra_a_sanskrit_grammar.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31346
+    },
+    {
+      "doc_id": "P0019",
+      "source": "wishlist_wave3/WLB_cassian_the_chronology_of_ancient_nations.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31338
+    },
+    {
+      "doc_id": "P0020",
+      "source": "wishlist_mega20/WLB_cassian_chronicon.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31289
+    },
+    {
+      "doc_id": "P0021",
+      "source": "wishlist_mega20/WLB_lyra_a_latin_dictionary.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31445
+    },
+    {
+      "doc_id": "P0022",
+      "source": "wishlist_wave3/WLB_lyra_a_comparative_grammar_of_the_dravidian_languages.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31387
+    },
+    {
+      "doc_id": "P0023",
+      "source": "wishlist_mega20/WLB_lyra_a_compendious_dictionary_of_the_english_language.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31491
+    },
+    {
+      "doc_id": "P0024",
+      "source": "wishlist_mega20/WLB_lyra_a_grammar_of_the_latin_language.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31325
+    },
+    {
+      "doc_id": "P0025",
+      "source": "wishlist_mega20/WLB_lyra_a_grammar_of_the_greek_language.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 35274
+    },
+    {
+      "doc_id": "P0026",
+      "source": "wishlist_wave4/WLB_orpheus_the_religion_of_the_ancient_celts.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31379
+    },
+    {
+      "doc_id": "P0027",
+      "source": "wishlist_mega20/WLB_orpheus_the_mysteries_of_mithra.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31313
+    },
+    {
+      "doc_id": "P0028",
+      "source": "wishlist_mega20/WLB_silvan_observations_on_madness_and_melancholy.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31312
+    },
+    {
+      "doc_id": "P0029",
+      "source": "wishlist_mega20/WLB_lyra_a_dictionary_of_the_english_language.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31382
+    },
+    {
+      "doc_id": "P0030",
+      "source": "wishlist_mega20/WLC_humboldt_physical_geography.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31449
+    },
+    {
+      "doc_id": "P0031",
+      "source": "wishlist_wave4/WLB_lyra_the_philology_of_the_english_tongue.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31343
+    },
+    {
+      "doc_id": "P0032",
+      "source": "wishlist_wave6/WLB_cassian_a_new_analysis_of_chronology.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31572
+    },
+    {
+      "doc_id": "P0033",
+      "source": "wishlist_wave6/WLB_orpheus_the_mythology_of_the_aryan_nations.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31443
+    },
+    {
+      "doc_id": "P0034",
+      "source": "wishlist_wave5/WLB_orpheus_the_elder_edda_of_saemund_sigfusson.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31367
+    },
+    {
+      "doc_id": "P0035",
+      "source": "wishlist_wave2/WLB_orpheus_the_ancient_fragments.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31441
+    },
+    {
+      "doc_id": "P0036",
+      "source": "wishlist_mega20/WLB_lyra_a_dictionary_of_the_welsh_language.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31804
+    },
+    {
+      "doc_id": "P0037",
+      "source": "wishlist_wave2/WLB_thalia_a_general_history_of_music.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31307
+    },
+    {
+      "doc_id": "P0038",
+      "source": "wishlist_mega20/WLB_orpheus_the_age_of_fable.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31360
+    },
+    {
+      "doc_id": "P0039",
+      "source": "wishlist_mega20/WLB_severin_the_herald_and_genealogist.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31412
+    },
+    {
+      "doc_id": "P0040",
+      "source": "wishlist_mega20/WLB_orpheus_the_mythology_of_ancient_greece_and_italy.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31331
+    },
+    {
+      "doc_id": "P0041",
+      "source": "wishlist_wave6/WLB_lyra_a_comparative_grammar_of_the_south_african_bantu.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31370
+    },
+    {
+      "doc_id": "P0042",
+      "source": "wishlist_wave2/WLB_orpheus_hindu_mythology_vedic_and_puranic.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31350
+    },
+    {
+      "doc_id": "P0043",
+      "source": "wishlist_wave5/WLB_lyra_the_principles_of_comparative_philology.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31409
+    },
+    {
+      "doc_id": "P0044",
+      "source": "wishlist_mega20/WLB_orpheus_myths_and_legends_of_ancient_greece_and_rome.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31371
+    },
+    {
+      "doc_id": "P0045",
+      "source": "wishlist_wave1/WLA_justina_ancient_law.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31284
+    },
+    {
+      "doc_id": "P0046",
+      "source": "wishlist_mega20/WLB_orpheus_the_religion_of_the_ancient_egyptians.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31320
+    },
+    {
+      "doc_id": "P0047",
+      "source": "wishlist_mega20/WLB_orpheus_the_religion_of_the_veda.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31449
+    },
+    {
+      "doc_id": "P0048",
+      "source": "wishlist_mega20/WLB_tocqueville_outlines_of_sociology.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31458
+    },
+    {
+      "doc_id": "P0049",
+      "source": "wishlist_mega20/WLB_tocqueville_the_psychology_of_peoples.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31429
+    },
+    {
+      "doc_id": "P0050",
+      "source": "wishlist_mega20/WLB_orpheus_egyptian_ideas_of_the_future_life.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31317
+    },
+    {
+      "doc_id": "P0051",
+      "source": "wishlist_wave2/WLB_severin_the_book_of_dignities.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31435
+    },
+    {
+      "doc_id": "P0052",
+      "source": "wishlist_wave2/WLB_cassian_the_annals_of_the_world.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31288
+    },
+    {
+      "doc_id": "P0053",
+      "source": "wishlist_mega20/WLB_cassian_chronographia.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 33045
+    },
+    {
+      "doc_id": "P0054",
+      "source": "wishlist_mega20/WLB_hypatia_the_metaphysics_of_aristotle.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 32834
+    },
+    {
+      "doc_id": "P0055",
+      "source": "wishlist_mega20/WLB_severin_the_history_of_the_decline_and_fall_of_the_roman.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31293
+    },
+    {
+      "doc_id": "P0056",
+      "source": "wishlist_mega20/WLB_hypatia_the_dialogues_of_plato.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31317
+    },
+    {
+      "doc_id": "P0057",
+      "source": "wishlist_mega20/WLA_pascal_the_invention_of_printing.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31309
+    },
+    {
+      "doc_id": "P0058",
+      "source": "wishlist_wave5/WLB_cassian_chronological_antiquities.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31513
+    },
+    {
+      "doc_id": "P0059",
+      "source": "wishlist_wave6/WLB_cassian_the_chronology_of_india.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31407
+    },
+    {
+      "doc_id": "P0060",
+      "source": "wishlist_wave2/WLB_pascal_a_history_of_electric_telegraphy_to_the_year_183.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31334
+    },
+    {
+      "doc_id": "P0061",
+      "source": "wishlist_wave6/WLB_orpheus_celtic_folklore_welsh_and_manx.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31351
+    },
+    {
+      "doc_id": "P0062",
+      "source": "wishlist_wave1/WLC_pascal_an_investigation_of_the_laws_of_thought.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31316
+    },
+    {
+      "doc_id": "P0063",
+      "source": "wishlist_wave5/WLB_thalia_the_life_of_michelangelo_buonarroti.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31332
+    },
+    {
+      "doc_id": "P0064",
+      "source": "wishlist_wave5/WLA_tocqueville_memoir_letters_and_remains_of_alexis_de_tocquevi.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31332
+    },
+    {
+      "doc_id": "P0065",
+      "source": "wishlist_mega20/WLB_cassian_the_anglo_saxon_chronicle.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31321
+    },
+    {
+      "doc_id": "P0066",
+      "source": "wishlist_mega20/WLB_hypatia_the_confessions_of_st_augustine.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31489
+    },
+    {
+      "doc_id": "P0067",
+      "source": "wishlist_wave3/WLB_orpheus_the_hymns_of_the_rigveda.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31328
+    },
+    {
+      "doc_id": "P0068",
+      "source": "wishlist_wave5/WLB_orpheus_myth_ritual_and_religion.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31372
+    },
+    {
+      "doc_id": "P0069",
+      "source": "wishlist_wave6/WLA_corvus_the_new_world_of_islam.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31307
+    },
+    {
+      "doc_id": "P0070",
+      "source": "wishlist_wave1/WLA_aurelius_money_and_the_mechanism_of_exchange.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31302
+    },
+    {
+      "doc_id": "P0071",
+      "source": "wishlist_wave1/WLB_thalia_lives_of_the_most_eminent_painters_sculptors_and.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31304
+    },
+    {
+      "doc_id": "P0072",
+      "source": "wishlist_mega20/WLB_hypatia_on_the_soul.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31477
+    },
+    {
+      "doc_id": "P0073",
+      "source": "wishlist_wave2/WLB_silvan_on_the_motion_of_the_heart_and_blood_in_animals.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31396
+    },
+    {
+      "doc_id": "P0074",
+      "source": "wishlist_wave1/WLB_hypatia_outlines_of_pyrrhonism.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31342
+    },
+    {
+      "doc_id": "P0075",
+      "source": "wishlist_wave3/WLC_pascal_the_jacquard_machine_analyzed_and_explained.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31366
+    },
+    {
+      "doc_id": "P0076",
+      "source": "wishlist_mega20/WLB_orpheus_the_myth_of_the_birth_of_the_hero.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31299
+    },
+    {
+      "doc_id": "P0077",
+      "source": "wishlist_mega20/WLB_silvan_the_anatomy_of_melancholy.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31351
+    },
+    {
+      "doc_id": "P0078",
+      "source": "wishlist_mega20/WLB_severin_the_peerage_of_scotland.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31319
+    },
+    {
+      "doc_id": "P0079",
+      "source": "wishlist_mega20/WLB_severin_dictionary_of_national_biography.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31306
+    },
+    {
+      "doc_id": "P0080",
+      "source": "wishlist_mega20/WLA_justina_a_treatise_on_the_law_of_partnership.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31352
+    },
+    {
+      "doc_id": "P0081",
+      "source": "wishlist_mega20/WLB_severin_the_history_of_the_norman_conquest_of_england.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31536
+    },
+    {
+      "doc_id": "P0082",
+      "source": "wishlist_wave5/WLB_aurelius_the_theory_of_money_and_credit.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31297
+    },
+    {
+      "doc_id": "P0083",
+      "source": "wishlist_mega20/WLA_pascal_the_life_of_samuel_f_b_morse.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31577
+    },
+    {
+      "doc_id": "P0084",
+      "source": "wishlist_mega20/WLB_severin_complete_baronetage.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31337
+    },
+    {
+      "doc_id": "P0085",
+      "source": "wishlist_mega20/WLC_humboldt_the_trees_of_america.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31315
+    },
+    {
+      "doc_id": "P0086",
+      "source": "wishlist_wave2/WLB_thalia_anecdotes_of_painting_in_england.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31317
+    },
+    {
+      "doc_id": "P0087",
+      "source": "wishlist_wave3/WLB_severin_the_complete_peerage_of_england_scotland_ireland.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31319
+    },
+    {
+      "doc_id": "P0088",
+      "source": "wishlist_wave1/WLB_hypatia_a_treatise_of_human_nature.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31326
+    },
+    {
+      "doc_id": "P0089",
+      "source": "wishlist_wave1/WLB_orpheus_teutonic_mythology.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31306
+    },
+    {
+      "doc_id": "P0090",
+      "source": "wishlist_wave1/WLC_euclid_the_mathematical_principles_of_natural_philosoph.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31347
+    },
+    {
+      "doc_id": "P0091",
+      "source": "wishlist_wave4/WLB_severin_the_english_baronetage.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31413
+    },
+    {
+      "doc_id": "P0092",
+      "source": "wishlist_mega20/WLB_thalia_a_history_of_architecture_in_all_countries.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31410
+    },
+    {
+      "doc_id": "P0093",
+      "source": "wishlist_wave3/WLB_orpheus_prolegomena_to_the_study_of_greek_religion.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31596
+    },
+    {
+      "doc_id": "P0094",
+      "source": "wishlist_mega20/WLB_hypatia_critique_of_pure_reason.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 31455
+    },
+    {
+      "doc_id": "P0095",
+      "source": "wishlist_mega20/WLB_cassian_the_chronicle_of_geoffrey_le_baker.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "comparative_philology",
+      "approx_tokens": 9493
+    },
+    {
+      "doc_id": "P0005",
+      "source": "glottolog_wals_clts",
+      "published_at": "2020-01-01",
+      "doc_type": "typology_taxonomy_anchor",
+      "approx_tokens": 2026
+    },
+    {
+      "doc_id": "P0001",
+      "source": "cldf_concepticon_northeuralex_asjp_omw_mw_unihan",
+      "published_at": "2026-12-13",
+      "doc_type": "comparative_concept_matrix",
+      "approx_tokens": 2160
+    },
+    {
+      "doc_id": "P0002",
+      "source": "cldf_concepticon_northeuralex_asjp_omw_mw_unihan",
+      "published_at": "2026-12-13",
+      "doc_type": "comparative_concept_matrix",
+      "approx_tokens": 2180
+    },
+    {
+      "doc_id": "P0003",
+      "source": "cldf_concepticon_northeuralex_asjp_omw_mw_unihan",
+      "published_at": "2026-12-13",
+      "doc_type": "comparative_concept_matrix",
+      "approx_tokens": 2257
+    },
+    {
+      "doc_id": "P0004",
+      "source": "cldf_concepticon_northeuralex_asjp_omw_mw_unihan",
+      "published_at": "2026-12-13",
+      "doc_type": "comparative_concept_matrix",
+      "approx_tokens": 2209
+    }
+  ],
+  "telemetry": [
+    {
+      "batch_id": "batch_01a274fc3ee3777e8182897d4952e8ff",
+      "tier_label": "~3507k_tokens",
+      "pass_name": "pass1_entities",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 3736918,
+      "cached_tokens": 0,
+      "completion_tokens": 10414,
+      "reasoning_tokens": 8131,
+      "ttft_ms": 118700,
+      "elapsed_ms": 219379
+    },
+    {
+      "batch_id": "batch_01a274fc3ee3777e8182897d4952e8ff",
+      "tier_label": "~3507k_tokens",
+      "pass_name": "pass2_framing",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 3736934,
+      "cached_tokens": 3736704,
+      "completion_tokens": 4177,
+      "reasoning_tokens": 3429,
+      "ttft_ms": 36833,
+      "elapsed_ms": 100099
+    },
+    {
+      "batch_id": "batch_01a274fc3ee3777e8182897d4952e8ff",
+      "tier_label": "~3507k_tokens",
+      "pass_name": "pass3_omissions",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 3736968,
+      "cached_tokens": 3736704,
+      "completion_tokens": 23165,
+      "reasoning_tokens": 22433,
+      "ttft_ms": 28596,
+      "elapsed_ms": 326500
+    }
+  ],
+  "firewall_report": {
+    "batch_id": "batch_01a274fc3ee3777e8182897d4952e8ff",
+    "accepted_entities": 30,
+    "accepted_mentions": 44,
+    "rejected_mentions": 0,
+    "accepted_frames": 6,
+    "rejected_frame_edges": 0,
+    "accepted_omissions": 3,
+    "rejected_omissions": 4,
+    "rejected_unverified_quotes": 4
+  },
+  "pass1": {
+    "entities": [
+      {
+        "canonical_name": "Max M\u00fcller",
+        "entity_type": "person",
+        "aliases": [
+          "Max Miiller",
+          "Max Muller"
+        ]
+      },
+      {
+        "canonical_name": "Monier Williams",
+        "entity_type": "person",
+        "aliases": [
+          "Monier Williams",
+          "Monier-Williams"
+        ]
+      },
+      {
+        "canonical_name": "Franz Bopp",
+        "entity_type": "person",
+        "aliases": [
+          "Bopp"
+        ]
+      },
+      {
+        "canonical_name": "Jacob Grimm",
+        "entity_type": "person",
+        "aliases": [
+          "Grimm"
+        ]
+      },
+      {
+        "canonical_name": "Henry Bradley",
+        "entity_type": "person",
+        "aliases": [
+          "Henry Bradley",
+          "Dr. Henry Bradley"
+        ]
+      },
+      {
+        "canonical_name": "Horace Hayman Wilson",
+        "entity_type": "person",
+        "aliases": [
+          "H. H. Wilson",
+          "Wilson"
+        ]
+      },
+      {
+        "canonical_name": "William Dwight Whitney",
+        "entity_type": "person",
+        "aliases": [
+          "Whitney",
+          "W. D. Whitney"
+        ]
+      },
+      {
+        "canonical_name": "Archibald Henry Sayce",
+        "entity_type": "person",
+        "aliases": [
+          "Sayce",
+          "A. H. Sayce"
+        ]
+      },
+      {
+        "canonical_name": "Noah Webster",
+        "entity_type": "person",
+        "aliases": [
+          "Webster",
+          "Noah Webster"
+        ]
+      },
+      {
+        "canonical_name": "Henry Sweet",
+        "entity_type": "person",
+        "aliases": [
+          "Sweet",
+          "Henry Sweet"
+        ]
+      },
+      {
+        "canonical_name": "Walter William Skeat",
+        "entity_type": "person",
+        "aliases": [
+          "Skeat",
+          "W. W. Skeat"
+        ]
+      },
+      {
+        "canonical_name": "James Augustus Henry Murray",
+        "entity_type": "person",
+        "aliases": [
+          "Murray",
+          "J. A. H. Murray"
+        ]
+      },
+      {
+        "canonical_name": "Robert Caldwell",
+        "entity_type": "person",
+        "aliases": [
+          "Caldwell",
+          "Rev. R. Caldwell"
+        ]
+      },
+      {
+        "canonical_name": "George Abraham Grierson",
+        "entity_type": "person",
+        "aliases": [
+          "Grierson"
+        ]
+      },
+      {
+        "canonical_name": "Henry Yule",
+        "entity_type": "person",
+        "aliases": [
+          "Colonel Yule",
+          "Yule"
+        ]
+      },
+      {
+        "canonical_name": "John Muir",
+        "entity_type": "person",
+        "aliases": [
+          "Muir",
+          "John Muir"
+        ]
+      },
+      {
+        "canonical_name": "S\u0101ya\u1e47a",
+        "entity_type": "person",
+        "aliases": [
+          "S\u0101yana",
+          "Sayana"
+        ]
+      },
+      {
+        "canonical_name": "P\u0101\u1e47ini",
+        "entity_type": "person",
+        "aliases": [
+          "P\u0101nini",
+          "Panini"
+        ]
+      },
+      {
+        "canonical_name": "Otto B\u00f6htlingk",
+        "entity_type": "person",
+        "aliases": [
+          "Bohtlingk",
+          "Bohtlingk"
+        ]
+      },
+      {
+        "canonical_name": "Eug\u00e8ne Burnouf",
+        "entity_type": "person",
+        "aliases": [
+          "Burnouf"
+        ]
+      },
+      {
+        "canonical_name": "John Rhys",
+        "entity_type": "person",
+        "aliases": [
+          "Rhys",
+          "John Rhys"
+        ]
+      },
+      {
+        "canonical_name": "Whitley Stokes",
+        "entity_type": "person",
+        "aliases": [
+          "Stokes",
+          "Whitley Stokes"
+        ]
+      },
+      {
+        "canonical_name": "Kuno Meyer",
+        "entity_type": "person",
+        "aliases": [
+          "Kuno Meyer",
+          "Meyer"
+        ]
+      },
+      {
+        "canonical_name": "Ernst Windisch",
+        "entity_type": "person",
+        "aliases": [
+          "Windisch"
+        ]
+      },
+      {
+        "canonical_name": "Karl Brugmann",
+        "entity_type": "person",
+        "aliases": [
+          "Brugmann"
+        ]
+      },
+      {
+        "canonical_name": "Berthold Delbr\u00fcck",
+        "entity_type": "person",
+        "aliases": [
+          "Delbriick",
+          "Delbruck"
+        ]
+      },
+      {
+        "canonical_name": "Franz Kielhorn",
+        "entity_type": "person",
+        "aliases": [
+          "Kielhorn"
+        ]
+      },
+      {
+        "canonical_name": "Georg B\u00fchler",
+        "entity_type": "person",
+        "aliases": [
+          "Buhler",
+          "B\u00fchler"
+        ]
+      },
+      {
+        "canonical_name": "Samuel Johnson",
+        "entity_type": "person",
+        "aliases": [
+          "Johnson",
+          "Samuel Johnson"
+        ]
+      },
+      {
+        "canonical_name": "Joseph Bosworth",
+        "entity_type": "person",
+        "aliases": [
+          "Bosworth",
+          "Joseph Bosworth"
+        ]
+      }
+    ],
+    "mentions": [
+      {
+        "doc_id": "P0010",
+        "canonical_name": "Max M\u00fcller",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "P0013",
+        "canonical_name": "Max M\u00fcller",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "P0022",
+        "canonical_name": "Max M\u00fcller",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "P0093",
+        "canonical_name": "Max M\u00fcller",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "P0008",
+        "canonical_name": "Monier Williams",
+        "confidence": 0.96
+      },
+      {
+        "doc_id": "P0010",
+        "canonical_name": "Franz Bopp",
+        "confidence": 0.93
+      },
+      {
+        "doc_id": "P0013",
+        "canonical_name": "Franz Bopp",
+        "confidence": 0.92
+      },
+      {
+        "doc_id": "P0010",
+        "canonical_name": "Jacob Grimm",
+        "confidence": 0.93
+      },
+      {
+        "doc_id": "P0093",
+        "canonical_name": "Jacob Grimm",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "P0015",
+        "canonical_name": "Henry Bradley",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "P0047",
+        "canonical_name": "Horace Hayman Wilson",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "P0018",
+        "canonical_name": "William Dwight Whitney",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "P0047",
+        "canonical_name": "William Dwight Whitney",
+        "confidence": 0.88
+      },
+      {
+        "doc_id": "P0013",
+        "canonical_name": "Archibald Henry Sayce",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "P0043",
+        "canonical_name": "Archibald Henry Sayce",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "P0014",
+        "canonical_name": "Noah Webster",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "P0023",
+        "canonical_name": "Noah Webster",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "P0012",
+        "canonical_name": "Henry Sweet",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "P0043",
+        "canonical_name": "Henry Sweet",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "P0012",
+        "canonical_name": "Walter William Skeat",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "P0012",
+        "canonical_name": "James Augustus Henry Murray",
+        "confidence": 0.93
+      },
+      {
+        "doc_id": "P0022",
+        "canonical_name": "Robert Caldwell",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "P0011",
+        "canonical_name": "George Abraham Grierson",
+        "confidence": 0.85
+      },
+      {
+        "doc_id": "P0022",
+        "canonical_name": "Henry Yule",
+        "confidence": 0.85
+      },
+      {
+        "doc_id": "P0042",
+        "canonical_name": "John Muir",
+        "confidence": 0.88
+      },
+      {
+        "doc_id": "P0047",
+        "canonical_name": "John Muir",
+        "confidence": 0.88
+      },
+      {
+        "doc_id": "P0047",
+        "canonical_name": "S\u0101ya\u1e47a",
+        "confidence": 0.93
+      },
+      {
+        "doc_id": "P0067",
+        "canonical_name": "S\u0101ya\u1e47a",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "P0018",
+        "canonical_name": "P\u0101\u1e47ini",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "P0018",
+        "canonical_name": "Otto B\u00f6htlingk",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "P0067",
+        "canonical_name": "Eug\u00e8ne Burnouf",
+        "confidence": 0.85
+      },
+      {
+        "doc_id": "P0061",
+        "canonical_name": "John Rhys",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "P0011",
+        "canonical_name": "Whitley Stokes",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "P0061",
+        "canonical_name": "Whitley Stokes",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "P0011",
+        "canonical_name": "Kuno Meyer",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "P0061",
+        "canonical_name": "Kuno Meyer",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "P0011",
+        "canonical_name": "Ernst Windisch",
+        "confidence": 0.88
+      },
+      {
+        "doc_id": "P0043",
+        "canonical_name": "Karl Brugmann",
+        "confidence": 0.88
+      },
+      {
+        "doc_id": "P0043",
+        "canonical_name": "Berthold Delbr\u00fcck",
+        "confidence": 0.88
+      },
+      {
+        "doc_id": "P0018",
+        "canonical_name": "Franz Kielhorn",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "P0059",
+        "canonical_name": "Georg B\u00fchler",
+        "confidence": 0.85
+      },
+      {
+        "doc_id": "P0029",
+        "canonical_name": "Samuel Johnson",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "P0023",
+        "canonical_name": "Samuel Johnson",
+        "confidence": 0.93
+      },
+      {
+        "doc_id": "P0015",
+        "canonical_name": "Joseph Bosworth",
+        "confidence": 0.96
+      }
+    ]
+  },
+  "pass2": {
+    "frames": [
+      {
+        "label": "comparative_philology",
+        "signature_terms": [
+          "Grimm",
+          "phonetic law",
+          "lautverschiebung",
+          "Sanskrit",
+          "Greek",
+          "Latin",
+          "Gothic"
+        ],
+        "first_seen_at": "1890-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "P0043"
+        ]
+      },
+      {
+        "label": "comparative_philology",
+        "signature_terms": [
+          "Goidelic",
+          "Brythonic",
+          "q",
+          "p",
+          "Celt"
+        ],
+        "first_seen_at": "1890-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "P0026"
+        ]
+      },
+      {
+        "label": "comparative_philology",
+        "signature_terms": [
+          "Dravidian",
+          "Sanskrit",
+          "cerebral",
+          "lingual",
+          "Tamil"
+        ],
+        "first_seen_at": "1890-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "P0022",
+          "P0018"
+        ]
+      },
+      {
+        "label": "comparative_concept_matrix",
+        "signature_terms": [
+          "NorthEuraLex",
+          "ASJP",
+          "Unihan",
+          "Concepticon"
+        ],
+        "first_seen_at": "2026-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "P0001",
+          "P0002",
+          "P0003",
+          "P0004"
+        ]
+      },
+      {
+        "label": "classical_philology_treatise",
+        "signature_terms": [
+          "Hebrew",
+          "Chaldee",
+          "Semitic",
+          "consonantal transition"
+        ],
+        "first_seen_at": "1880-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "P0006"
+        ]
+      },
+      {
+        "label": "comparative_philology",
+        "signature_terms": [
+          "Bantu",
+          "classifier",
+          "MU-BA",
+          "IN-ZIN"
+        ],
+        "first_seen_at": "1890-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "P0041"
+        ]
+      }
+    ]
+  },
+  "pass3": {
+    "omissions": [
+      {
+        "outlet_doc_id": "P0013",
+        "primary_source_doc_id": "P0016",
+        "omitted_fact": "That the Welsh and Cornish words in English are far more numerous than the Latin of the corresponding Roman-British period, which is evidence for a British substratum",
+        "primary_quote": "the existence of British words in the present English ; these, though not many, being far more numerous than the Latin of the corresponding period."
+      },
+      {
+        "outlet_doc_id": "P0001",
+        "primary_source_doc_id": "P0024",
+        "omitted_fact": "That in the earliest and most archaic Latin there were pronunciations different from the classical ones, and that Caesar settled the spelling of umus for umuus",
+        "primary_quote": "Julius Csesar declared himself in favour of i, which was afterwards adopted generally, although the emperor Claudius wanted to introduce a new letter for the indefinite vowel in those words."
+      },
+      {
+        "outlet_doc_id": "P0005",
+        "primary_source_doc_id": "P0024",
+        "omitted_fact": "That the modern English alphabet's letter-names and powers are not those of the Roman alphabet, and that the Latin c had in classical times always the sound of k",
+        "primary_quote": "We pronounce c, when followed by e, i, y, ae, or oe, both in Latin and Greek words, like our s, and when followed by other vowels or by consonants like a k. The Romans on the other hand, as far as we can ascertain, always pronounced c like k"
+      }
+    ]
+  }
+}

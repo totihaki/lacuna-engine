@@ -1,0 +1,32 @@
+# Data Sources, Reproducibility & Licensing
+
+`mimir-savant-bridge` operates exclusively on **public-domain texts**, **open-access linguistic catalogs**, and **official public statutory/regulatory publications**.
+
+## Included Sample Corpora (Reproducible Offline)
+- `data/sample_corpus_50k.jsonl` — Compact historical chronology & maritime dispatch sample for quick local tests.
+- `showcases/edition-diff/sample_edition_diff.jsonl` — Multi-century encyclopedia excerpts (`1771` First Edition *Britannica*, `1911` 11th Edition, early-20th-century encyclopedias, and modern synthetic anchors).
+- `showcases/polyglot-etymology/sample_polyglot_corpus.jsonl` — Open-licensed comparative linguistics & dictionary excerpts.
+
+## Primary Public Sources for 3.5M–4M Scale Runs
+Running `python3 scripts/build_public_corpus.py --target-tokens 3800000` (or providing your own JSONL where each line contains `doc_id`, `source`, `published_at`, `doc_type`, and `body`) reconstructs a multi-million-token dossier from:
+
+| Source Collection | Era / Scope | License / Legal Basis | Upstream Origin |
+|---|---|---|---|
+| *Niles' Weekly Register*, *Annual Register*, *London Gazette*, *Gentleman's Magazine* (via Internet Archive) | 1750s–1860s | US/UK Public Domain (pre-1929) | `archive.org` full-text items |
+| Pre-1928 Public-Domain Books (Monetary, Constitutional, Philology, Natural Philosophy treatises) | 1518–1927 | Public Domain (pre-1929) | `archive.org` / Project Gutenberg |
+| *Encyclopædia Britannica* (1st Ed. 1771, 11th Ed. 1911) | 1771, 1911 | Public Domain | Digitized public-domain scans |
+| **CLDF / Open-Linguistics Assets** (*Concepticon*, *Glottolog*, *WALS*, *ASJP*, *CLTS*, *NorthEuraLex*, *OMW*, *Monier-Williams Sanskrit*, *Unicode Unihan*) | Multi-family | CC-BY-4.0 / CC0 / Unicode License | `cldf-clts`, `concepticon.clld.org`, `glottolog.org`, `unicode.org` |
+| **Delpher** (*Royal Library of the Netherlands* historical Dutch newspapers, `1618–1920s`) | Historical press | Public-domain source texts; metadata/API usage subject to KB Delpher terms | `delpher.nl` *(non-redistributed raw cache; fetch directly under KB terms if expanding archives)* |
+
+## Adding Your Own Domain JSONL
+Create any UTF-8 JSONL file where each line matches:
+
+```json
+{"doc_id":"D0001","source":"MyArchive/doc1","published_at":"1911-01-01T00:00:00Z","doc_type":"primary_source","body":"Full document text..."}
+```
+
+Then run a **$0 cost** preflight token & cost check before touching any paid API:
+
+```bash
+./target/release/mimir-savant-bridge corpus-run --input my_corpus.jsonl --max-tokens 3850000 --dry-run-tokens
+```

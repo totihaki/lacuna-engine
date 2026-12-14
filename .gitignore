@@ -2,3 +2,5 @@
 .env
 *.log
 benchmarks/*.tmp
+__pycache__/
+*.pyc

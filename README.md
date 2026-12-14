@@ -1,129 +1,143 @@
-# mimir-savant-bridge
+# `mimir-savant-bridge`
 
-**RAG retrieves what you already know to ask for. A 4M-token context window reveals what was left out.**
+**A Rust whole-corpus forensic audit toolkit for detecting structural omissions, cross-document contradictions, and terminology drift across up to `4M` tokens in a single prefix-cached pass.**
 
-`mimir-savant-bridge` is a Rust + SurrealDB 4.x macro-synthesis engine built for **SubQ Savant 1.4**. Instead of chunking documents into 500-token fragments for vector search, it packs **2.35M+ tokens** of multilingual historical press dispatches, official gazettes, and primary archival texts into a single chronological dossier and compiles them into a verified knowledge graph in three prefix-cached SSE passes.
+> *Vector RAG retrieves what you already know to ask for. Holding an entire archive in one chronological window reveals what an account left out.*
 
-Built for the **Subquadratic Contextmaxxing Competition** as a modular **Core Engine + Showcase Engines** suite.
-
----
-
-## Core Engine + Showcase Architecture
-
-- **Core Engine (`src/`):** `SmartBatcher` (`src/batcher.rs`), prefix-cached SSE `SavantClient` (`src/savant.rs`, supporting custom base URLs & 3-pass prompt templates), zero-trust `CitationFirewall` (`src/firewall.rs`), and `ShowcaseSpec` registry (`src/showcases.rs`).
-- **Showcase Engines (`showcases/` + `cargo run -- showcase --engine <id>`):**
-  1. **`propaganda-analysis`** ([guide](showcases/propaganda-analysis/README.md)): Isolates omitted primary facts & synchronized press framing across `2.35M+` tokens of newspapers, cables & statutory decrees.
-  2. **`edition-diff`** ([guide](showcases/edition-diff/README.md)): Tracks `255` years (`1771 → 1842 → 1911 → 1920–1922 → 2026`) of encyclopedia terminological shifts & witness erasure in a single pass.
-  3. **`polyglot-etymology`** ([guide](showcases/polyglot-etymology/README.md)): Synthesizes *Concepticon*, *NorthEuraLex*, *ASJP*, *WALS*, *Glottolog*, *CLTS*, *OpenMultilingualWordnet*, *Monier-Williams Sanskrit*, and *Unicode Unihan* alongside 19th-century comparative grammars across Indo-European, Sinitic/CJK, Dravidian, Uralic & Afro-Asiatic families (`967K` tokens, `0` firewall rejections).
+`mimir-savant-bridge` packs up to **3.98M tokens** of primary documents (statutory decrees, historical gazettes, regulatory filings, encyclopedia editions, or multilingual lexicons) into a deterministic chronological prefix, runs **three prefix-cached analytical passes** (`Entities` → `Framing` → `Omissions & Contradictions`) on `subq-savant-1.4`, and passes every output through a **zero-trust Rust `CitationFirewall`** (`DOC_ID` manifest enforcement + verbatim `primary_quote` verification) before optionally committing to SurrealDB.
 
 ---
 
-## Why This Fails Under Small-Context RAG
+## Who It Is For
 
-Vector retrieval excels at finding isolated facts, but chunking destroys corpus-level signals:
-
-1. **Structural Omissions:** You cannot retrieve a fact that an outlet *failed* to mention. In our 2.35M-token run (`3,030` multilingual documents), Savant paired official British *London Gazette* notices (`chr:ia_london_gazette_1932eb85feb23f2fc580`) against Dutch/French *Delpher* dispatches (`chr:delpher_nl_5b597c673cc56e8015b3`, `chr:delpher_nl_81b1cff3fe0af02b8526`) and the *Annual Register* (`chr:ia_annual_register_0fa7b6a88e95d20adbb0`) to expose omitted troop-wreck losses and unmentioned French naval departures.
-   - **Empirical RAG Comparison (`nomic-embed-text-v1.5`, top-10 cosine over 2,000 vectors):** Top-10 similarity search failed to co-retrieve the omission pair (`rag_retrieved_complete_pair: false`), returning unrelated war-narrative chunks instead.
-2. **Synchronized Framing & Lexicon Propagation:** Across 2.35M tokens, Savant traced *"Invisible government: a small minority engineers mass consent"* directly from Walter Lippmann's *Public Opinion* (1922) to Edward Bernays's *Propaganda* (1928) and tracked 1671 Tower of London crown-theft dispatches across Dutch archives in one pass.
-3. **Global Entity Coreference + Zero-Trust Citation Firewall:** LLMs occasionally mangle long hex IDs at 1M–2.35M scale. Our Rust `CitationFirewall` (`src/firewall.rs`) validates every `DOC_ID` against the locked `synthesis_batch` manifest—empirically catching and dropping **5 mangled IDs** in both our 1.02M and 2.35M runs before committing atomically via `INSERT RELATION ... ON DUPLICATE KEY UPDATE`.
+- **Investigative Journalists & Press Analysts:** Contrast official press summaries against full legislative annexes, diplomatic cables, and shipping/banking ledgers to surface omitted facts and coordinated phrasing.
+- **Historians, Archivists & Digital Humanists:** Diff multi-century editions of reference works (e.g., `1771` vs `1911` *Britannica*) alongside primary treatises in a single attention window to trace paradigm erasures.
+- **Legal, Regulatory & Compliance Reviewers:** Cross-check public prospectuses and statutory charters against internal circulars and enforcement exemptions spanning hundreds of pages.
+- **Comparative Linguists & Lexicographers:** Align structured cross-family datasets (*Concepticon*, *Glottolog*, *WALS*, *ASJP*, *CLTS*, *NorthEuraLex*, *OMW*, *Monier-Williams Sanskrit*, *Unicode Unihan*) with classical comparative grammars.
 
 ---
 
-## Architecture
+## Quickstart (3 Commands)
+
+All offline unit tests, embedded SurrealDB Citation Firewall checks, and the interactive bundle viewer run **without any API key or external database**.
+
+```bash
+# 1. Verify Citation Firewall (DOC_ID + quote grounding) and mock SSE client offline
+cargo test
+
+# 2. Explore prebuilt 3.48M-3.98M forensic bundles in the browser (no key needed)
+make demo        # opens http://127.0.0.1:8099
+
+# 3. Estimate exact tokens and projected USD cost before calling any paid API
+./target/release/mimir-savant-bridge showcase --engine edition-diff --dry-run-tokens
+```
+
+### Running on Your Own Corpus (Requires Only Rust + `SUBQ_API_KEY`)
+
+1. Copy `.env.example` to `.env` and set `SUBQ_API_KEY=...` (SurrealDB is optional and enabled only when `--surreal-url` or `SURREAL_WS_URL` is passed).
+2. Download a public-domain multi-megabyte corpus or provide your own UTF-8 JSONL (`doc_id`, `source`, `published_at`, `doc_type`, `body` — see [DATA_SOURCES.md](DATA_SOURCES.md)):
+   ```bash
+   python3 scripts/build_public_corpus.py --target-tokens 3600000 --out data/public_3_6m.jsonl
+   ```
+3. Run a `$0` preflight token/cost check, then execute:
+   ```bash
+   cargo build --release
+   ./target/release/mimir-savant-bridge corpus-run --input data/public_3_6m.jsonl --dry-run-tokens
+   ./target/release/mimir-savant-bridge corpus-run --input data/public_3_6m.jsonl --output-json viewer/custom_bundle.json
+   ```
+
+---
+
+## Architecture: Core Engine, Showcases & Domain Applications
+
+As detailed in [ENGINES_BRIEFING.md](ENGINES_BRIEFING.md), the technical core lives in `src/`, paired with three built-in Rust `--showcase` specializations and four additional domain applications:
 
 ```text
-[Local Ingestion] ──► [SurrealDB 4.x: Docs + HNSW/DISKANN Vectors]
-                                     │
-                           (Scoped KNN Cluster)
-                                     ▼
-                       [Smart Batcher (src/batcher.rs)]
-                       Locks 2.35M-token dossier manifest
-                                     │
-         ┌───────────────────────────┴───────────────────────────┐
-         ▼ (Cold Load)                                           ▼ (Warm Prefix Cache: 99.99%)
-[Savant Pass 1: Entities] ──► [Savant Pass 2: Framing] ──► [Savant Pass 3: Omissions]
-         │                               │                               │
-         └───────────────────────────────┼───────────────────────────────┘
-                                         ▼
-                     [Citation Firewall (src/firewall.rs)]
-                     Drops hallucinated DOC_IDs · Atomic Upsert
-                                         │
-                                         ▼
-                [SurrealDB 4.x Graph: mentions · propagates_frame · omits_fact]
+[Public JSONL / SurrealDB]
+          │
+          ▼  SmartBatcher (src/batcher.rs · up to 3.85M–3.98M tokens, chronological sort)
+  Locked Deterministic Prefix
+          │
+          ├── Pass 1 (Cold)  : Entities & Mentions        (uniform reasoning_effort)
+          ├── Pass 2 (Cached): Framing & Lexicon Drift    (~99.996% prefix cache hit)
+          └── Pass 3 (Cached): Structural Omissions       (~99.996% prefix cache hit)
+          │
+          ▼  CitationFirewall (src/firewall.rs)
+             1. Drops unknown/mangled DOC_IDs against BatchManifest
+             2. Drops omissions whose primary_quote fails verify_quote_in_body()
+             3. Atomic UPSERT / INSERT RELATION ON DUPLICATE KEY UPDATE
+          │
+          ▼
+[JSON DemoBundle / HTML Viewer]  +  [Optional SurrealDB Knowledge Graph]
 ```
+
+### Three Built-In Rust Showcases (`cargo run -- showcase --list`)
+1. **`propaganda-analysis`** ([guide](showcases/propaganda-analysis/README.md)): Cross-checks periodicals, diplomatic cables, and banking/charter treatises for omitted primary evidence.
+2. **`edition-diff`** ([guide](showcases/edition-diff/README.md)): Tracks terminology shifts and witness erasure across *Britannica* `1771`, `1911`, modern strata, and primary scientific/monetary works.
+3. **`polyglot-etymology`** ([guide](showcases/polyglot-etymology/README.md)): Jointly analyzes modern CLDF/Unihan typological tables alongside 19th-century comparative grammars.
+
+### Further Domain Applications (Same 3-Pass Schema, Executed in Batch Scripts)
+`poam-ontology` (legal/monetary concept alignment), `cross-lingual-kg` (multi-archive entity resolution), `multilingual-narrative` (Vedic/Eddic/Celtic deluge motifs), and `multilingual-legal` (sovereign immunity and central-bank charter audits).
 
 ---
 
-## Empirical Benchmarks (`subq-savant-1.4`, SSE Streaming)
+## Empirical Evidence & Audit Transparency
 
-Recorded in [`benchmarks/results.jsonl`](benchmarks/results.jsonl) against chronological multilingual historical gazettes, periodicals, and primary books:
+### 1. SubQ Savant 1.4 (`3.48M–4.08M` Token Runs)
 
-| Dossier Tier | Pass | Reasoning Effort | Prompt Tokens | Cached Tokens | Cache Hit | TTFT | Total Latency | Firewall Rejections |
-|---|---|---|---:|---:|---:|---:|---:|---:|
-| **323K** (`396` docs) | Pass 1 (Entities) | `low` | 323,632 | 0 | 0.0% | 7.60s | 200.73s | 0 |
-| **323K** (`396` docs) | Pass 2 (Framing) | `high` *(cache break)* | 323,610 | 0 | 0.0% | 12.81s | 200.32s | 0 |
-| **323K** (`396` docs) | Pass 3 (Omissions) | `high` *(warm)* | 323,613 | 323,456 | **99.95%** | **2.74s** | 428.32s | 0 |
-| **1.02M** (`1,313` docs) | Pass 1 (Entities) | `low` | 1,026,565 | 0 | 0.0% | 46.75s | 184.42s | 0 |
-| **1.02M** (`1,313` docs) | Pass 2 (Framing) | `low` | 1,026,545 | 1,026,432 | **99.99%** | **8.07s** | 58.49s | 0 |
-| **1.02M** (`1,313` docs) | Pass 3 (Omissions) | `low` | 1,026,548 | 1,026,432 | **99.99%** | **5.23s** | 238.90s | 5 *(dropped)* |
-| **2.35M** (`3,030` docs) | Pass 1 (Entities) | `low` | 2,355,946 | 0 | 0.0% | 74.52s | 263.71s | 5 *(dropped)* |
-| **2.35M** (`3,030` docs) | Pass 2 (Framing) | `low` | 2,355,926 | 2,355,712 | **99.99%** | **12.22s** | 103.40s | 0 |
-| **2.35M** (`3,030` docs) | Pass 3 (Omissions) | `low` | 2,355,929 | 2,355,840 | **99.996%** | **10.17s** | 871.41s | 0 |
-| **328K Diff** (`147` strata, `1771→2026`) | Pass 1 (Entities) | `low` | 328,022 | 0 | 0.0% | 9.20s | 122.35s | 0 |
-| **328K Diff** (`147` strata, `1771→2026`) | Pass 2 (Patterns) | `low` | 327,988 | 327,808 | **99.9%** | **2.62s** | 41.76s | 0 |
-| **328K Diff** (`147` strata, `1771→2026`) | Pass 3 (Collisions) | `low` | 328,052 | 327,808 | **99.9%** | **1.47s** | 67.68s | 0 |
-| **967K Polyglot** (`32` docs, `2.58M` chars) | Pass 1 (Entities) | `low` | 966,887 | 0 | 0.0% | 30.14s | 134.29s | 0 |
-| **967K Polyglot** (`32` docs, `2.58M` chars) | Pass 2 (Patterns) | `low` | 966,883 | 966,656 | **99.98%** | **5.16s** | 127.01s | 0 |
-| **967K Polyglot** (`32` docs, `2.58M` chars) | Pass 3 (Collisions) | `low` | 966,900 | 966,656 | **99.97%** | **6.45s** | 188.04s | 0 |
+Recorded in `benchmarks/results.jsonl`, `benchmarks/needle_results_4m.json`, and `viewer/*_bundle.json`:
 
-### Key Engineering Findings on SubQ Savant 1.4
-1. **Prefix Cache Sensitivity to `reasoning_effort`:** Switching `reasoning_effort` between passes (`low` → `high` in the 323K run) invalidated the prefix cache (`cached_tokens: 0`). Keeping uniform `reasoning_effort` across Passes 1–3 yielded **99.99%–99.996% cache hits** at 1.02M and 2.35M tokens and cut TTFT **6.1×–8.9×** (`74.52s` → `10.17s` at 2.35M tokens).
-2. **SSE Streaming Required for Large Payloads:** Non-streaming requests on >=250K-token payloads risk proxy idle timeouts during hidden reasoning generation. Streaming (`stream: true` + `stream_options: {"include_usage": true}`) maintains live keepalive and logs exact TTFT.
-3. **5-Needle Distant Contradiction Recall (`1.64M` tokens):** Recorded in [`benchmarks/needle_results.json`](benchmarks/needle_results.json) — **5/5 (100.0%)** exact `DOC_ID` pair recall across `1,636,090` prompt tokens (`1,982` docs, `47.62s` TTFT, `69.26s` total).
+| Suite / Showcase | Docs | Prompt Tokens (Pass 1) | Cache Hit (Passes 2–3) | TTFT Reduction | Latency (Total) | Firewall & Grounding |
+|---|---:|---:|---:|---:|---:|---|
+| **8-Needle Contradiction Recall** | 161 | **`4,078,882`** | — *(1 pass)* | `105.5s` | `149.2s` | **`8 / 8` (`100.0%`)** exact pairs |
+| **12-Needle Span-Ladder (`S1–S4`)** | 161 | **`3,846,468`** | — *(1 pass)* | `94.5s` | `114.8s` | **`12 / 12` (`100.0%`)** exact pairs |
+| **`propaganda-analysis`** | 414 | **`3,422,235`** | **`99.997%`** (`3,422,080`) | `124.0s → 35.7s` (`3.47×`) | `466.1s` | `0` IDs dropped; `3` unverified quotes filtered; **`4/4` (`100%`)** kept quotes verified |
+| **`edition-diff` (`1771→2026`)** | 377 | **`3,482,952`** | **`99.998%`** (`3,482,880`) | `26.9s → 23.0s` *(warm)* | `348.0s` | `0` rejections; **`9/9` (`100%`)** verbatim quotes exact |
+| **`polyglot-etymology`** | 95 | **`3,736,918`** | **`99.994%`** (`3,736,704`) | `118.7s → 28.6s` (`4.15×`) | `646.0s` | `0` IDs dropped; `4` paraphrased quotes filtered; **`3/3` (`100%`)** kept quotes exact |
+
+### 2. Deterministic Quote & Span Audit (`scripts/audit_bundle.py`)
+
+We audited every `omits_fact` claim in the three `3.42M–3.74M` bundles against its raw corpus text and measured the token distance separating cited document pairs:
+
+| Bundle | Verbatim Quote Verification | Median Pair Span | Findings Spanning `> 128K` | Findings Spanning `> 1M` |
+|---|---|---:|---:|---:|
+| **`edition_diff_3_7m_bundle.json`** | **`9 / 9` (`100.0%`)** exact | `~193K` *(unscaled)* | **`93.8%`** | **`31.2%`** |
+| **`polyglot_3_6m_bundle.json`** | **`3 / 3` (`100.0%`)** exact *(4 unverified dropped by Firewall)* | `~125K` | **`40.0%`** | **`40.0%`** |
+| **`propaganda_3_8m_bundle.json`** | **`4 / 4` (`100.0%`)** (`3` exact, `1` approx; *3 unverified dropped by Firewall*) | `~153K` | **`64.3%`** | **`14.3%`** |
+
+- **Why the audit mattered:** An initial run of `propaganda_3_8m_bundle.json` checked `DOC_ID` membership alone and passed `0/8` verbatim quotes due to long-`s` OCR noise and adjacent-part indexing, while an initial `polyglot` run with mixed ID prefixes caused `22/39` Pass 1 mention rejections. Adding **`verify_quote_in_body()`** to `CitationFirewall` (`src/firewall.rs`), enforcing uniform `D0001`/`P0001` IDs with 1 slice per source document, and excluding noisy `FLAG_CLOUD_OCR`/`REJECT_CORRUPT` scans eliminated all Pass 1 ID errors (`0` rejected across both `414`-doc and `95`-doc runs) and brought all three final showcase bundles to **`100.0%` quote verification** on every retained claim.
+
+### 3. Context-Size Model Ladder & Fair RAG Baseline (`scripts/span_ladder_eval.py`)
+
+We tested 12 contradictory evidence pairs across 4 span distances (**S1** `<100K`, **S2** `205K–470K`, **S3** `688K–939K`, **S4** `1.52M–3.66M` tokens) inside a `~3.86M`-token corpus under three fair conditions: **C1** best-case single native slice (`<=85%` of comparator window), **C2** chunked map-reduce over the full `3.86M` corpus, and **C3** local `nomic-embed-text-v1.5` top-10 RAG over `2,919` chunks (`benchmarks/span_ladder_results.json`):
+
+| Model / Architecture | Effective Window | C1 Native Window *(fitting pairs)* | C2 Chunked Map-Reduce (`3.86M` full) | S1 (`<100K`) | S2 (`100–500K`) | S3 (`0.5–1M`) | S4 (`>1M`) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **Local Vector RAG Top-10** (`nomic-embed-text-v1.5`, **blind audit**) | `2,919` chunks | — | **`0 / 12` (`0.0%`)** | `0/3` | `0/3` | `0/3` | `0/3` |
+| **Local Vector RAG Top-10** (**topic-hinted**, knowing what to ask) | `2,919` chunks | — | **`12 / 12` (`100%`)** | `3/3` | `3/3` | `3/3` | `3/3` |
+| `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` (`~128K` rung) | `106,495` tok | `0 / 3` (`0.0%`) | `1 / 12` *(ceil `2/12`)* | `1/3` | `0/3` | `0/3` | `0/3` |
+| `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` (`~256K` rung) | `211,810` tok | `0 / 3` (`0.0%`) | `0 / 12` *(ceil `3/12`)* | `0/3` | `0/3` | `0/3` | `0/3` |
+| `nvidia/nemotron-3-ultra-550b-a55b:free` (`~500K` rung) | `479,864` tok | **`5 / 5` (`100.0%`)** | **`4 / 12`** *(ceil `4/12`)* | `3/3` | `1/3` | `0/3` | `0/3` |
+| `nvidia/nemotron-3-ultra-550b-a55b:free` (`1M` rung, 2 trials) | `904,305` tok | `6/6` (T1), `0/6` (T2) | **`3 / 12`** *(ceil `4/12`)* | `2/3` | `1/3` | `0/3` | `0/3` |
+| **`subq-savant-1.4`** (`8`-needle earlier suite, `needle_results_4m.json`) | **`4,078,882` tok** | **`8 / 8` (`100.0%`)** | — | — | — | — | — |
+| **`subq-savant-1.4`** (`12`-needle span ladder, `4M_single_pass`) | **`3,846,468` tok** | **`12 / 12` (`100.0%`)** | — | **`3/3`** | **`3/3`** | **`3/3`** | **`3/3`** |
+
+- **Takeaway:** A strong 550B 1M-window model (`nemotron-3-ultra`) achieves **`100%` recall when pairs already co-reside inside `<500K–900K`** (though Trial 2 degraded to `0/6` near its `904K` ceiling), and **blind RAG scores `0/12`** when you don't know the missing fact ahead of time. Under chunked map-reduce over a `3.86M` corpus, **all sub-4M models hit a hard structural wall of `0/3` on `S3` and `0/3` on `S4` pairs** because the linked evidence cannot inhabit one chunk.
 
 ---
 
-## Quickstart
+## SubQ Savant Engineering Notes
 
-### 1. Verify the Citation Firewall, Idempotent Graph Writes & SSE Streaming Client (Zero External Deps)
-Runs the in-memory SurrealDB (`mem://`) Citation Firewall suite AND the `wiremock` SSE integration tests (`SavantClient::with_base_url`, `x-session-id` / `prompt_cache_key` headers, `429` backoff retry, and `TruncatedByReasoning` detection):
-```bash
-cargo test -- --nocapture
-```
+1. **Uniform `reasoning_effort` preserves prefix cache:** Keep `reasoning_effort` identical across Passes 1–3 (`low`); changing effort mid-workflow invalidates cached prefixes (`$0.10/M` cold vs `$0.01/M` cached).
+2. **Conservative multilingual tokenization sizing:** Dense historical/multilingual prose tokenizes closer to **~`2.9–3.15` chars/token** than `4.0` chars/token; `--max-tokens` uses `3.15` chars/token so `3.8M` payloads don't overflow the 4M limit.
+3. **SSE keepalive & strict payload sanitization:** `src/savant.rs` enforces a `900s` streaming timeout, chunk-safe UTF-8 line buffering, flexible historical date deserialization (`models.rs`), and control-character/escape sanitization (`sanitize_json_payload`).
 
-### 2. Smoke-Test SubQ Savant 1.4 Connectivity
-```bash
-export SUBQ_API_KEY="your_key_here"
-cargo run -- smoke-test
-```
+---
 
-### 3. List or Run a Showcase Engine
-```bash
-cargo run -- showcase --list
-export SUBQ_API_KEY="your_key_here"
-cargo run --release -- showcase --engine polyglot-etymology
-```
+## Built for the SubQ Contextmax Competition
 
-### 4. Run Any Custom JSONL Corpus (~50K–2.5M Tokens)
-```bash
-export SUBQ_API_KEY="your_key_here"
-cargo run --release -- corpus-run \
-  --input data/sample_corpus_50k.jsonl \
-  --max-tokens 60000 \
-  --output-json viewer/sample_out.json
-```
-
-### 5. View the Interactive Forensic Demo (4-Tab Explorer)
-The zero-dependency HTML viewer (`viewer/index.html`) comes pre-populated with four selectable synthesis bundles:
-- **Live Dec 2026 (News + Law)** ([`viewer/live_dec2026_bundle.json`](viewer/live_dec2026_bundle.json))
-- **2.35M Historical Archive** ([`viewer/demo_bundle.json`](viewer/demo_bundle.json), including the RAG vs. Savant side-by-side comparison)
-- **255-Year Edition Diff (1771→2026)** ([`viewer/edition_diff_1771_2026_bundle.json`](viewer/edition_diff_1771_2026_bundle.json))
-- **Polyglot Etymology (Multilingual 4M)** ([`viewer/polyglot_etymology_bundle.json`](viewer/polyglot_etymology_bundle.json))
-
-```bash
-cd viewer && python3 -m http.server 8099
-# Open http://localhost:8099
-```
+Originally built as a standalone open-source module demonstrating genuine **3.5M–4.08M single-pass reliance** for `@subquadratic`'s Contextmax challenge (`#BuiltWithSavant`). See the [interactive viewer](viewer/index.html) (`make demo`), [ENGINES_BRIEFING.md](ENGINES_BRIEFING.md), and [DATA_SOURCES.md](DATA_SOURCES.md) for architecture, benchmarks, and data provenance.
 
 ## License
-MIT
+
+[MIT](LICENSE)

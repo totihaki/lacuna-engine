@@ -2,7 +2,7 @@ use mimir_savant_bridge::models::{LockedDossier, Pass1EntityOutput};
 use mimir_savant_bridge::savant::{ReasoningEffort, SavantClient, SavantError};
 use mimir_savant_bridge::showcases::{all_showcases, get_showcase, ShowcaseEngine};
 use serde_json::json;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use wiremock::matchers::{header, method, path};
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
@@ -13,6 +13,7 @@ fn make_dossier(batch_id: &str) -> LockedDossier {
         serialized_prefix: "=== DOC_ID: DOC-001 ===\nTest content mentioning BIS Basel.\n"
             .to_string(),
         valid_doc_ids: HashSet::from(["DOC-001".to_string()]),
+        doc_bodies: HashMap::new(),
     }
 }
 

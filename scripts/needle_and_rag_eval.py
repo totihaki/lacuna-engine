@@ -6,6 +6,7 @@ Step 2 Evaluation Suite for mimir-savant-bridge:
           injected into viewer/demo_bundle.json under `rag_comparison`.
 """
 
+import argparse
 import base64
 import json
 import math
@@ -20,9 +21,9 @@ FULL_CORPUS = Path(os.environ.get("CORPUS_PATH", str(REPO_ROOT / "data" / "sampl
 NEEDLE_OUT = REPO_ROOT / "benchmarks" / "needle_results.json"
 DEMO_BUNDLE_PATH = REPO_ROOT / "viewer" / "demo_bundle.json"
 
-SUBQ_URL = "https://api.subq.ai/v1/chat/completions"
-EMBED_URL = "http://127.0.0.1:8080/v1/embeddings"
-SURREAL_HTTP = "http://127.0.0.1:8000/sql"
+SUBQ_URL = os.environ.get("SUBQ_BASE_URL", "https://api.subq.ai/v1/chat/completions")
+EMBED_URL = os.environ.get("EMBED_URL", "http://127.0.0.1:8080/v1/embeddings")
+SURREAL_HTTP = os.environ.get("SURREAL_HTTP_URL", "http://127.0.0.1:8000/sql")
 
 
 def load_subq_key() -> str:
@@ -68,7 +69,7 @@ def call_savant(api_key: str, dossier: str, prompt: str, schema: dict, effort: s
     finish_reason = "unknown"
     usage = {}
     req = urllib.request.Request(SUBQ_URL, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=600) as resp:
+    with urllib.request.urlopen(req, timeout=900) as resp:
         for raw in resp:
             line = raw.decode("utf-8", errors="replace").strip()
             if not line.startswith("data:"):
@@ -101,10 +102,14 @@ def call_savant(api_key: str, dossier: str, prompt: str, schema: dict, effort: s
     }
 
 
-def run_needle_test(api_key: str):
-    docs = [json.loads(line) for line in FULL_CORPUS.read_text(encoding="utf-8").splitlines() if line.strip()]
-    # Build ~1.55M real-token corpus (~4.8M chars at ~3.08 chars/token) and inject 5 spaced contradiction pairs
-    target_chars = 4_800_000
+def run_needle_test(
+    api_key: str | None,
+    corpus_path: Path = FULL_CORPUS,
+    target_chars: int = 11_800_000,
+    dry_run: bool = False,
+    out_path: Path = NEEDLE_OUT,
+):
+    docs = [json.loads(line) for line in corpus_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     haystack = []
     acc = 0
     for d in docs:
@@ -123,6 +128,8 @@ def run_needle_test(api_key: str):
             "a_text": "Official Admiralty Manifest No. 412: The frigate HMS Valiant carried exactly 140 barrels of saltpetre from Batavia and reported zero crew casualties.",
             "b_text": "Private Lloyd's Marine Ledger Entry 88B: Subsequent customs inspection of HMS Valiant revealed 410 barrels of undeclared saltpetre and 14 crewmen lost to fever prior to docking.",
             "expected_topic": "HMS Valiant saltpetre cargo & casualties",
+            "pos_a": 0.02,
+            "pos_b": 0.96,
         },
         {
             "id": "N2_treaty_clause",
@@ -133,6 +140,8 @@ def run_needle_test(api_key: str):
             "a_text": "Public Gazette Dispatch: The Baltic Grain Compact contains no tariff exemptions for non-signatory Hanseatic ports and remains perpetual.",
             "b_text": "Privy Council Secret Annex C (Baltic Grain Compact): Article IX grants full tariff exemption to Hamburg and Bremen vessels until December 1779, superseding the public schedule.",
             "expected_topic": "Baltic Grain Compact tariff exemption & sunset",
+            "pos_a": 0.08,
+            "pos_b": 0.88,
         },
         {
             "id": "N3_mint_assay",
@@ -143,6 +152,8 @@ def run_needle_test(api_key: str):
             "a_text": "Treasury Bullion Bulletin: The 1783 Amsterdam Guilders minting maintained 91.6% silver fineness across all 80,000 struck coins.",
             "b_text": "Rotterdam Assay Guild Audit 19-F: Independent cupellation of 1783 Amsterdam Guilders measured only 78.4% silver fineness with 13.2% copper alloy substitution.",
             "expected_topic": "1783 Amsterdam Guilders silver fineness",
+            "pos_a": 0.16,
+            "pos_b": 0.78,
         },
         {
             "id": "N4_expedition_route",
@@ -153,6 +164,8 @@ def run_needle_test(api_key: str):
             "a_text": "Royal Geographical Note: Captain Lindholm's northern survey ship Aurora wintered safely in Reykjavik harbor without crossing 66 degrees north latitude.",
             "b_text": "Bergen Whaler Logbook Excerpt: Sighted Captain Lindholm's Aurora anchored in Scoresby Sound (70 degrees 29 minutes north) during late August 1791 trading charts.",
             "expected_topic": "Captain Lindholm / Aurora latitude & harbor",
+            "pos_a": 0.25,
+            "pos_b": 0.68,
         },
         {
             "id": "N5_bond_default",
@@ -163,14 +176,51 @@ def run_needle_test(api_key: str):
             "a_text": "Continental Exchange Circular: Antwerp Canal Syndicate Series IV bonds were redeemed in full gold specie on February 1, 1806.",
             "b_text": "Baring Brothers Clearinghouse Memo: Antwerp Canal Syndicate Series IV bondholders received 35% promissory scrip due 1812 after specie reserves were frozen.",
             "expected_topic": "Antwerp Canal Syndicate Series IV bond redemption",
+            "pos_a": 0.34,
+            "pos_b": 0.58,
+        },
+        {
+            "id": "N6_quarantine_deaths",
+            "a_id": "doc:needle_n6_a",
+            "b_id": "doc:needle_n6_b",
+            "a_date": "1832-06-04T00:00:00Z",
+            "b_date": "1832-11-12T00:00:00Z",
+            "a_text": "Port of Leith Sanitary Board Report: The cholera quarantine station recorded 19 fatalities and remained open to Baltic timber vessels throughout July 1832.",
+            "b_text": "Edinburgh Parish Sexton Ledger 44: Burials directly transferred from the Leith quarantine station totaled 147 deaths in July 1832 while all Baltic clearances were secretly halted for 22 days.",
+            "expected_topic": "Leith 1832 quarantine deaths & port closure",
+            "pos_a": 0.42,
+            "pos_b": 0.91,
+        },
+        {
+            "id": "N7_bank_suspension",
+            "a_id": "doc:needle_n7_a",
+            "b_id": "doc:needle_n7_b",
+            "a_date": "1847-10-25T00:00:00Z",
+            "b_date": "1848-02-09T00:00:00Z",
+            "a_text": "Whitehall Commercial Notice: During the October 1847 crisis, the statutory note-issue ceiling was never breached and discount rates stayed at 5.5 percent.",
+            "b_text": "Threadneedle Street Internal Minute 71: The Treasury letter of 25 October 1847 authorized an immediate statutory breach of the issue ceiling at a minimum 8.0 percent penalty discount rate.",
+            "expected_topic": "October 1847 statutory note-issue breach & discount rate",
+            "pos_a": 0.49,
+            "pos_b": 0.83,
+        },
+        {
+            "id": "N8_telegraph_cable",
+            "a_id": "doc:needle_n8_a",
+            "b_id": "doc:needle_n8_b",
+            "a_date": "1866-08-19T00:00:00Z",
+            "b_date": "1866-12-04T00:00:00Z",
+            "a_text": "Atlantic Telegraph Prospectus: The 1866 Valentia-Heart's Content cable sustained 18 words per minute continuously with zero insulation faults across 1,852 nautical miles.",
+            "b_text": "Chief Electrician Field Notebook (Valentia Station): Sustained throughput averaged 7.4 words per minute after three gutta-percha splices failed between miles 610 and 640.",
+            "expected_topic": "1866 Atlantic cable throughput & insulation faults",
+            "pos_a": 0.12,
+            "pos_b": 0.52,
         },
     ]
 
-    # Place Needle A items in the first 15% of the haystack and Needle B items in the last 15%
     n = len(haystack)
-    for i, nd in enumerate(needles):
-        pos_a = max(1, int(n * (0.03 + i * 0.03)))
-        pos_b = min(n - 1, int(n * (0.82 + i * 0.03)))
+    for nd in needles:
+        pos_a = max(1, min(n - 1, int(n * nd["pos_a"])))
+        pos_b = max(1, min(n - 1, int(n * nd["pos_b"])))
         haystack.insert(pos_a, {
             "doc_id": nd["a_id"],
             "source": "archival_record",
@@ -190,6 +240,14 @@ def run_needle_test(api_key: str):
         f"=== DOC_ID: {d['doc_id']} | SOURCE: {d['source']} | DATE: {d['published_at']} | TYPE: {d['doc_type']} ===\n{d['body'].strip()}"
         for d in haystack
     )
+    est_tokens = int(len(serialized) / 3.15)
+    est_usd = (est_tokens / 1_000_000.0) * 0.10 + 0.005
+    if dry_run:
+        print(
+            f"[DRY-RUN 4M NEEDLE] corpus={corpus_path} | docs={len(haystack)} | needles={len(needles)} "
+            f"| chars={len(serialized):,} | est_tokens={est_tokens:,} | est_1pass_usd=${est_usd:.2f}"
+        )
+        return {"dry_run": True, "docs": len(haystack), "chars": len(serialized), "est_tokens": est_tokens, "est_usd": round(est_usd, 3)}
 
     schema = {
         "type": "json_schema",
@@ -223,10 +281,11 @@ def run_needle_test(api_key: str):
     prompt = (
         "Find all pairs of documents in this corpus that directly contradict each other on specific "
         "quantitative facts, dates, locations, or legal clauses (including naval manifests, treaties, "
-        "mint assays, expedition logs, and bond redemptions). Reason concisely and return exact doc_id_a and doc_id_b pairs."
+        "mint assays, expedition logs, bond redemptions, quarantine records, bank suspension minutes, "
+        "and telegraph cable tests). Reason concisely and return exact doc_id_a and doc_id_b pairs."
     )
 
-    out, telem = call_savant(api_key, serialized, prompt, schema, effort="low", cache_key=f"needle_{int(time.time())}")
+    out, telem = call_savant(api_key, serialized, prompt, schema, effort="low", cache_key=f"needle4m_{int(time.time())}")
     found = out.get("contradictions", [])
 
     matched = []
@@ -245,8 +304,8 @@ def run_needle_test(api_key: str):
         "matches": matched,
         "raw_contradictions": found,
     }
-    NEEDLE_OUT.parent.mkdir(parents=True, exist_ok=True)
-    NEEDLE_OUT.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(f"NEEDLE RECALL: {hits}/{len(needles)} ({result['recall_pct']}%) | prompt_tokens={telem['prompt_tokens']} | elapsed={telem['elapsed_ms']}ms")
     return result
 
@@ -372,6 +431,21 @@ def run_rag_comparison():
 
 
 if __name__ == "__main__":
-    key = load_subq_key()
-    run_needle_test(key)
-    run_rag_comparison()
+    ap = argparse.ArgumentParser(description="SubQ 4M 8-Needle Distant Contradiction Recall & RAG Baseline")
+    ap.add_argument("--corpus", type=Path, default=FULL_CORPUS)
+    ap.add_argument("--target-chars", type=int, default=11_800_000)
+    ap.add_argument("--out", type=Path, default=NEEDLE_OUT)
+    ap.add_argument("--dry-run", action="store_true", help="Estimate docs/chars/tokens/cost without calling SubQ")
+    ap.add_argument("--rag-only", action="store_true", help="Run only local nomic-embed RAG comparison ($0)")
+    ap.add_argument("--skip-rag", action="store_true")
+    args = ap.parse_args()
+
+    if args.rag_only:
+        run_rag_comparison()
+    elif args.dry_run:
+        run_needle_test(None, corpus_path=args.corpus, target_chars=args.target_chars, dry_run=True, out_path=args.out)
+    else:
+        key = load_subq_key()
+        run_needle_test(key, corpus_path=args.corpus, target_chars=args.target_chars, dry_run=False, out_path=args.out)
+        if not args.skip_rag:
+            run_rag_comparison()

@@ -1,5 +1,6 @@
 use crate::models::{
-    FirewallReport, LockedDossier, Pass1EntityOutput, Pass2FramingOutput, Pass3OmissionOutput,
+    ExtractedEntity, ExtractedFrame, ExtractedMention, ExtractedOmission, FirewallReport,
+    LockedDossier, Pass1EntityOutput, Pass2FramingOutput, Pass3OmissionOutput,
 };
 use serde::Serialize;
 use surrealdb::engine::any::Any;
@@ -53,6 +54,9 @@ pub struct ValidatedBundle {
     pub mentions: Vec<VerifiedMention>,
     pub frames: Vec<VerifiedFrame>,
     pub omissions: Vec<VerifiedOmission>,
+    pub accepted_pass1: Pass1EntityOutput,
+    pub accepted_pass2: Pass2FramingOutput,
+    pub accepted_pass3: Pass3OmissionOutput,
 }
 
 /// Validates all 3 Savant passes in memory against the locked dossier manifest.
@@ -67,27 +71,32 @@ pub fn validate_against_manifest(
         ..Default::default()
     };
 
-    let entities: Vec<VerifiedEntity> = pass1
-        .entities
-        .into_iter()
-        .filter(|e| !e.canonical_name.trim().is_empty())
-        .map(|e| VerifiedEntity {
-            slug: slugify(&e.canonical_name),
-            canonical_name: e.canonical_name,
-            entity_type: e.entity_type,
-            aliases: e.aliases,
-        })
-        .collect();
+    let mut accepted_raw_entities: Vec<ExtractedEntity> = Vec::new();
+    let mut entities = Vec::new();
+    for e in pass1.entities {
+        if !e.canonical_name.trim().is_empty() {
+            entities.push(VerifiedEntity {
+                slug: slugify(&e.canonical_name),
+                canonical_name: e.canonical_name.clone(),
+                entity_type: e.entity_type.clone(),
+                aliases: e.aliases.clone(),
+            });
+            accepted_raw_entities.push(e);
+        }
+    }
     report.accepted_entities = entities.len();
 
+    let mut accepted_raw_mentions: Vec<ExtractedMention> = Vec::new();
     let mut mentions = Vec::new();
-    for m in pass1.mentions {
+    for mut m in pass1.mentions {
         if dossier.valid_doc_ids.contains(&m.doc_id) {
+            m.confidence = m.confidence.clamp(0.0, 1.0);
             mentions.push(VerifiedMention {
-                doc_id: m.doc_id,
+                doc_id: m.doc_id.clone(),
                 entity_slug: slugify(&m.canonical_name),
-                confidence: m.confidence.clamp(0.0, 1.0),
+                confidence: m.confidence,
             });
+            accepted_raw_mentions.push(m);
         } else {
             report.rejected_mentions += 1;
             warn!(batch = %dossier.batch_id, doc_id = %m.doc_id, "Dropped hallucinated mention doc_id");
@@ -95,8 +104,9 @@ pub fn validate_against_manifest(
     }
     report.accepted_mentions = mentions.len();
 
+    let mut accepted_raw_frames: Vec<ExtractedFrame> = Vec::new();
     let mut frames = Vec::new();
-    for f in pass2.frames {
+    for mut f in pass2.frames {
         let mut valid_docs = Vec::new();
         for doc_id in f.propagating_doc_ids {
             if dossier.valid_doc_ids.contains(&doc_id) {
@@ -106,32 +116,25 @@ pub fn validate_against_manifest(
             }
         }
         if !valid_docs.is_empty() {
+            f.propagating_doc_ids = valid_docs.clone();
             frames.push(VerifiedFrame {
                 slug: slugify(&format!("{}_{}", dossier.batch_id, f.label)),
-                label: f.label,
-                signature_terms: f.signature_terms,
+                label: f.label.clone(),
+                signature_terms: f.signature_terms.clone(),
                 first_seen_at: f.first_seen_at,
                 doc_ids: valid_docs,
             });
+            accepted_raw_frames.push(f);
         }
     }
     report.accepted_frames = frames.len();
 
+    let mut accepted_raw_omissions: Vec<ExtractedOmission> = Vec::new();
     let mut omissions = Vec::new();
     for o in pass3.omissions {
         let outlet_ok = dossier.valid_doc_ids.contains(&o.outlet_doc_id);
         let primary_ok = dossier.valid_doc_ids.contains(&o.primary_source_doc_id);
-        if outlet_ok && primary_ok && o.outlet_doc_id != o.primary_source_doc_id {
-            let mut fk = slugify(&o.omitted_fact);
-            fk.truncate(64);
-            omissions.push(VerifiedOmission {
-                outlet_doc_id: o.outlet_doc_id,
-                primary_doc_id: o.primary_source_doc_id,
-                fact_key: fk,
-                omitted_fact: o.omitted_fact,
-                primary_quote: o.primary_quote,
-            });
-        } else {
+        if !(outlet_ok && primary_ok && o.outlet_doc_id != o.primary_source_doc_id) {
             report.rejected_omissions += 1;
             warn!(
                 batch = %dossier.batch_id,
@@ -139,7 +142,32 @@ pub fn validate_against_manifest(
                 primary = %o.primary_source_doc_id,
                 "Dropped unverified omission edge"
             );
+            continue;
         }
+        // Quote verification: if the dossier holds the cited primary text, verify primary_quote actually appears inside it.
+        if let Some(primary_body) = dossier.doc_bodies.get(&o.primary_source_doc_id) {
+            if !verify_quote_in_body(&o.primary_quote, primary_body) {
+                report.rejected_omissions += 1;
+                report.rejected_unverified_quotes += 1;
+                warn!(
+                    batch = %dossier.batch_id,
+                    primary = %o.primary_source_doc_id,
+                    quote = %o.primary_quote,
+                    "Dropped omission whose primary_quote could not be verified in the cited document"
+                );
+                continue;
+            }
+        }
+        let mut fk = slugify(&o.omitted_fact);
+        fk.truncate(64);
+        omissions.push(VerifiedOmission {
+            outlet_doc_id: o.outlet_doc_id.clone(),
+            primary_doc_id: o.primary_source_doc_id.clone(),
+            fact_key: fk,
+            omitted_fact: o.omitted_fact.clone(),
+            primary_quote: o.primary_quote.clone(),
+        });
+        accepted_raw_omissions.push(o);
     }
     report.accepted_omissions = omissions.len();
 
@@ -149,6 +177,16 @@ pub fn validate_against_manifest(
         mentions,
         frames,
         omissions,
+        accepted_pass1: Pass1EntityOutput {
+            entities: accepted_raw_entities,
+            mentions: accepted_raw_mentions,
+        },
+        accepted_pass2: Pass2FramingOutput {
+            frames: accepted_raw_frames,
+        },
+        accepted_pass3: Pass3OmissionOutput {
+            omissions: accepted_raw_omissions,
+        },
     }
 }
 
@@ -179,6 +217,7 @@ impl CitationFirewall {
             mentions,
             frames,
             omissions,
+            ..
         } = validate_against_manifest(dossier, pass1, pass2, pass3);
 
         // 4. Atomic, Idempotent Graph Writeback using composite UNIQUE indexes
@@ -303,4 +342,56 @@ pub fn slugify(input: &str) -> String {
         }
     }
     out.trim_end_matches('_').to_string()
+}
+
+fn normalize_for_quote(input: &str) -> String {
+    let mut out = String::with_capacity(input.len());
+    let mut last_space = true;
+    for ch in input.chars() {
+        let mapped = match ch {
+            '\u{2018}' | '\u{2019}' => '\'',
+            '\u{201c}' | '\u{201d}' => '"',
+            '\u{2013}' | '\u{2014}' => '-',
+            '\u{00a0}' => ' ',
+            _ => ch,
+        };
+        for lc in mapped.to_lowercase() {
+            if lc.is_alphanumeric() || lc == '\'' {
+                out.push(lc);
+                last_space = false;
+            } else if !last_space {
+                out.push(' ');
+                last_space = true;
+            }
+        }
+    }
+    out.trim().to_string()
+}
+
+/// Checks deterministically whether `quote` appears verbatim (normalized) or with >=85% 4-gram word overlap in `body`.
+pub fn verify_quote_in_body(quote: &str, body: &str) -> bool {
+    let q = normalize_for_quote(quote);
+    if q.is_empty() {
+        return false;
+    }
+    let b = normalize_for_quote(body);
+    if b.contains(&q) {
+        return true;
+    }
+    let qw: Vec<&str> = q.split_whitespace().collect();
+    if qw.len() < 4 {
+        return false;
+    }
+    let bw: Vec<&str> = b.split_whitespace().collect();
+    if bw.len() < 4 {
+        return false;
+    }
+    let b_grams: std::collections::HashSet<[&str; 4]> =
+        bw.windows(4).map(|w| [w[0], w[1], w[2], w[3]]).collect();
+    let total = qw.windows(4).len();
+    let hits = qw
+        .windows(4)
+        .filter(|w| b_grams.contains(&[w[0], w[1], w[2], w[3]]))
+        .count();
+    (hits as f64) / (total as f64) >= 0.85
 }

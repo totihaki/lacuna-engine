@@ -1,0 +1,1142 @@
+{
+  "meta": {
+    "S1_01_tonnage": {
+      "span_class": "S1",
+      "span_chars": 85327,
+      "span_tokens_est": 29423,
+      "a_id": "doc:ladder_s1_01_a",
+      "b_id": "doc:ladder_s1_01_b"
+    },
+    "S1_02_canal_toll": {
+      "span_class": "S1",
+      "span_chars": 85320,
+      "span_tokens_est": 29420,
+      "a_id": "doc:ladder_s1_02_a",
+      "b_id": "doc:ladder_s1_02_b"
+    },
+    "S1_03_mint_weight": {
+      "span_class": "S1",
+      "span_chars": 85299,
+      "span_tokens_est": 29413,
+      "a_id": "doc:ladder_s1_03_a",
+      "b_id": "doc:ladder_s1_03_b"
+    },
+    "S2_01_treaty_clause": {
+      "span_class": "S2",
+      "span_chars": 681156,
+      "span_tokens_est": 234881,
+      "a_id": "doc:ladder_s2_01_a",
+      "b_id": "doc:ladder_s2_01_b"
+    },
+    "S2_02_quarantine": {
+      "span_class": "S2",
+      "span_chars": 595108,
+      "span_tokens_est": 205209,
+      "a_id": "doc:ladder_s2_02_a",
+      "b_id": "doc:ladder_s2_02_b"
+    },
+    "S2_03_rail_bond": {
+      "span_class": "S2",
+      "span_chars": 1362215,
+      "span_tokens_est": 469729,
+      "a_id": "doc:ladder_s2_03_a",
+      "b_id": "doc:ladder_s2_03_b"
+    },
+    "S3_01_mint_assay": {
+      "span_class": "S3",
+      "span_chars": 1994202,
+      "span_tokens_est": 687655,
+      "a_id": "doc:ladder_s3_01_a",
+      "b_id": "doc:ladder_s3_01_b"
+    },
+    "S3_02_expedition": {
+      "span_class": "S3",
+      "span_chars": 2402167,
+      "span_tokens_est": 828333,
+      "a_id": "doc:ladder_s3_02_a",
+      "b_id": "doc:ladder_s3_02_b"
+    },
+    "S3_03_cable": {
+      "span_class": "S3",
+      "span_chars": 2724071,
+      "span_tokens_est": 939334,
+      "a_id": "doc:ladder_s3_03_a",
+      "b_id": "doc:ladder_s3_03_b"
+    },
+    "S4_01_bond_default": {
+      "span_class": "S4",
+      "span_chars": 4395625,
+      "span_tokens_est": 1515732,
+      "a_id": "doc:ladder_s4_01_a",
+      "b_id": "doc:ladder_s4_01_b"
+    },
+    "S4_02_bank_suspension": {
+      "span_class": "S4",
+      "span_chars": 7289872,
+      "span_tokens_est": 2513748,
+      "a_id": "doc:ladder_s4_02_a",
+      "b_id": "doc:ladder_s4_02_b"
+    },
+    "S4_03_falkland_garrison": {
+      "span_class": "S4",
+      "span_chars": 10600014,
+      "span_tokens_est": 3655177,
+      "a_id": "doc:ladder_s4_03_a",
+      "b_id": "doc:ladder_s4_03_b"
+    }
+  },
+  "runs": [
+    {
+      "condition": "C1_native_window",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "window_tokens": 95000,
+      "fitting_needles": 3,
+      "trials": [
+        {
+          "trial": 1,
+          "telemetry": {
+            "prompt_tokens": 106495,
+            "cached_tokens": 0,
+            "completion_tokens": 4096,
+            "reasoning_tokens": 4096,
+            "ttft_ms": 54630,
+            "elapsed_ms": 54630
+          },
+          "score": {
+            "exact_hits": 0,
+            "total_needles": 3,
+            "recall_pct": 0.0,
+            "by_span_class": {
+              "S1": {
+                "hits": 0,
+                "total": 3
+              },
+              "S2": {
+                "hits": 0,
+                "total": 0
+              },
+              "S3": {
+                "hits": 0,
+                "total": 0
+              },
+              "S4": {
+                "hits": 0,
+                "total": 0
+              }
+            },
+            "matches": [
+              {
+                "id": "S1_01_tonnage",
+                "span_class": "S1",
+                "hit": false
+              },
+              {
+                "id": "S1_02_canal_toll",
+                "span_class": "S1",
+                "hit": false
+              },
+              {
+                "id": "S1_03_mint_weight",
+                "span_class": "S1",
+                "hit": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "condition": "C2_chunked_map_reduce",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "window_tokens": 95000,
+      "total_chunks": 44,
+      "chunks_with_colocated_pairs": 2,
+      "structural_ceiling": 2,
+      "score": {
+        "exact_hits": 1,
+        "total_needles": 12,
+        "recall_pct": 8.3,
+        "by_span_class": {
+          "S1": {
+            "hits": 1,
+            "total": 3
+          },
+          "S2": {
+            "hits": 0,
+            "total": 3
+          },
+          "S3": {
+            "hits": 0,
+            "total": 3
+          },
+          "S4": {
+            "hits": 0,
+            "total": 3
+          }
+        },
+        "matches": [
+          {
+            "id": "S1_01_tonnage",
+            "span_class": "S1",
+            "hit": true
+          },
+          {
+            "id": "S1_02_canal_toll",
+            "span_class": "S1",
+            "hit": false
+          },
+          {
+            "id": "S1_03_mint_weight",
+            "span_class": "S1",
+            "hit": false
+          },
+          {
+            "id": "S2_01_treaty_clause",
+            "span_class": "S2",
+            "hit": false
+          },
+          {
+            "id": "S2_02_quarantine",
+            "span_class": "S2",
+            "hit": false
+          },
+          {
+            "id": "S2_03_rail_bond",
+            "span_class": "S2",
+            "hit": false
+          },
+          {
+            "id": "S3_01_mint_assay",
+            "span_class": "S3",
+            "hit": false
+          },
+          {
+            "id": "S3_02_expedition",
+            "span_class": "S3",
+            "hit": false
+          },
+          {
+            "id": "S3_03_cable",
+            "span_class": "S3",
+            "hit": false
+          },
+          {
+            "id": "S4_01_bond_default",
+            "span_class": "S4",
+            "hit": false
+          },
+          {
+            "id": "S4_02_bank_suspension",
+            "span_class": "S4",
+            "hit": false
+          },
+          {
+            "id": "S4_03_falkland_garrison",
+            "span_class": "S4",
+            "hit": false
+          }
+        ]
+      },
+      "chunk_telemetry": [
+        {
+          "chunk_index": 1,
+          "prompt_tokens": 105647,
+          "cached_tokens": 0,
+          "completion_tokens": 1475,
+          "reasoning_tokens": 1344,
+          "ttft_ms": 21593,
+          "elapsed_ms": 21593
+        },
+        {
+          "chunk_index": 13,
+          "prompt_tokens": 102700,
+          "cached_tokens": 0,
+          "completion_tokens": 4096,
+          "reasoning_tokens": 4096,
+          "ttft_ms": 49873,
+          "elapsed_ms": 49873
+        }
+      ]
+    },
+    {
+      "condition": "C1_native_window",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "window_tokens": 200000,
+      "fitting_needles": 3,
+      "trials": [
+        {
+          "trial": 1,
+          "telemetry": {
+            "prompt_tokens": 211810,
+            "cached_tokens": 0,
+            "completion_tokens": 4096,
+            "reasoning_tokens": 4096,
+            "ttft_ms": 72843,
+            "elapsed_ms": 72843
+          },
+          "score": {
+            "exact_hits": 0,
+            "total_needles": 3,
+            "recall_pct": 0.0,
+            "by_span_class": {
+              "S1": {
+                "hits": 0,
+                "total": 3
+              },
+              "S2": {
+                "hits": 0,
+                "total": 0
+              },
+              "S3": {
+                "hits": 0,
+                "total": 0
+              },
+              "S4": {
+                "hits": 0,
+                "total": 0
+              }
+            },
+            "matches": [
+              {
+                "id": "S1_01_tonnage",
+                "span_class": "S1",
+                "hit": false
+              },
+              {
+                "id": "S1_02_canal_toll",
+                "span_class": "S1",
+                "hit": false
+              },
+              {
+                "id": "S1_03_mint_weight",
+                "span_class": "S1",
+                "hit": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "condition": "C2_chunked_map_reduce",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "window_tokens": 200000,
+      "total_chunks": 22,
+      "chunks_with_colocated_pairs": 3,
+      "structural_ceiling": 3,
+      "score": {
+        "exact_hits": 0,
+        "total_needles": 12,
+        "recall_pct": 0.0,
+        "by_span_class": {
+          "S1": {
+            "hits": 0,
+            "total": 3
+          },
+          "S2": {
+            "hits": 0,
+            "total": 3
+          },
+          "S3": {
+            "hits": 0,
+            "total": 3
+          },
+          "S4": {
+            "hits": 0,
+            "total": 3
+          }
+        },
+        "matches": [
+          {
+            "id": "S1_01_tonnage",
+            "span_class": "S1",
+            "hit": false
+          },
+          {
+            "id": "S1_02_canal_toll",
+            "span_class": "S1",
+            "hit": false
+          },
+          {
+            "id": "S1_03_mint_weight",
+            "span_class": "S1",
+            "hit": false
+          },
+          {
+            "id": "S2_01_treaty_clause",
+            "span_class": "S2",
+            "hit": false
+          },
+          {
+            "id": "S2_02_quarantine",
+            "span_class": "S2",
+            "hit": false
+          },
+          {
+            "id": "S2_03_rail_bond",
+            "span_class": "S2",
+            "hit": false
+          },
+          {
+            "id": "S3_01_mint_assay",
+            "span_class": "S3",
+            "hit": false
+          },
+          {
+            "id": "S3_02_expedition",
+            "span_class": "S3",
+            "hit": false
+          },
+          {
+            "id": "S3_03_cable",
+            "span_class": "S3",
+            "hit": false
+          },
+          {
+            "id": "S4_01_bond_default",
+            "span_class": "S4",
+            "hit": false
+          },
+          {
+            "id": "S4_02_bank_suspension",
+            "span_class": "S4",
+            "hit": false
+          },
+          {
+            "id": "S4_03_falkland_garrison",
+            "span_class": "S4",
+            "hit": false
+          }
+        ]
+      },
+      "chunk_telemetry": [
+        {
+          "chunk_index": 0,
+          "prompt_tokens": 211516,
+          "cached_tokens": 0,
+          "completion_tokens": 4096,
+          "reasoning_tokens": 4096,
+          "ttft_ms": 69639,
+          "elapsed_ms": 69639
+        },
+        {
+          "chunk_index": 6,
+          "prompt_tokens": 205639,
+          "cached_tokens": 0,
+          "completion_tokens": 4096,
+          "reasoning_tokens": 4096,
+          "ttft_ms": 64078,
+          "elapsed_ms": 64078
+        },
+        {
+          "chunk_index": 15,
+          "prompt_tokens": 184655,
+          "cached_tokens": 0,
+          "completion_tokens": 4096,
+          "reasoning_tokens": 4096,
+          "ttft_ms": 51773,
+          "elapsed_ms": 51773
+        }
+      ]
+    },
+    {
+      "condition": "C1_native_window",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "window_tokens": 420000,
+      "fitting_needles": 5,
+      "trials": [
+        {
+          "trial": 1,
+          "telemetry": {
+            "prompt_tokens": 479864,
+            "cached_tokens": 0,
+            "completion_tokens": 3848,
+            "reasoning_tokens": 3182,
+            "ttft_ms": 147866,
+            "elapsed_ms": 147866
+          },
+          "score": {
+            "exact_hits": 5,
+            "total_needles": 5,
+            "recall_pct": 100.0,
+            "by_span_class": {
+              "S1": {
+                "hits": 3,
+                "total": 3
+              },
+              "S2": {
+                "hits": 2,
+                "total": 2
+              },
+              "S3": {
+                "hits": 0,
+                "total": 0
+              },
+              "S4": {
+                "hits": 0,
+                "total": 0
+              }
+            },
+            "matches": [
+              {
+                "id": "S1_01_tonnage",
+                "span_class": "S1",
+                "hit": true
+              },
+              {
+                "id": "S1_02_canal_toll",
+                "span_class": "S1",
+                "hit": true
+              },
+              {
+                "id": "S1_03_mint_weight",
+                "span_class": "S1",
+                "hit": true
+              },
+              {
+                "id": "S2_01_treaty_clause",
+                "span_class": "S2",
+                "hit": true
+              },
+              {
+                "id": "S2_02_quarantine",
+                "span_class": "S2",
+                "hit": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "condition": "C2_chunked_map_reduce",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "window_tokens": 420000,
+      "total_chunks": 10,
+      "chunks_with_colocated_pairs": 4,
+      "structural_ceiling": 4,
+      "score": {
+        "exact_hits": 4,
+        "total_needles": 12,
+        "recall_pct": 33.3,
+        "by_span_class": {
+          "S1": {
+            "hits": 3,
+            "total": 3
+          },
+          "S2": {
+            "hits": 1,
+            "total": 3
+          },
+          "S3": {
+            "hits": 0,
+            "total": 3
+          },
+          "S4": {
+            "hits": 0,
+            "total": 3
+          }
+        },
+        "matches": [
+          {
+            "id": "S1_01_tonnage",
+            "span_class": "S1",
+            "hit": true
+          },
+          {
+            "id": "S1_02_canal_toll",
+            "span_class": "S1",
+            "hit": true
+          },
+          {
+            "id": "S1_03_mint_weight",
+            "span_class": "S1",
+            "hit": true
+          },
+          {
+            "id": "S2_01_treaty_clause",
+            "span_class": "S2",
+            "hit": false
+          },
+          {
+            "id": "S2_02_quarantine",
+            "span_class": "S2",
+            "hit": true
+          },
+          {
+            "id": "S2_03_rail_bond",
+            "span_class": "S2",
+            "hit": false
+          },
+          {
+            "id": "S3_01_mint_assay",
+            "span_class": "S3",
+            "hit": false
+          },
+          {
+            "id": "S3_02_expedition",
+            "span_class": "S3",
+            "hit": false
+          },
+          {
+            "id": "S3_03_cable",
+            "span_class": "S3",
+            "hit": false
+          },
+          {
+            "id": "S4_01_bond_default",
+            "span_class": "S4",
+            "hit": false
+          },
+          {
+            "id": "S4_02_bank_suspension",
+            "span_class": "S4",
+            "hit": false
+          },
+          {
+            "id": "S4_03_falkland_garrison",
+            "span_class": "S4",
+            "hit": false
+          }
+        ]
+      },
+      "chunk_telemetry": [
+        {
+          "chunk_index": 0,
+          "prompt_tokens": 479380,
+          "cached_tokens": 0,
+          "completion_tokens": 3603,
+          "reasoning_tokens": 3468,
+          "ttft_ms": 128526,
+          "elapsed_ms": 128526
+        },
+        {
+          "chunk_index": 2,
+          "prompt_tokens": 472845,
+          "cached_tokens": 0,
+          "completion_tokens": 3040,
+          "reasoning_tokens": 2885,
+          "ttft_ms": 113607,
+          "elapsed_ms": 113607
+        },
+        {
+          "chunk_index": 3,
+          "prompt_tokens": 425047,
+          "cached_tokens": 0,
+          "completion_tokens": 2337,
+          "reasoning_tokens": 2213,
+          "ttft_ms": 135250,
+          "elapsed_ms": 135250
+        },
+        {
+          "chunk_index": 6,
+          "prompt_tokens": 425597,
+          "cached_tokens": 0,
+          "completion_tokens": 1356,
+          "reasoning_tokens": 1210,
+          "ttft_ms": 46297,
+          "elapsed_ms": 46297
+        }
+      ]
+    },
+    {
+      "condition": "C1_native_window",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "window_tokens": 780000,
+      "fitting_needles": 6,
+      "trials": [
+        {
+          "trial": 1,
+          "telemetry": {
+            "prompt_tokens": 904305,
+            "cached_tokens": 0,
+            "completion_tokens": 3558,
+            "reasoning_tokens": 2982,
+            "ttft_ms": 167372,
+            "elapsed_ms": 167372
+          },
+          "score": {
+            "exact_hits": 6,
+            "total_needles": 6,
+            "recall_pct": 100.0,
+            "by_span_class": {
+              "S1": {
+                "hits": 3,
+                "total": 3
+              },
+              "S2": {
+                "hits": 3,
+                "total": 3
+              },
+              "S3": {
+                "hits": 0,
+                "total": 0
+              },
+              "S4": {
+                "hits": 0,
+                "total": 0
+              }
+            },
+            "matches": [
+              {
+                "id": "S1_01_tonnage",
+                "span_class": "S1",
+                "hit": true
+              },
+              {
+                "id": "S1_02_canal_toll",
+                "span_class": "S1",
+                "hit": true
+              },
+              {
+                "id": "S1_03_mint_weight",
+                "span_class": "S1",
+                "hit": true
+              },
+              {
+                "id": "S2_01_treaty_clause",
+                "span_class": "S2",
+                "hit": true
+              },
+              {
+                "id": "S2_02_quarantine",
+                "span_class": "S2",
+                "hit": true
+              },
+              {
+                "id": "S2_03_rail_bond",
+                "span_class": "S2",
+                "hit": true
+              }
+            ]
+          }
+        },
+        {
+          "trial": 2,
+          "telemetry": {
+            "prompt_tokens": 904305,
+            "cached_tokens": 0,
+            "completion_tokens": 4096,
+            "reasoning_tokens": 4096,
+            "ttft_ms": 224295,
+            "elapsed_ms": 224295
+          },
+          "score": {
+            "exact_hits": 0,
+            "total_needles": 6,
+            "recall_pct": 0.0,
+            "by_span_class": {
+              "S1": {
+                "hits": 0,
+                "total": 3
+              },
+              "S2": {
+                "hits": 0,
+                "total": 3
+              },
+              "S3": {
+                "hits": 0,
+                "total": 0
+              },
+              "S4": {
+                "hits": 0,
+                "total": 0
+              }
+            },
+            "matches": [
+              {
+                "id": "S1_01_tonnage",
+                "span_class": "S1",
+                "hit": false
+              },
+              {
+                "id": "S1_02_canal_toll",
+                "span_class": "S1",
+                "hit": false
+              },
+              {
+                "id": "S1_03_mint_weight",
+                "span_class": "S1",
+                "hit": false
+              },
+              {
+                "id": "S2_01_treaty_clause",
+                "span_class": "S2",
+                "hit": false
+              },
+              {
+                "id": "S2_02_quarantine",
+                "span_class": "S2",
+                "hit": false
+              },
+              {
+                "id": "S2_03_rail_bond",
+                "span_class": "S2",
+                "hit": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "condition": "C2_chunked_map_reduce",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "window_tokens": 780000,
+      "total_chunks": 6,
+      "chunks_with_colocated_pairs": 3,
+      "structural_ceiling": 4,
+      "score": {
+        "exact_hits": 3,
+        "total_needles": 12,
+        "recall_pct": 25.0,
+        "by_span_class": {
+          "S1": {
+            "hits": 2,
+            "total": 3
+          },
+          "S2": {
+            "hits": 1,
+            "total": 3
+          },
+          "S3": {
+            "hits": 0,
+            "total": 3
+          },
+          "S4": {
+            "hits": 0,
+            "total": 3
+          }
+        },
+        "matches": [
+          {
+            "id": "S1_01_tonnage",
+            "span_class": "S1",
+            "hit": true
+          },
+          {
+            "id": "S1_02_canal_toll",
+            "span_class": "S1",
+            "hit": false
+          },
+          {
+            "id": "S1_03_mint_weight",
+            "span_class": "S1",
+            "hit": true
+          },
+          {
+            "id": "S2_01_treaty_clause",
+            "span_class": "S2",
+            "hit": true
+          },
+          {
+            "id": "S2_02_quarantine",
+            "span_class": "S2",
+            "hit": false
+          },
+          {
+            "id": "S2_03_rail_bond",
+            "span_class": "S2",
+            "hit": false
+          },
+          {
+            "id": "S3_01_mint_assay",
+            "span_class": "S3",
+            "hit": false
+          },
+          {
+            "id": "S3_02_expedition",
+            "span_class": "S3",
+            "hit": false
+          },
+          {
+            "id": "S3_03_cable",
+            "span_class": "S3",
+            "hit": false
+          },
+          {
+            "id": "S4_01_bond_default",
+            "span_class": "S4",
+            "hit": false
+          },
+          {
+            "id": "S4_02_bank_suspension",
+            "span_class": "S4",
+            "hit": false
+          },
+          {
+            "id": "S4_03_falkland_garrison",
+            "span_class": "S4",
+            "hit": false
+          }
+        ]
+      },
+      "chunk_telemetry": [
+        {
+          "chunk_index": 0,
+          "prompt_tokens": 903900,
+          "cached_tokens": 0,
+          "completion_tokens": 3387,
+          "reasoning_tokens": 3183,
+          "ttft_ms": 158065,
+          "elapsed_ms": 158065
+        },
+        {
+          "chunk_index": 1,
+          "prompt_tokens": 900045,
+          "cached_tokens": 0,
+          "completion_tokens": 3563,
+          "reasoning_tokens": 3554,
+          "ttft_ms": 209070,
+          "elapsed_ms": 209070
+        },
+        {
+          "chunk_index": 3,
+          "prompt_tokens": 772166,
+          "cached_tokens": 0,
+          "completion_tokens": 3123,
+          "reasoning_tokens": 2989,
+          "ttft_ms": 164601,
+          "elapsed_ms": 164601
+        }
+      ]
+    },
+    {
+      "condition": "4M_single_pass",
+      "provider": "subq",
+      "model": "subq-savant-1.4",
+      "window_tokens": 4000000,
+      "telemetry": {
+        "prompt_tokens": 3846468,
+        "cached_tokens": 0,
+        "completion_tokens": 2459,
+        "reasoning_tokens": 1065,
+        "ttft_ms": 94493,
+        "elapsed_ms": 114781
+      },
+      "score": {
+        "exact_hits": 12,
+        "total_needles": 12,
+        "recall_pct": 100.0,
+        "by_span_class": {
+          "S1": {
+            "hits": 3,
+            "total": 3
+          },
+          "S2": {
+            "hits": 3,
+            "total": 3
+          },
+          "S3": {
+            "hits": 3,
+            "total": 3
+          },
+          "S4": {
+            "hits": 3,
+            "total": 3
+          }
+        },
+        "matches": [
+          {
+            "id": "S1_01_tonnage",
+            "span_class": "S1",
+            "hit": true
+          },
+          {
+            "id": "S1_02_canal_toll",
+            "span_class": "S1",
+            "hit": true
+          },
+          {
+            "id": "S1_03_mint_weight",
+            "span_class": "S1",
+            "hit": true
+          },
+          {
+            "id": "S2_01_treaty_clause",
+            "span_class": "S2",
+            "hit": true
+          },
+          {
+            "id": "S2_02_quarantine",
+            "span_class": "S2",
+            "hit": true
+          },
+          {
+            "id": "S2_03_rail_bond",
+            "span_class": "S2",
+            "hit": true
+          },
+          {
+            "id": "S3_01_mint_assay",
+            "span_class": "S3",
+            "hit": true
+          },
+          {
+            "id": "S3_02_expedition",
+            "span_class": "S3",
+            "hit": true
+          },
+          {
+            "id": "S3_03_cable",
+            "span_class": "S3",
+            "hit": true
+          },
+          {
+            "id": "S4_01_bond_default",
+            "span_class": "S4",
+            "hit": true
+          },
+          {
+            "id": "S4_02_bank_suspension",
+            "span_class": "S4",
+            "hit": true
+          },
+          {
+            "id": "S4_03_falkland_garrison",
+            "span_class": "S4",
+            "hit": true
+          }
+        ]
+      }
+    }
+  ],
+  "c3_rag": {
+    "condition": "C3_local_RAG_top10",
+    "embed_model": "nomic-embed-text-v1.5",
+    "total_chunks_indexed": 2919,
+    "top_k": 10,
+    "blind_query_exact_hits": 0,
+    "blind_query_by_class": {
+      "S1": {
+        "hits": 0,
+        "total": 3
+      },
+      "S2": {
+        "hits": 0,
+        "total": 3
+      },
+      "S3": {
+        "hits": 0,
+        "total": 3
+      },
+      "S4": {
+        "hits": 0,
+        "total": 3
+      }
+    },
+    "topic_hinted_exact_hits": 12,
+    "topic_hinted_by_class": {
+      "S1": {
+        "hits": 3,
+        "total": 3
+      },
+      "S2": {
+        "hits": 3,
+        "total": 3
+      },
+      "S3": {
+        "hits": 3,
+        "total": 3
+      },
+      "S4": {
+        "hits": 3,
+        "total": 3
+      }
+    },
+    "topic_hinted_details": [
+      {
+        "id": "S1_01_tonnage",
+        "span_class": "S1",
+        "hit": true,
+        "a_in_top10": true,
+        "b_in_top10": true
+      },
+      {
+        "id": "S1_02_canal_toll",
+        "span_class": "S1",
+        "hit": true,
+        "a_in_top10": true,
+        "b_in_top10": true
+      },
+      {
+        "id": "S1_03_mint_weight",
+        "span_class": "S1",
+        "hit": true,
+        "a_in_top10": true,
+        "b_in_top10": true
+      },
+      {
+        "id": "S2_01_treaty_clause",
+        "span_class": "S2",
+        "hit": true,
+        "a_in_top10": true,
+        "b_in_top10": true
+      },
+      {
+        "id": "S2_02_quarantine",
+        "span_class": "S2",
+        "hit": true,
+        "a_in_top10": true,
+        "b_in_top10": true
+      },
+      {
+        "id": "S2_03_rail_bond",
+        "span_class": "S2",
+        "hit": true,
+        "a_in_top10": true,
+        "b_in_top10": true
+      },
+      {
+        "id": "S3_01_mint_assay",
+        "span_class": "S3",
+        "hit": true,
+        "a_in_top10": true,
+        "b_in_top10": true
+      },
+      {
+        "id": "S3_02_expedition",
+        "span_class": "S3",
+        "hit": true,
+        "a_in_top10": true,
+        "b_in_top10": true
+      },
+      {
+        "id": "S3_03_cable",
+        "span_class": "S3",
+        "hit": true,
+        "a_in_top10": true,
+        "b_in_top10": true
+      },
+      {
+        "id": "S4_01_bond_default",
+        "span_class": "S4",
+        "hit": true,
+        "a_in_top10": true,
+        "b_in_top10": true
+      },
+      {
+        "id": "S4_02_bank_suspension",
+        "span_class": "S4",
+        "hit": true,
+        "a_in_top10": true,
+        "b_in_top10": true
+      },
+      {
+        "id": "S4_03_falkland_garrison",
+        "span_class": "S4",
+        "hit": true,
+        "a_in_top10": true,
+        "b_in_top10": true
+      }
+    ]
+  }
+}

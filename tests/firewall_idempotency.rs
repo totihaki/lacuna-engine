@@ -4,7 +4,7 @@ use mimir_savant_bridge::models::{
     ExtractedEntity, ExtractedFrame, ExtractedMention, ExtractedOmission, LockedDossier,
     Pass1EntityOutput, Pass2FramingOutput, Pass3OmissionOutput,
 };
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use surrealdb::engine::any;
 use surrealdb::types::SurrealValue;
 use surrealdb::Surreal;
@@ -135,11 +135,21 @@ async fn firewall_rejects_hallucinations_and_updates_edges_idempotently() {
     .into_iter()
     .collect();
 
+    let doc_bodies = HashMap::from([
+        (
+            "doc:primary_01".to_string(),
+            "Primary statutory text. Article 14: expires Dec 2028. Article 14(2): full sunset on 31 Dec 2028. Annex II excludes sovereign bonds.".to_string(),
+        ),
+        ("doc:outlet_a".to_string(), "Outlet A coverage.".to_string()),
+        ("doc:outlet_b".to_string(), "Outlet B coverage.".to_string()),
+    ]);
+
     let dossier = LockedDossier {
         batch_id: "batch_test_01".to_string(),
         total_tokens: 1_320,
         serialized_prefix: String::new(),
         valid_doc_ids,
+        doc_bodies,
     };
 
     let first_seen: DateTime<Utc> = DateTime::parse_from_rfc3339("2026-12-11T09:00:00Z")
@@ -206,6 +216,12 @@ async fn firewall_rejects_hallucinations_and_updates_edges_idempotently() {
                         omitted_fact: "Self loop".into(),
                         primary_quote: "N/A".into(),
                     },
+                    ExtractedOmission {
+                        outlet_doc_id: "doc:outlet_a".into(),
+                        primary_source_doc_id: "doc:primary_01".into(),
+                        omitted_fact: "Valid DOC_IDs but fabricated quote".into(),
+                        primary_quote: "This sentence never appears anywhere in the primary filing.".into(),
+                    },
                 ],
             },
         )
@@ -218,7 +234,54 @@ async fn firewall_rejects_hallucinations_and_updates_edges_idempotently() {
     assert_eq!(report1.accepted_frames, 1);
     assert_eq!(report1.rejected_frame_edges, 1);
     assert_eq!(report1.accepted_omissions, 1);
-    assert_eq!(report1.rejected_omissions, 2);
+    assert_eq!(report1.rejected_omissions, 3);
+    assert_eq!(report1.rejected_unverified_quotes, 1);
+
+    // Ensure validated accepted_pass* mirrors Firewall acceptance and drops fabricated quotes/ghost IDs
+    let mem_validated = mimir_savant_bridge::firewall::validate_against_manifest(
+        &dossier,
+        Pass1EntityOutput {
+            entities: vec![ExtractedEntity {
+                canonical_name: "European Commission".into(),
+                entity_type: "org".into(),
+                aliases: vec!["EC".into()],
+            }],
+            mentions: vec![
+                ExtractedMention { doc_id: "doc:outlet_a".into(), canonical_name: "European Commission".into(), confidence: 0.9 },
+                ExtractedMention { doc_id: "doc:hallucinated_999".into(), canonical_name: "European Commission".into(), confidence: 0.9 },
+            ],
+        },
+        Pass2FramingOutput {
+            frames: vec![ExtractedFrame {
+                label: "Strategic Autonomy Push".into(),
+                signature_terms: vec!["strategic autonomy".into()],
+                first_seen_at: first_seen,
+                propagating_doc_ids: vec!["doc:outlet_a".into(), "doc:ghost_404".into()],
+            }],
+        },
+        Pass3OmissionOutput {
+            omissions: vec![
+                ExtractedOmission {
+                    outlet_doc_id: "doc:outlet_a".into(),
+                    primary_source_doc_id: "doc:primary_01".into(),
+                    omitted_fact: "Sunset clause expires in 2028".into(),
+                    primary_quote: "Article 14: expires Dec 2028.".into(),
+                },
+                ExtractedOmission {
+                    outlet_doc_id: "doc:outlet_a".into(),
+                    primary_source_doc_id: "doc:primary_01".into(),
+                    omitted_fact: "Valid DOC_IDs but fabricated quote".into(),
+                    primary_quote: "This sentence never appears anywhere in the primary filing.".into(),
+                },
+            ],
+        },
+    );
+    assert_eq!(mem_validated.accepted_pass1.mentions.len(), mem_validated.report.accepted_mentions);
+    assert_eq!(mem_validated.accepted_pass2.frames.len(), mem_validated.report.accepted_frames);
+    assert_eq!(mem_validated.accepted_pass2.frames[0].propagating_doc_ids, vec!["doc:outlet_a"]);
+    assert_eq!(mem_validated.accepted_pass3.omissions.len(), mem_validated.report.accepted_omissions);
+    assert_eq!(mem_validated.accepted_pass3.omissions.len(), 1);
+    assert_eq!(mem_validated.accepted_pass3.omissions[0].omitted_fact, "Sunset clause expires in 2028");
 
     // RUN 2: Re-run the same LockedDossier with updated values + a 2nd distinct omission
     let firewall_v2 = CitationFirewall::new(db.clone(), "subq-savant-1.4-run2");

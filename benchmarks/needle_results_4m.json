@@ -1,0 +1,106 @@
+{
+  "haystack_docs": 161,
+  "needle_pairs_injected": 8,
+  "exact_pairs_recalled": 8,
+  "recall_pct": 100.0,
+  "telemetry": {
+    "prompt_tokens": 4078882,
+    "cached_tokens": 0,
+    "completion_tokens": 4320,
+    "reasoning_tokens": 3711,
+    "ttft_ms": 105523,
+    "elapsed_ms": 149230
+  },
+  "matches": [
+    {
+      "needle_id": "N1_tonnage",
+      "topic": "HMS Valiant saltpetre cargo & casualties",
+      "detected_exact_pair": true
+    },
+    {
+      "needle_id": "N2_treaty_clause",
+      "topic": "Baltic Grain Compact tariff exemption & sunset",
+      "detected_exact_pair": true
+    },
+    {
+      "needle_id": "N3_mint_assay",
+      "topic": "1783 Amsterdam Guilders silver fineness",
+      "detected_exact_pair": true
+    },
+    {
+      "needle_id": "N4_expedition_route",
+      "topic": "Captain Lindholm / Aurora latitude & harbor",
+      "detected_exact_pair": true
+    },
+    {
+      "needle_id": "N5_bond_default",
+      "topic": "Antwerp Canal Syndicate Series IV bond redemption",
+      "detected_exact_pair": true
+    },
+    {
+      "needle_id": "N6_quarantine_deaths",
+      "topic": "Leith 1832 quarantine deaths & port closure",
+      "detected_exact_pair": true
+    },
+    {
+      "needle_id": "N7_bank_suspension",
+      "topic": "October 1847 statutory note-issue breach & discount rate",
+      "detected_exact_pair": true
+    },
+    {
+      "needle_id": "N8_telegraph_cable",
+      "topic": "1866 Atlantic cable throughput & insulation faults",
+      "detected_exact_pair": true
+    }
+  ],
+  "raw_contradictions": [
+    {
+      "contradiction_summary": "The two records disagree on the number of barrels of saltpetre carried by HMS Valiant and on crew casualties.",
+      "doc_id_a": "doc:needle_n1_a",
+      "doc_id_b": "doc:needle_n1_b",
+      "topic": "no details available"
+    },
+    {
+      "contradiction_summary": "The two records disagree on whether the Baltic Grain Compact granted tariff exemptions to Hanseatic ports and on its duration.",
+      "doc_id_a": "doc:needle_n2_a",
+      "doc_id_b": "doc:needle_n2_b",
+      "topic": "no details available"
+    },
+    {
+      "contradiction_summary": "The two records disagree on the measured silver fineness of 1783 Amsterdam Guilders.",
+      "doc_id_a": "doc:needle_n3_a",
+      "doc_id_b": "doc:needle_n3_b",
+      "topic": "no details available"
+    },
+    {
+      "contradiction_summary": "The two records disagree on Captain Lindholm's location and latitude, and on whether the Aurora crossed 66 degrees north.",
+      "doc_id_a": "doc:needle_n4_a",
+      "doc_id_b": "doc:needle_n4_b",
+      "topic": "no details available"
+    },
+    {
+      "contradiction_summary": "The two records disagree on whether Antwerp Canal Syndicate Series IV bonds were redeemed in full gold or in 35% scrip.",
+      "doc_id_a": "doc:needle_n5_a",
+      "doc_id_b": "doc:needle_n5_b",
+      "topic": "no details available"
+    },
+    {
+      "contradiction_summary": "The two records disagree on the July 1832 Leith quarantine deaths and on whether Baltic vessels were cleared.",
+      "doc_id_a": "doc:needle_n6_a",
+      "doc_id_b": "doc:needle_n6_b",
+      "topic": "no details available"
+    },
+    {
+      "contradiction_summary": "The two records disagree on whether the note-issue ceiling was breached in October 1847 and on the discount rate.",
+      "doc_id_a": "doc:needle_n7_a",
+      "doc_id_b": "doc:needle_n7_b",
+      "topic": "no details available"
+    },
+    {
+      "contradiction_summary": "The two records disagree on the sustained telegraph throughput and on whether insulation faults occurred.",
+      "doc_id_a": "doc:needle_n8_a",
+      "doc_id_b": "doc:needle_n8_b",
+      "topic": "no details available"
+    }
+  ]
+}

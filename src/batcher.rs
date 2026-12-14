@@ -1,6 +1,6 @@
 use crate::models::{BatchManifest, CandidateDoc, LockedDossier};
 use chrono::Utc;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use surrealdb::engine::any::Any;
 use surrealdb::Surreal;
 use thiserror::Error;
@@ -16,7 +16,7 @@ pub enum BatcherError {
 
 pub struct SmartBatcher {
     db: Surreal<Any>,
-    /// Hard ceiling for the dossier prefix (e.g. 2_500_000 tokens).
+    /// Hard ceiling for the dossier prefix (e.g. 3_850_000 tokens for 4M-context headroom).
     max_tokens: i64,
     /// Maximum KNN candidates to pull before token-budget trimming.
     knn_k: usize,
@@ -100,10 +100,12 @@ impl SmartBatcher {
         let batch_id = format!("batch_{}", Uuid::now_v7().simple());
         let mut prefix = String::with_capacity((running_tokens as usize) * 4);
         let mut valid_doc_ids = HashSet::with_capacity(selected.len());
+        let mut doc_bodies = HashMap::with_capacity(selected.len());
         let mut manifest_ids = Vec::with_capacity(selected.len());
 
         for doc in &selected {
             valid_doc_ids.insert(doc.doc_id.clone());
+            doc_bodies.insert(doc.doc_id.clone(), doc.body.trim().to_string());
             manifest_ids.push(doc.doc_id.clone());
 
             prefix.push_str(&format!(
@@ -143,6 +145,7 @@ impl SmartBatcher {
             total_tokens: running_tokens,
             serialized_prefix: prefix,
             valid_doc_ids,
+            doc_bodies,
         })
     }
 }

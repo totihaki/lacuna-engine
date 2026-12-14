@@ -1,0 +1,3594 @@
+{
+  "batch_id": "batch_01a275068e3f7444aba436049c542b4a",
+  "doc_count": 414,
+  "approx_tokens": 3500287,
+  "doc_sources": [
+    {
+      "doc_id": "D0151",
+      "source": "wishlist_wave1/WLA_aurelius_lombard_street_a_description_of_the_money_market.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31534
+    },
+    {
+      "doc_id": "D0152",
+      "source": "wishlist_wave2/WLB_aurelius_a_history_of_banking_in_all_the_leading_nations.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31519
+    },
+    {
+      "doc_id": "D0153",
+      "source": "wishlist_mega20/WLA_aurelius_the_money_illusion.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31514
+    },
+    {
+      "doc_id": "D0154",
+      "source": "wishlist_mega20/WLB_tocqueville_the_phantom_public.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31379
+    },
+    {
+      "doc_id": "D0155",
+      "source": "wishlist_wave5/WLA_tocqueville_correspondence_and_conversations_of_alexis_de_to.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31522
+    },
+    {
+      "doc_id": "D0156",
+      "source": "wishlist_wave1/WLA_aurelius_money_and_the_mechanism_of_exchange.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31301
+    },
+    {
+      "doc_id": "D0157",
+      "source": "wishlist_mega20/WLB_severin_the_rothschilds_the_financial_rulers_of_nations.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31444
+    },
+    {
+      "doc_id": "D0158",
+      "source": "wishlist_wave2/WLA_nyx_spies_and_secret_service.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31487
+    },
+    {
+      "doc_id": "D0159",
+      "source": "wishlist_wave6/WLB_aurelius_the_history_of_money_in_america.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31326
+    },
+    {
+      "doc_id": "D0160",
+      "source": "wishlist_mega20/WLA_aurelius_a_tract_on_monetary_reform.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31399
+    },
+    {
+      "doc_id": "D0161",
+      "source": "wishlist_mega20/WLA_aurelius_the_money_market.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31345
+    },
+    {
+      "doc_id": "D0162",
+      "source": "wishlist_mega20/WLA_aurelius_coin_s_financial_school.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31333
+    },
+    {
+      "doc_id": "D0163",
+      "source": "wishlist_wave3/WLB_severin_the_lives_of_the_chief_justices_of_england.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31331
+    },
+    {
+      "doc_id": "D0164",
+      "source": "wishlist_wave4/WLA_justina_the_federalist.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31502
+    },
+    {
+      "doc_id": "D0165",
+      "source": "wishlist_mega20/WLB_thalia_the_civilization_of_the_renaissance_in_italy.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31329
+    },
+    {
+      "doc_id": "D0166",
+      "source": "wishlist_wave1/WLA_justina_introduction_to_the_study_of_the_law_of_the_cons.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31444
+    },
+    {
+      "doc_id": "D0167",
+      "source": "wishlist_mega20/WLA_aurelius_the_purchasing_power_of_money.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31385
+    },
+    {
+      "doc_id": "D0168",
+      "source": "wishlist_mega20/WLA_corvus_the_history_of_the_standard_oil_company.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31381
+    },
+    {
+      "doc_id": "D0169",
+      "source": "wishlist_mega20/WLA_nyx_the_memoirs_of_count_witte.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31290
+    },
+    {
+      "doc_id": "D0170",
+      "source": "wishlist_mega20/WLA_aurelius_extraordinary_popular_delusions_and_the_madness_.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31529
+    },
+    {
+      "doc_id": "D0171",
+      "source": "wishlist_wave6/WLB_aurelius_the_history_of_currency_1252_to_1894.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31348
+    },
+    {
+      "doc_id": "D0172",
+      "source": "wishlist_wave2/WLA_nyx_the_german_secret_service_in_america.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31408
+    },
+    {
+      "doc_id": "D0173",
+      "source": "wishlist_mega20/WLA_justina_the_growth_of_the_english_constitution.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31393
+    },
+    {
+      "doc_id": "D0174",
+      "source": "wishlist_mega20/WLA_corvus_the_far_eastern_question.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31298
+    },
+    {
+      "doc_id": "D0175",
+      "source": "wishlist_mega20/WLA_corvus_america_s_economic_supremacy.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31317
+    },
+    {
+      "doc_id": "D0176",
+      "source": "wishlist_wave5/WLB_aurelius_the_theory_of_money_and_credit.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31296
+    },
+    {
+      "doc_id": "D0177",
+      "source": "wishlist_wave3/WLB_severin_the_complete_peerage_of_england_scotland_ireland.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31318
+    },
+    {
+      "doc_id": "D0178",
+      "source": "wishlist_wave5/WLA_sable_the_newspaper_and_the_historian.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31581
+    },
+    {
+      "doc_id": "D0179",
+      "source": "wishlist_wave3/WLA_justina_commentaries_on_the_laws_of_england.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31306
+    },
+    {
+      "doc_id": "D0180",
+      "source": "wishlist_wave6/WLA_corvus_the_world_crisis.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31337
+    },
+    {
+      "doc_id": "D0181",
+      "source": "wishlist_wave6/WLA_nyx_secret_societies_and_subversive_movements.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31663
+    },
+    {
+      "doc_id": "D0182",
+      "source": "wishlist_wave5/WLA_sable_the_brass_check_a_study_of_american_journalism.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31345
+    },
+    {
+      "doc_id": "D0183",
+      "source": "wishlist_mega20/WLA_corvus_sea_power_in_its_relations_to_the_war_of_1812.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31325
+    },
+    {
+      "doc_id": "D0184",
+      "source": "wishlist_wave3/WLA_aurelius_a_history_of_money_in_ancient_countries.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31682
+    },
+    {
+      "doc_id": "D0185",
+      "source": "wishlist_wave2/WLA_corvus_the_great_illusion.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31382
+    },
+    {
+      "doc_id": "D0186",
+      "source": "wishlist_wave2/WLA_corvus_the_new_map_of_asia.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31304
+    },
+    {
+      "doc_id": "D0187",
+      "source": "wishlist_wave3/WLA_tocqueville_the_recollections_of_alexis_de_tocqueville.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31323
+    },
+    {
+      "doc_id": "D0188",
+      "source": "wishlist_mega20/WLB_hypatia_on_the_soul.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31476
+    },
+    {
+      "doc_id": "D0189",
+      "source": "wishlist_mega20/WLA_nyx_the_bolshevik_myth.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31369
+    },
+    {
+      "doc_id": "D0190",
+      "source": "wishlist_mega20/WLA_sable_a_preface_to_politics.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31327
+    },
+    {
+      "doc_id": "D0191",
+      "source": "wishlist_mega20/WLA_corvus_the_interest_of_america_in_sea_power_present_and.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31338
+    },
+    {
+      "doc_id": "D0192",
+      "source": "wishlist_wave1/WLA_corvus_democratic_ideals_and_reality.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31334
+    },
+    {
+      "doc_id": "D0193",
+      "source": "wishlist_wave2/WLA_justina_the_great_charter_and_charter_of_the_forest.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 32253
+    },
+    {
+      "doc_id": "D0194",
+      "source": "wishlist_mega20/WLA_nyx_the_crisis_in_russia.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31293
+    },
+    {
+      "doc_id": "D0195",
+      "source": "wishlist_mega20/WLA_justina_a_treatise_on_the_constitutional_limitations.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31324
+    },
+    {
+      "doc_id": "D0196",
+      "source": "wishlist_mega20/WLA_justina_a_treatise_on_the_law_of_taxation.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31313
+    },
+    {
+      "doc_id": "D0197",
+      "source": "wishlist_mega20/WLA_justina_elements_of_international_law.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31381
+    },
+    {
+      "doc_id": "D0198",
+      "source": "wishlist_mega20/WLA_aurelius_capital_a_critique_of_political_economy.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31387
+    },
+    {
+      "doc_id": "D0199",
+      "source": "wishlist_mega20/WLA_justina_a_treatise_on_international_law.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31315
+    },
+    {
+      "doc_id": "D0200",
+      "source": "wishlist_wave2/WLB_aurelius_money_and_its_laws.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31323
+    },
+    {
+      "doc_id": "D0201",
+      "source": "wishlist_mega20/WLB_thalia_the_north_italian_painters_of_the_renaissance.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31459
+    },
+    {
+      "doc_id": "D0202",
+      "source": "wishlist_mega20/WLA_justina_a_treatise_on_the_law_of_bills_of_exchange_promi.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31437
+    },
+    {
+      "doc_id": "D0203",
+      "source": "wishlist_wave4/WLB_aurelius_a_practical_treatise_on_banking.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31339
+    },
+    {
+      "doc_id": "D0204",
+      "source": "wishlist_mega20/WLB_severin_the_history_of_the_decline_and_fall_of_the_roman.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31292
+    },
+    {
+      "doc_id": "D0205",
+      "source": "wishlist_wave2/WLC_euclid_on_the_connexion_of_the_physical_sciences.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31549
+    },
+    {
+      "doc_id": "D0206",
+      "source": "wishlist_mega20/WLA_justina_the_government_of_england.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31319
+    },
+    {
+      "doc_id": "D0207",
+      "source": "wishlist_mega20/WLA_aurelius_the_financial_history_of_the_united_states.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31313
+    },
+    {
+      "doc_id": "D0208",
+      "source": "wishlist_wave5/WLB_aurelius_the_bank_of_england_a_history.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31301
+    },
+    {
+      "doc_id": "D0209",
+      "source": "wishlist_mega20/WLC_volta_heat_considered_as_a_mode_of_motion.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31487
+    },
+    {
+      "doc_id": "D0210",
+      "source": "wishlist_mega20/WLA_justina_the_general_principles_of_constitutional_law.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31363
+    },
+    {
+      "doc_id": "D0211",
+      "source": "wishlist_mega20/WLA_corvus_the_middle_eastern_question.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31323
+    },
+    {
+      "doc_id": "D0212",
+      "source": "wishlist_mega20/WLA_corvus_the_influence_of_sea_power_upon_the_french_revol.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31326
+    },
+    {
+      "doc_id": "D0213",
+      "source": "wishlist_mega20/WLB_thalia_mornings_in_florence.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31454
+    },
+    {
+      "doc_id": "D0214",
+      "source": "wishlist_mega20/WLB_thalia_the_art_of_england.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31453
+    },
+    {
+      "doc_id": "D0215",
+      "source": "wishlist_wave5/WLA_nyx_the_secret_service_of_the_confederate_states_in_.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31369
+    },
+    {
+      "doc_id": "D0216",
+      "source": "wishlist_wave6/WLA_justina_the_elements_of_jurisprudence.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31346
+    },
+    {
+      "doc_id": "D0217",
+      "source": "wishlist_wave3/WLA_aurelius_money_and_banking_illustrated_by_american_histor.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31316
+    },
+    {
+      "doc_id": "D0218",
+      "source": "wishlist_wave6/WLA_nyx_world_revolution_the_plot_against_civilization.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31385
+    },
+    {
+      "doc_id": "D0219",
+      "source": "wishlist_mega20/WLB_tocqueville_social_control.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31328
+    },
+    {
+      "doc_id": "D0220",
+      "source": "wishlist_mega20/WLB_tocqueville_social_psychology.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31329
+    },
+    {
+      "doc_id": "D0221",
+      "source": "wishlist_wave1/WLB_severin_the_history_and_principles_of_banking.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31338
+    },
+    {
+      "doc_id": "D0222",
+      "source": "wishlist_wave6/WLA_sable_public_opinion_and_popular_government.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31311
+    },
+    {
+      "doc_id": "D0223",
+      "source": "wishlist_wave6/WLA_justina_the_english_constitution.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31335
+    },
+    {
+      "doc_id": "D0224",
+      "source": "wishlist_mega20/WLB_tocqueville_creative_experience.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31309
+    },
+    {
+      "doc_id": "D0225",
+      "source": "wishlist_mega20/WLB_tocqueville_the_new_state.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31307
+    },
+    {
+      "doc_id": "D0226",
+      "source": "wishlist_wave2/WLA_tocqueville_the_old_regime_and_the_revolution.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31322
+    },
+    {
+      "doc_id": "D0227",
+      "source": "wishlist_mega20/WLA_nyx_the_last_days_of_the_romanovs.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31286
+    },
+    {
+      "doc_id": "D0228",
+      "source": "wishlist_mega20/WLA_corvus_the_coal_question.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31496
+    },
+    {
+      "doc_id": "D0229",
+      "source": "wishlist_mega20/WLA_aurelius_indian_currency_and_finance.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31339
+    },
+    {
+      "doc_id": "D0230",
+      "source": "wishlist_wave2/WLC_volta_the_conservation_of_energy.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 31328
+    },
+    {
+      "doc_id": "D0231",
+      "source": "wishlist_mega20/WLA_aurelius_the_high_price_of_bullion.txt",
+      "published_at": "1890-01-01T00:00:00Z",
+      "doc_type": "primary_treatise",
+      "approx_tokens": 26389
+    },
+    {
+      "doc_id": "D0001",
+      "source": "ecb_press",
+      "published_at": "2026-12-04T14:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 59
+    },
+    {
+      "doc_id": "D0232",
+      "source": "bbc_business",
+      "published_at": "2026-12-09T19:05:08Z",
+      "doc_type": "periodical",
+      "approx_tokens": 864
+    },
+    {
+      "doc_id": "D0233",
+      "source": "bbc_business",
+      "published_at": "2026-12-09T21:02:37Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1038
+    },
+    {
+      "doc_id": "D0234",
+      "source": "bbc_business",
+      "published_at": "2026-12-09T21:05:59Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1653
+    },
+    {
+      "doc_id": "D0235",
+      "source": "bbc_business",
+      "published_at": "2026-12-09T23:05:22Z",
+      "doc_type": "periodical",
+      "approx_tokens": 3027
+    },
+    {
+      "doc_id": "D0236",
+      "source": "guardian_world",
+      "published_at": "2026-12-10T01:56:53Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1498
+    },
+    {
+      "doc_id": "D0237",
+      "source": "npr_world",
+      "published_at": "2026-12-10T02:13:14Z",
+      "doc_type": "periodical",
+      "approx_tokens": 90
+    },
+    {
+      "doc_id": "D0238",
+      "source": "npr_world",
+      "published_at": "2026-12-10T04:44:25Z",
+      "doc_type": "periodical",
+      "approx_tokens": 81
+    },
+    {
+      "doc_id": "D0239",
+      "source": "npr_world",
+      "published_at": "2026-12-10T04:44:44Z",
+      "doc_type": "periodical",
+      "approx_tokens": 84
+    },
+    {
+      "doc_id": "D0240",
+      "source": "guardian_world",
+      "published_at": "2026-12-10T06:00:20Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1835
+    },
+    {
+      "doc_id": "D0241",
+      "source": "guardian_world",
+      "published_at": "2026-12-10T06:00:20Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2102
+    },
+    {
+      "doc_id": "D0242",
+      "source": "npr_world",
+      "published_at": "2026-12-10T07:19:15Z",
+      "doc_type": "periodical",
+      "approx_tokens": 103
+    },
+    {
+      "doc_id": "D0243",
+      "source": "bbc_business",
+      "published_at": "2026-12-10T08:18:07Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1068
+    },
+    {
+      "doc_id": "D0244",
+      "source": "npr_world",
+      "published_at": "2026-12-10T08:18:59Z",
+      "doc_type": "periodical",
+      "approx_tokens": 98
+    },
+    {
+      "doc_id": "D0245",
+      "source": "npr_world",
+      "published_at": "2026-12-10T09:58:59Z",
+      "doc_type": "periodical",
+      "approx_tokens": 100
+    },
+    {
+      "doc_id": "D0246",
+      "source": "bbc_business",
+      "published_at": "2026-12-10T10:10:25Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1364
+    },
+    {
+      "doc_id": "D0002",
+      "source": "ec_press",
+      "published_at": "2026-12-10T10:37:24Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 87
+    },
+    {
+      "doc_id": "D0247",
+      "source": "guardian_world",
+      "published_at": "2026-12-10T11:00:26Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2252
+    },
+    {
+      "doc_id": "D0248",
+      "source": "guardian_world",
+      "published_at": "2026-12-10T12:00:27Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1637
+    },
+    {
+      "doc_id": "D0249",
+      "source": "bbc_business",
+      "published_at": "2026-12-10T12:03:26Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1397
+    },
+    {
+      "doc_id": "D0250",
+      "source": "dw_english",
+      "published_at": "2026-12-10T12:23:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1590
+    },
+    {
+      "doc_id": "D0251",
+      "source": "bbc_business",
+      "published_at": "2026-12-10T12:48:14Z",
+      "doc_type": "periodical",
+      "approx_tokens": 808
+    },
+    {
+      "doc_id": "D0252",
+      "source": "bbc_business",
+      "published_at": "2026-12-10T13:26:22Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1250
+    },
+    {
+      "doc_id": "D0253",
+      "source": "dw_english",
+      "published_at": "2026-12-10T13:41:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2191
+    },
+    {
+      "doc_id": "D0254",
+      "source": "bbc_business",
+      "published_at": "2026-12-10T14:17:21Z",
+      "doc_type": "periodical",
+      "approx_tokens": 709
+    },
+    {
+      "doc_id": "D0255",
+      "source": "bbc_business",
+      "published_at": "2026-12-10T14:37:50Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1570
+    },
+    {
+      "doc_id": "D0256",
+      "source": "bbc_business",
+      "published_at": "2026-12-10T14:54:14Z",
+      "doc_type": "periodical",
+      "approx_tokens": 863
+    },
+    {
+      "doc_id": "D0257",
+      "source": "dw_english",
+      "published_at": "2026-12-10T15:11:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 3026
+    },
+    {
+      "doc_id": "D0003",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:02:38Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 291
+    },
+    {
+      "doc_id": "D0004",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:02:58Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 356
+    },
+    {
+      "doc_id": "D0005",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:02:59Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 431
+    },
+    {
+      "doc_id": "D0006",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:03:00Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 566
+    },
+    {
+      "doc_id": "D0007",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:06:55Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 378
+    },
+    {
+      "doc_id": "D0008",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:08:29Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 545
+    },
+    {
+      "doc_id": "D0009",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:11:44Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 430
+    },
+    {
+      "doc_id": "D0010",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:15:23Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 492
+    },
+    {
+      "doc_id": "D0011",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:15:30Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 442
+    },
+    {
+      "doc_id": "D0012",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:17:08Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 527
+    },
+    {
+      "doc_id": "D0013",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:18:07Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 346
+    },
+    {
+      "doc_id": "D0014",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:32:12Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 374
+    },
+    {
+      "doc_id": "D0015",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:38:07Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 466
+    },
+    {
+      "doc_id": "D0016",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:43:56Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 522
+    },
+    {
+      "doc_id": "D0017",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:48:38Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 426
+    },
+    {
+      "doc_id": "D0018",
+      "source": "ec_press",
+      "published_at": "2026-12-10T16:49:31Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 100
+    },
+    {
+      "doc_id": "D0019",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:49:45Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 357
+    },
+    {
+      "doc_id": "D0020",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:54:38Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 398
+    },
+    {
+      "doc_id": "D0021",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:56:02Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 262
+    },
+    {
+      "doc_id": "D0022",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T16:58:57Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 411
+    },
+    {
+      "doc_id": "D0023",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:08:50Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 426
+    },
+    {
+      "doc_id": "D0024",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:09:08Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 453
+    },
+    {
+      "doc_id": "D0025",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:09:26Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 425
+    },
+    {
+      "doc_id": "D0026",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:09:35Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 456
+    },
+    {
+      "doc_id": "D0027",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:10:44Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 369
+    },
+    {
+      "doc_id": "D0028",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:11:32Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 433
+    },
+    {
+      "doc_id": "D0029",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:13:33Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 475
+    },
+    {
+      "doc_id": "D0030",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:17:55Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 400
+    },
+    {
+      "doc_id": "D0031",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:20:06Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 292
+    },
+    {
+      "doc_id": "D0032",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:27:17Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 316
+    },
+    {
+      "doc_id": "D0033",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:27:54Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 402
+    },
+    {
+      "doc_id": "D0034",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:35:18Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 486
+    },
+    {
+      "doc_id": "D0035",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:37:56Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 394
+    },
+    {
+      "doc_id": "D0036",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:40:03Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 450
+    },
+    {
+      "doc_id": "D0037",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:41:48Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 518
+    },
+    {
+      "doc_id": "D0258",
+      "source": "guardian_world",
+      "published_at": "2026-12-10T17:42:51Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1881
+    },
+    {
+      "doc_id": "D0038",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:50:04Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 414
+    },
+    {
+      "doc_id": "D0039",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:52:21Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 562
+    },
+    {
+      "doc_id": "D0040",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:53:41Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 515
+    },
+    {
+      "doc_id": "D0041",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T17:59:18Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 499
+    },
+    {
+      "doc_id": "D0259",
+      "source": "bbc_world",
+      "published_at": "2026-12-10T18:01:01Z",
+      "doc_type": "periodical",
+      "approx_tokens": 847
+    },
+    {
+      "doc_id": "D0042",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:02:14Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 349
+    },
+    {
+      "doc_id": "D0043",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:06:46Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 466
+    },
+    {
+      "doc_id": "D0044",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:12:47Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 417
+    },
+    {
+      "doc_id": "D0045",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:13:20Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 532
+    },
+    {
+      "doc_id": "D0046",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:13:41Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 501
+    },
+    {
+      "doc_id": "D0047",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:15:54Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 392
+    },
+    {
+      "doc_id": "D0048",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:21:41Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 529
+    },
+    {
+      "doc_id": "D0049",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:30:52Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 356
+    },
+    {
+      "doc_id": "D0050",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:35:09Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 357
+    },
+    {
+      "doc_id": "D0051",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:41:41Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 424
+    },
+    {
+      "doc_id": "D0052",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:44:12Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 516
+    },
+    {
+      "doc_id": "D0053",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:46:25Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 304
+    },
+    {
+      "doc_id": "D0054",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:46:30Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 462
+    },
+    {
+      "doc_id": "D0055",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:54:48Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 515
+    },
+    {
+      "doc_id": "D0056",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:56:02Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 470
+    },
+    {
+      "doc_id": "D0057",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:57:36Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 498
+    },
+    {
+      "doc_id": "D0058",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:58:23Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 466
+    },
+    {
+      "doc_id": "D0059",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:58:45Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 501
+    },
+    {
+      "doc_id": "D0060",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:58:48Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 435
+    },
+    {
+      "doc_id": "D0061",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:59:30Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 408
+    },
+    {
+      "doc_id": "D0062",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:59:33Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 377
+    },
+    {
+      "doc_id": "D0260",
+      "source": "bbc_world",
+      "published_at": "2026-12-10T18:59:39Z",
+      "doc_type": "periodical",
+      "approx_tokens": 222
+    },
+    {
+      "doc_id": "D0063",
+      "source": "arxiv_preprints",
+      "published_at": "2026-12-10T18:59:59Z",
+      "doc_type": "primary_research",
+      "approx_tokens": 413
+    },
+    {
+      "doc_id": "D0261",
+      "source": "bbc_business",
+      "published_at": "2026-12-10T19:49:11Z",
+      "doc_type": "periodical",
+      "approx_tokens": 895
+    },
+    {
+      "doc_id": "D0262",
+      "source": "guardian_world",
+      "published_at": "2026-12-10T20:12:34Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1260
+    },
+    {
+      "doc_id": "D0263",
+      "source": "guardian_world",
+      "published_at": "2026-12-10T20:13:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 636
+    },
+    {
+      "doc_id": "D0264",
+      "source": "bbc_world",
+      "published_at": "2026-12-10T21:05:53Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1168
+    },
+    {
+      "doc_id": "D0265",
+      "source": "bbc_world",
+      "published_at": "2026-12-10T22:12:55Z",
+      "doc_type": "periodical",
+      "approx_tokens": 242
+    },
+    {
+      "doc_id": "D0266",
+      "source": "bbc_world",
+      "published_at": "2026-12-10T22:23:13Z",
+      "doc_type": "periodical",
+      "approx_tokens": 577
+    },
+    {
+      "doc_id": "D0064",
+      "source": "ec_press",
+      "published_at": "2026-12-10T23:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 95
+    },
+    {
+      "doc_id": "D0267",
+      "source": "bbc_world",
+      "published_at": "2026-12-10T23:43:05Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1728
+    },
+    {
+      "doc_id": "D0065",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 77
+    },
+    {
+      "doc_id": "D0066",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 86
+    },
+    {
+      "doc_id": "D0067",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 166
+    },
+    {
+      "doc_id": "D0068",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 226
+    },
+    {
+      "doc_id": "D0069",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 233
+    },
+    {
+      "doc_id": "D0070",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 127
+    },
+    {
+      "doc_id": "D0071",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 275
+    },
+    {
+      "doc_id": "D0072",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 153
+    },
+    {
+      "doc_id": "D0073",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 133
+    },
+    {
+      "doc_id": "D0074",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 177
+    },
+    {
+      "doc_id": "D0075",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 179
+    },
+    {
+      "doc_id": "D0076",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 197
+    },
+    {
+      "doc_id": "D0077",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 286
+    },
+    {
+      "doc_id": "D0078",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 286
+    },
+    {
+      "doc_id": "D0079",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 139
+    },
+    {
+      "doc_id": "D0080",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 168
+    },
+    {
+      "doc_id": "D0081",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 143
+    },
+    {
+      "doc_id": "D0082",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 143
+    },
+    {
+      "doc_id": "D0083",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 126
+    },
+    {
+      "doc_id": "D0084",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 240
+    },
+    {
+      "doc_id": "D0085",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 96
+    },
+    {
+      "doc_id": "D0086",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 92
+    },
+    {
+      "doc_id": "D0087",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 203
+    },
+    {
+      "doc_id": "D0088",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 63
+    },
+    {
+      "doc_id": "D0089",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 64
+    },
+    {
+      "doc_id": "D0090",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 200
+    },
+    {
+      "doc_id": "D0091",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 220
+    },
+    {
+      "doc_id": "D0092",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 152
+    },
+    {
+      "doc_id": "D0093",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 318
+    },
+    {
+      "doc_id": "D0094",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 169
+    },
+    {
+      "doc_id": "D0095",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 64
+    },
+    {
+      "doc_id": "D0096",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 264
+    },
+    {
+      "doc_id": "D0097",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 146
+    },
+    {
+      "doc_id": "D0098",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 121
+    },
+    {
+      "doc_id": "D0099",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 254
+    },
+    {
+      "doc_id": "D0100",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 93
+    },
+    {
+      "doc_id": "D0101",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 100
+    },
+    {
+      "doc_id": "D0102",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 87
+    },
+    {
+      "doc_id": "D0103",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 89
+    },
+    {
+      "doc_id": "D0104",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 80
+    },
+    {
+      "doc_id": "D0105",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 81
+    },
+    {
+      "doc_id": "D0106",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 84
+    },
+    {
+      "doc_id": "D0107",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 156
+    },
+    {
+      "doc_id": "D0108",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 389
+    },
+    {
+      "doc_id": "D0109",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 300
+    },
+    {
+      "doc_id": "D0110",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 152
+    },
+    {
+      "doc_id": "D0111",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 128
+    },
+    {
+      "doc_id": "D0112",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 133
+    },
+    {
+      "doc_id": "D0113",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 128
+    },
+    {
+      "doc_id": "D0114",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 118
+    },
+    {
+      "doc_id": "D0115",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 89
+    },
+    {
+      "doc_id": "D0116",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 80
+    },
+    {
+      "doc_id": "D0117",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 86
+    },
+    {
+      "doc_id": "D0118",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 77
+    },
+    {
+      "doc_id": "D0119",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 319
+    },
+    {
+      "doc_id": "D0120",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 65
+    },
+    {
+      "doc_id": "D0121",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 105
+    },
+    {
+      "doc_id": "D0122",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 189
+    },
+    {
+      "doc_id": "D0123",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 216
+    },
+    {
+      "doc_id": "D0124",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 203
+    },
+    {
+      "doc_id": "D0125",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 83
+    },
+    {
+      "doc_id": "D0126",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 186
+    },
+    {
+      "doc_id": "D0127",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 223
+    },
+    {
+      "doc_id": "D0128",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 273
+    },
+    {
+      "doc_id": "D0129",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 201
+    },
+    {
+      "doc_id": "D0130",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 287
+    },
+    {
+      "doc_id": "D0131",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 309
+    },
+    {
+      "doc_id": "D0132",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 361
+    },
+    {
+      "doc_id": "D0133",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 226
+    },
+    {
+      "doc_id": "D0134",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 358
+    },
+    {
+      "doc_id": "D0135",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 141
+    },
+    {
+      "doc_id": "D0136",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 75
+    },
+    {
+      "doc_id": "D0137",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 384
+    },
+    {
+      "doc_id": "D0138",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 310
+    },
+    {
+      "doc_id": "D0139",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 295
+    },
+    {
+      "doc_id": "D0140",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 262
+    },
+    {
+      "doc_id": "D0141",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 145
+    },
+    {
+      "doc_id": "D0142",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 263
+    },
+    {
+      "doc_id": "D0143",
+      "source": "us_federal_register",
+      "published_at": "2026-12-11T00:00:00Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 73
+    },
+    {
+      "doc_id": "D0268",
+      "source": "bbc_business",
+      "published_at": "2026-12-11T00:01:36Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1121
+    },
+    {
+      "doc_id": "D0269",
+      "source": "bbc_business",
+      "published_at": "2026-12-11T00:02:31Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1873
+    },
+    {
+      "doc_id": "D0270",
+      "source": "bbc_world",
+      "published_at": "2026-12-11T00:42:04Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1836
+    },
+    {
+      "doc_id": "D0271",
+      "source": "bbc_world",
+      "published_at": "2026-12-11T00:57:03Z",
+      "doc_type": "periodical",
+      "approx_tokens": 256
+    },
+    {
+      "doc_id": "D0272",
+      "source": "bbc_business",
+      "published_at": "2026-12-11T01:34:21Z",
+      "doc_type": "periodical",
+      "approx_tokens": 953
+    },
+    {
+      "doc_id": "D0273",
+      "source": "dw_english",
+      "published_at": "2026-12-11T04:01:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1375
+    },
+    {
+      "doc_id": "D0274",
+      "source": "bbc_business",
+      "published_at": "2026-12-11T04:44:15Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1282
+    },
+    {
+      "doc_id": "D0275",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T04:54:06Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1101
+    },
+    {
+      "doc_id": "D0276",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T06:05:18Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1171
+    },
+    {
+      "doc_id": "D0277",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T06:16:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 3062
+    },
+    {
+      "doc_id": "D0278",
+      "source": "bbc_business",
+      "published_at": "2026-12-11T06:20:05Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2055
+    },
+    {
+      "doc_id": "D0279",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T06:23:16Z",
+      "doc_type": "periodical",
+      "approx_tokens": 657
+    },
+    {
+      "doc_id": "D0280",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T06:45:24Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1453
+    },
+    {
+      "doc_id": "D0281",
+      "source": "dw_english",
+      "published_at": "2026-12-11T06:57:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2297
+    },
+    {
+      "doc_id": "D0282",
+      "source": "npr_world",
+      "published_at": "2026-12-11T07:14:30Z",
+      "doc_type": "periodical",
+      "approx_tokens": 97
+    },
+    {
+      "doc_id": "D0283",
+      "source": "npr_world",
+      "published_at": "2026-12-11T08:55:39Z",
+      "doc_type": "periodical",
+      "approx_tokens": 86
+    },
+    {
+      "doc_id": "D0284",
+      "source": "bbc_world",
+      "published_at": "2026-12-11T08:58:59Z",
+      "doc_type": "periodical",
+      "approx_tokens": 230
+    },
+    {
+      "doc_id": "D0144",
+      "source": "ec_press",
+      "published_at": "2026-12-11T09:20:42Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 116
+    },
+    {
+      "doc_id": "D0145",
+      "source": "ec_press",
+      "published_at": "2026-12-11T09:21:06Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 126
+    },
+    {
+      "doc_id": "D0285",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T09:37:53Z",
+      "doc_type": "periodical",
+      "approx_tokens": 767
+    },
+    {
+      "doc_id": "D0286",
+      "source": "bbc_world",
+      "published_at": "2026-12-11T09:45:23Z",
+      "doc_type": "periodical",
+      "approx_tokens": 297
+    },
+    {
+      "doc_id": "D0146",
+      "source": "ec_press",
+      "published_at": "2026-12-11T09:52:35Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 157
+    },
+    {
+      "doc_id": "D0147",
+      "source": "ec_press",
+      "published_at": "2026-12-11T09:55:41Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 102
+    },
+    {
+      "doc_id": "D0287",
+      "source": "bbc_business",
+      "published_at": "2026-12-11T10:07:51Z",
+      "doc_type": "periodical",
+      "approx_tokens": 979
+    },
+    {
+      "doc_id": "D0148",
+      "source": "ec_press",
+      "published_at": "2026-12-11T10:28:20Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 91
+    },
+    {
+      "doc_id": "D0288",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T10:32:12Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1009
+    },
+    {
+      "doc_id": "D0149",
+      "source": "ec_press",
+      "published_at": "2026-12-11T10:38:53Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 87
+    },
+    {
+      "doc_id": "D0289",
+      "source": "bbc_business",
+      "published_at": "2026-12-11T11:15:53Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1511
+    },
+    {
+      "doc_id": "D0290",
+      "source": "bbc_world",
+      "published_at": "2026-12-11T11:40:39Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1390
+    },
+    {
+      "doc_id": "D0291",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T11:48:18Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1277
+    },
+    {
+      "doc_id": "D0292",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T12:00:06Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1564
+    },
+    {
+      "doc_id": "D0293",
+      "source": "bbc_world",
+      "published_at": "2026-12-11T12:32:25Z",
+      "doc_type": "periodical",
+      "approx_tokens": 653
+    },
+    {
+      "doc_id": "D0294",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T13:08:44Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2382
+    },
+    {
+      "doc_id": "D0295",
+      "source": "npr_world",
+      "published_at": "2026-12-11T13:26:52Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1541
+    },
+    {
+      "doc_id": "D0296",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T13:29:19Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2276
+    },
+    {
+      "doc_id": "D0297",
+      "source": "bbc_business",
+      "published_at": "2026-12-11T13:44:53Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1434
+    },
+    {
+      "doc_id": "D0298",
+      "source": "bbc_business",
+      "published_at": "2026-12-11T13:47:05Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1227
+    },
+    {
+      "doc_id": "D0299",
+      "source": "bbc_business",
+      "published_at": "2026-12-11T13:53:36Z",
+      "doc_type": "periodical",
+      "approx_tokens": 966
+    },
+    {
+      "doc_id": "D0300",
+      "source": "dw_english",
+      "published_at": "2026-12-11T13:57:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 3024
+    },
+    {
+      "doc_id": "D0301",
+      "source": "dw_english",
+      "published_at": "2026-12-11T14:04:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 3026
+    },
+    {
+      "doc_id": "D0302",
+      "source": "dw_english",
+      "published_at": "2026-12-11T14:26:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2719
+    },
+    {
+      "doc_id": "D0303",
+      "source": "dw_english",
+      "published_at": "2026-12-11T14:55:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2245
+    },
+    {
+      "doc_id": "D0304",
+      "source": "bbc_world",
+      "published_at": "2026-12-11T15:11:21Z",
+      "doc_type": "periodical",
+      "approx_tokens": 735
+    },
+    {
+      "doc_id": "D0150",
+      "source": "ec_press",
+      "published_at": "2026-12-11T15:44:56Z",
+      "doc_type": "primary_regulatory",
+      "approx_tokens": 100
+    },
+    {
+      "doc_id": "D0305",
+      "source": "france24",
+      "published_at": "2026-12-11T15:49:36Z",
+      "doc_type": "periodical",
+      "approx_tokens": 121
+    },
+    {
+      "doc_id": "D0306",
+      "source": "france24",
+      "published_at": "2026-12-11T15:54:16Z",
+      "doc_type": "periodical",
+      "approx_tokens": 104
+    },
+    {
+      "doc_id": "D0307",
+      "source": "france24",
+      "published_at": "2026-12-11T15:55:14Z",
+      "doc_type": "periodical",
+      "approx_tokens": 125
+    },
+    {
+      "doc_id": "D0308",
+      "source": "dw_english",
+      "published_at": "2026-12-11T15:56:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2569
+    },
+    {
+      "doc_id": "D0309",
+      "source": "france24",
+      "published_at": "2026-12-11T16:39:34Z",
+      "doc_type": "periodical",
+      "approx_tokens": 154
+    },
+    {
+      "doc_id": "D0310",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T16:40:42Z",
+      "doc_type": "periodical",
+      "approx_tokens": 3067
+    },
+    {
+      "doc_id": "D0311",
+      "source": "dw_english",
+      "published_at": "2026-12-11T16:41:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1610
+    },
+    {
+      "doc_id": "D0312",
+      "source": "bbc_world",
+      "published_at": "2026-12-11T16:43:48Z",
+      "doc_type": "periodical",
+      "approx_tokens": 250
+    },
+    {
+      "doc_id": "D0313",
+      "source": "france24",
+      "published_at": "2026-12-11T16:45:14Z",
+      "doc_type": "periodical",
+      "approx_tokens": 120
+    },
+    {
+      "doc_id": "D0314",
+      "source": "dw_english",
+      "published_at": "2026-12-11T16:52:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1934
+    },
+    {
+      "doc_id": "D0315",
+      "source": "france24",
+      "published_at": "2026-12-11T16:54:17Z",
+      "doc_type": "periodical",
+      "approx_tokens": 139
+    },
+    {
+      "doc_id": "D0316",
+      "source": "france24",
+      "published_at": "2026-12-11T16:54:32Z",
+      "doc_type": "periodical",
+      "approx_tokens": 100
+    },
+    {
+      "doc_id": "D0317",
+      "source": "dw_english",
+      "published_at": "2026-12-11T16:56:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2608
+    },
+    {
+      "doc_id": "D0318",
+      "source": "france24",
+      "published_at": "2026-12-11T16:56:22Z",
+      "doc_type": "periodical",
+      "approx_tokens": 152
+    },
+    {
+      "doc_id": "D0319",
+      "source": "france24",
+      "published_at": "2026-12-11T16:58:28Z",
+      "doc_type": "periodical",
+      "approx_tokens": 156
+    },
+    {
+      "doc_id": "D0320",
+      "source": "france24",
+      "published_at": "2026-12-11T17:02:11Z",
+      "doc_type": "periodical",
+      "approx_tokens": 165
+    },
+    {
+      "doc_id": "D0321",
+      "source": "bbc_world",
+      "published_at": "2026-12-11T17:03:26Z",
+      "doc_type": "periodical",
+      "approx_tokens": 612
+    },
+    {
+      "doc_id": "D0322",
+      "source": "npr_world",
+      "published_at": "2026-12-11T17:05:31Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1066
+    },
+    {
+      "doc_id": "D0323",
+      "source": "france24",
+      "published_at": "2026-12-11T17:11:08Z",
+      "doc_type": "periodical",
+      "approx_tokens": 129
+    },
+    {
+      "doc_id": "D0324",
+      "source": "france24",
+      "published_at": "2026-12-11T17:22:50Z",
+      "doc_type": "periodical",
+      "approx_tokens": 149
+    },
+    {
+      "doc_id": "D0325",
+      "source": "france24",
+      "published_at": "2026-12-11T17:25:59Z",
+      "doc_type": "periodical",
+      "approx_tokens": 102
+    },
+    {
+      "doc_id": "D0326",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T17:26:22Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1646
+    },
+    {
+      "doc_id": "D0327",
+      "source": "bbc_world",
+      "published_at": "2026-12-11T17:48:41Z",
+      "doc_type": "periodical",
+      "approx_tokens": 813
+    },
+    {
+      "doc_id": "D0328",
+      "source": "guardian_world",
+      "published_at": "2026-12-11T17:51:37Z",
+      "doc_type": "periodical",
+      "approx_tokens": 949
+    },
+    {
+      "doc_id": "D0329",
+      "source": "france24",
+      "published_at": "2026-12-11T18:02:58Z",
+      "doc_type": "periodical",
+      "approx_tokens": 104
+    },
+    {
+      "doc_id": "D0330",
+      "source": "dw_english",
+      "published_at": "2026-12-11T18:15:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1394
+    },
+    {
+      "doc_id": "D0331",
+      "source": "scmp",
+      "published_at": "2026-12-11T18:17:55Z",
+      "doc_type": "periodical",
+      "approx_tokens": 159
+    },
+    {
+      "doc_id": "D0332",
+      "source": "dw_english",
+      "published_at": "2026-12-11T18:36:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1529
+    },
+    {
+      "doc_id": "D0333",
+      "source": "france24",
+      "published_at": "2026-12-11T18:48:29Z",
+      "doc_type": "periodical",
+      "approx_tokens": 104
+    },
+    {
+      "doc_id": "D0334",
+      "source": "scmp",
+      "published_at": "2026-12-11T18:59:20Z",
+      "doc_type": "periodical",
+      "approx_tokens": 166
+    },
+    {
+      "doc_id": "D0335",
+      "source": "bbc_world",
+      "published_at": "2026-12-11T19:32:10Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1098
+    },
+    {
+      "doc_id": "D0336",
+      "source": "scmp",
+      "published_at": "2026-12-11T19:39:46Z",
+      "doc_type": "periodical",
+      "approx_tokens": 168
+    },
+    {
+      "doc_id": "D0337",
+      "source": "france24",
+      "published_at": "2026-12-11T19:57:54Z",
+      "doc_type": "periodical",
+      "approx_tokens": 127
+    },
+    {
+      "doc_id": "D0338",
+      "source": "france24",
+      "published_at": "2026-12-11T20:03:13Z",
+      "doc_type": "periodical",
+      "approx_tokens": 62
+    },
+    {
+      "doc_id": "D0339",
+      "source": "france24",
+      "published_at": "2026-12-11T20:37:07Z",
+      "doc_type": "periodical",
+      "approx_tokens": 114
+    },
+    {
+      "doc_id": "D0340",
+      "source": "bbc_world",
+      "published_at": "2026-12-11T20:56:01Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1942
+    },
+    {
+      "doc_id": "D0341",
+      "source": "dw_english",
+      "published_at": "2026-12-11T21:08:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2201
+    },
+    {
+      "doc_id": "D0342",
+      "source": "france24",
+      "published_at": "2026-12-11T21:21:54Z",
+      "doc_type": "periodical",
+      "approx_tokens": 144
+    },
+    {
+      "doc_id": "D0343",
+      "source": "dw_english",
+      "published_at": "2026-12-11T21:22:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 3028
+    },
+    {
+      "doc_id": "D0344",
+      "source": "scmp",
+      "published_at": "2026-12-11T21:30:06Z",
+      "doc_type": "periodical",
+      "approx_tokens": 167
+    },
+    {
+      "doc_id": "D0345",
+      "source": "scmp",
+      "published_at": "2026-12-11T21:31:48Z",
+      "doc_type": "periodical",
+      "approx_tokens": 167
+    },
+    {
+      "doc_id": "D0346",
+      "source": "bbc_business",
+      "published_at": "2026-12-11T21:49:15Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1666
+    },
+    {
+      "doc_id": "D0347",
+      "source": "france24",
+      "published_at": "2026-12-11T21:50:24Z",
+      "doc_type": "periodical",
+      "approx_tokens": 132
+    },
+    {
+      "doc_id": "D0348",
+      "source": "scmp",
+      "published_at": "2026-12-11T22:00:15Z",
+      "doc_type": "periodical",
+      "approx_tokens": 162
+    },
+    {
+      "doc_id": "D0349",
+      "source": "bbc_world",
+      "published_at": "2026-12-11T23:09:01Z",
+      "doc_type": "periodical",
+      "approx_tokens": 210
+    },
+    {
+      "doc_id": "D0350",
+      "source": "aljazeera",
+      "published_at": "2026-12-11T23:49:15Z",
+      "doc_type": "periodical",
+      "approx_tokens": 169
+    },
+    {
+      "doc_id": "D0351",
+      "source": "aljazeera",
+      "published_at": "2026-12-11T23:59:36Z",
+      "doc_type": "periodical",
+      "approx_tokens": 73
+    },
+    {
+      "doc_id": "D0352",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T00:00:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 72
+    },
+    {
+      "doc_id": "D0353",
+      "source": "scmp",
+      "published_at": "2026-12-12T00:00:08Z",
+      "doc_type": "periodical",
+      "approx_tokens": 172
+    },
+    {
+      "doc_id": "D0354",
+      "source": "scmp",
+      "published_at": "2026-12-12T00:00:13Z",
+      "doc_type": "periodical",
+      "approx_tokens": 166
+    },
+    {
+      "doc_id": "D0355",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T00:00:40Z",
+      "doc_type": "periodical",
+      "approx_tokens": 565
+    },
+    {
+      "doc_id": "D0356",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T00:12:08Z",
+      "doc_type": "periodical",
+      "approx_tokens": 169
+    },
+    {
+      "doc_id": "D0357",
+      "source": "dw_english",
+      "published_at": "2026-12-12T00:14:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1934
+    },
+    {
+      "doc_id": "D0358",
+      "source": "bbc_world",
+      "published_at": "2026-12-12T00:32:35Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2731
+    },
+    {
+      "doc_id": "D0359",
+      "source": "scmp",
+      "published_at": "2026-12-12T01:00:09Z",
+      "doc_type": "periodical",
+      "approx_tokens": 169
+    },
+    {
+      "doc_id": "D0360",
+      "source": "scmp",
+      "published_at": "2026-12-12T01:00:13Z",
+      "doc_type": "periodical",
+      "approx_tokens": 168
+    },
+    {
+      "doc_id": "D0361",
+      "source": "bbc_world",
+      "published_at": "2026-12-12T01:25:30Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1234
+    },
+    {
+      "doc_id": "D0362",
+      "source": "scmp",
+      "published_at": "2026-12-12T01:30:08Z",
+      "doc_type": "periodical",
+      "approx_tokens": 166
+    },
+    {
+      "doc_id": "D0363",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T01:35:57Z",
+      "doc_type": "periodical",
+      "approx_tokens": 170
+    },
+    {
+      "doc_id": "D0364",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T01:41:48Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2040
+    },
+    {
+      "doc_id": "D0365",
+      "source": "scmp",
+      "published_at": "2026-12-12T02:00:09Z",
+      "doc_type": "periodical",
+      "approx_tokens": 172
+    },
+    {
+      "doc_id": "D0366",
+      "source": "scmp",
+      "published_at": "2026-12-12T02:00:13Z",
+      "doc_type": "periodical",
+      "approx_tokens": 164
+    },
+    {
+      "doc_id": "D0367",
+      "source": "scmp",
+      "published_at": "2026-12-12T02:00:39Z",
+      "doc_type": "periodical",
+      "approx_tokens": 172
+    },
+    {
+      "doc_id": "D0368",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T02:05:27Z",
+      "doc_type": "periodical",
+      "approx_tokens": 654
+    },
+    {
+      "doc_id": "D0369",
+      "source": "france24",
+      "published_at": "2026-12-12T02:07:26Z",
+      "doc_type": "periodical",
+      "approx_tokens": 129
+    },
+    {
+      "doc_id": "D0370",
+      "source": "scmp",
+      "published_at": "2026-12-12T02:49:09Z",
+      "doc_type": "periodical",
+      "approx_tokens": 167
+    },
+    {
+      "doc_id": "D0371",
+      "source": "scmp",
+      "published_at": "2026-12-12T03:00:10Z",
+      "doc_type": "periodical",
+      "approx_tokens": 169
+    },
+    {
+      "doc_id": "D0372",
+      "source": "scmp",
+      "published_at": "2026-12-12T03:00:12Z",
+      "doc_type": "periodical",
+      "approx_tokens": 168
+    },
+    {
+      "doc_id": "D0373",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T03:14:14Z",
+      "doc_type": "periodical",
+      "approx_tokens": 165
+    },
+    {
+      "doc_id": "D0374",
+      "source": "dw_english",
+      "published_at": "2026-12-12T03:30:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1497
+    },
+    {
+      "doc_id": "D0375",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T03:37:10Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1064
+    },
+    {
+      "doc_id": "D0376",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T03:41:25Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1100
+    },
+    {
+      "doc_id": "D0377",
+      "source": "dw_english",
+      "published_at": "2026-12-12T03:45:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1521
+    },
+    {
+      "doc_id": "D0378",
+      "source": "bbc_world",
+      "published_at": "2026-12-12T03:54:14Z",
+      "doc_type": "periodical",
+      "approx_tokens": 699
+    },
+    {
+      "doc_id": "D0379",
+      "source": "scmp",
+      "published_at": "2026-12-12T04:00:09Z",
+      "doc_type": "periodical",
+      "approx_tokens": 172
+    },
+    {
+      "doc_id": "D0380",
+      "source": "scmp",
+      "published_at": "2026-12-12T04:00:17Z",
+      "doc_type": "periodical",
+      "approx_tokens": 167
+    },
+    {
+      "doc_id": "D0381",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T04:05:40Z",
+      "doc_type": "periodical",
+      "approx_tokens": 178
+    },
+    {
+      "doc_id": "D0382",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T04:25:13Z",
+      "doc_type": "periodical",
+      "approx_tokens": 763
+    },
+    {
+      "doc_id": "D0383",
+      "source": "scmp",
+      "published_at": "2026-12-12T04:29:38Z",
+      "doc_type": "periodical",
+      "approx_tokens": 169
+    },
+    {
+      "doc_id": "D0384",
+      "source": "scmp",
+      "published_at": "2026-12-12T04:46:53Z",
+      "doc_type": "periodical",
+      "approx_tokens": 170
+    },
+    {
+      "doc_id": "D0385",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T04:48:51Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1308
+    },
+    {
+      "doc_id": "D0386",
+      "source": "guardian_world",
+      "published_at": "2026-12-12T05:00:25Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1890
+    },
+    {
+      "doc_id": "D0387",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T05:23:26Z",
+      "doc_type": "periodical",
+      "approx_tokens": 147
+    },
+    {
+      "doc_id": "D0388",
+      "source": "dw_english",
+      "published_at": "2026-12-12T05:29:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 3025
+    },
+    {
+      "doc_id": "D0389",
+      "source": "dw_english",
+      "published_at": "2026-12-12T05:37:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 76
+    },
+    {
+      "doc_id": "D0390",
+      "source": "guardian_world",
+      "published_at": "2026-12-12T05:41:26Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1021
+    },
+    {
+      "doc_id": "D0391",
+      "source": "scmp",
+      "published_at": "2026-12-12T05:47:05Z",
+      "doc_type": "periodical",
+      "approx_tokens": 172
+    },
+    {
+      "doc_id": "D0392",
+      "source": "scmp",
+      "published_at": "2026-12-12T05:56:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 170
+    },
+    {
+      "doc_id": "D0393",
+      "source": "bbc_world",
+      "published_at": "2026-12-12T06:02:14Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1259
+    },
+    {
+      "doc_id": "D0394",
+      "source": "france24",
+      "published_at": "2026-12-12T06:28:50Z",
+      "doc_type": "periodical",
+      "approx_tokens": 111
+    },
+    {
+      "doc_id": "D0395",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T06:34:14Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2109
+    },
+    {
+      "doc_id": "D0396",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T06:39:01Z",
+      "doc_type": "periodical",
+      "approx_tokens": 171
+    },
+    {
+      "doc_id": "D0397",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T06:47:40Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1981
+    },
+    {
+      "doc_id": "D0398",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T06:51:55Z",
+      "doc_type": "periodical",
+      "approx_tokens": 571
+    },
+    {
+      "doc_id": "D0399",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T06:57:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2430
+    },
+    {
+      "doc_id": "D0400",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T06:57:58Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1050
+    },
+    {
+      "doc_id": "D0401",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T06:59:33Z",
+      "doc_type": "periodical",
+      "approx_tokens": 185
+    },
+    {
+      "doc_id": "D0402",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T06:59:50Z",
+      "doc_type": "periodical",
+      "approx_tokens": 803
+    },
+    {
+      "doc_id": "D0403",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T07:21:53Z",
+      "doc_type": "periodical",
+      "approx_tokens": 897
+    },
+    {
+      "doc_id": "D0404",
+      "source": "france24",
+      "published_at": "2026-12-12T07:26:13Z",
+      "doc_type": "periodical",
+      "approx_tokens": 133
+    },
+    {
+      "doc_id": "D0405",
+      "source": "bbc_world",
+      "published_at": "2026-12-12T07:37:42Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1490
+    },
+    {
+      "doc_id": "D0406",
+      "source": "bbc_world",
+      "published_at": "2026-12-12T07:42:08Z",
+      "doc_type": "periodical",
+      "approx_tokens": 591
+    },
+    {
+      "doc_id": "D0407",
+      "source": "guardian_world",
+      "published_at": "2026-12-12T07:45:14Z",
+      "doc_type": "periodical",
+      "approx_tokens": 874
+    },
+    {
+      "doc_id": "D0408",
+      "source": "aljazeera",
+      "published_at": "2026-12-12T07:47:21Z",
+      "doc_type": "periodical",
+      "approx_tokens": 812
+    },
+    {
+      "doc_id": "D0409",
+      "source": "scmp",
+      "published_at": "2026-12-12T07:52:16Z",
+      "doc_type": "periodical",
+      "approx_tokens": 169
+    },
+    {
+      "doc_id": "D0410",
+      "source": "scmp",
+      "published_at": "2026-12-12T08:00:06Z",
+      "doc_type": "periodical",
+      "approx_tokens": 171
+    },
+    {
+      "doc_id": "D0411",
+      "source": "dw_english",
+      "published_at": "2026-12-12T08:17:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2835
+    },
+    {
+      "doc_id": "D0412",
+      "source": "dw_english",
+      "published_at": "2026-12-12T08:30:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 1941
+    },
+    {
+      "doc_id": "D0413",
+      "source": "dw_english",
+      "published_at": "2026-12-12T08:34:00Z",
+      "doc_type": "periodical",
+      "approx_tokens": 2275
+    },
+    {
+      "doc_id": "D0414",
+      "source": "france24",
+      "published_at": "2026-12-12T08:36:07Z",
+      "doc_type": "periodical",
+      "approx_tokens": 127
+    }
+  ],
+  "telemetry": [
+    {
+      "batch_id": "batch_01a275068e3f7444aba436049c542b4a",
+      "tier_label": "~3500k_tokens",
+      "pass_name": "pass1_entities",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 3422235,
+      "cached_tokens": 0,
+      "completion_tokens": 6260,
+      "reasoning_tokens": 3991,
+      "ttft_ms": 123964,
+      "elapsed_ms": 179256
+    },
+    {
+      "batch_id": "batch_01a275068e3f7444aba436049c542b4a",
+      "tier_label": "~3500k_tokens",
+      "pass_name": "pass2_framing",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 3422177,
+      "cached_tokens": 3422080,
+      "completion_tokens": 5494,
+      "reasoning_tokens": 4542,
+      "ttft_ms": 36871,
+      "elapsed_ms": 106592
+    },
+    {
+      "batch_id": "batch_01a275068e3f7444aba436049c542b4a",
+      "tier_label": "~3500k_tokens",
+      "pass_name": "pass3_omissions",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 3422236,
+      "cached_tokens": 3422080,
+      "completion_tokens": 10648,
+      "reasoning_tokens": 9853,
+      "ttft_ms": 35671,
+      "elapsed_ms": 180251
+    }
+  ],
+  "firewall_report": {
+    "batch_id": "batch_01a275068e3f7444aba436049c542b4a",
+    "accepted_entities": 26,
+    "accepted_mentions": 43,
+    "rejected_mentions": 0,
+    "accepted_frames": 10,
+    "rejected_frame_edges": 0,
+    "accepted_omissions": 4,
+    "rejected_omissions": 3,
+    "rejected_unverified_quotes": 3
+  },
+  "pass1": {
+    "entities": [
+      {
+        "canonical_name": "Napoleon Bonaparte",
+        "entity_type": "person",
+        "aliases": [
+          "Charles Louis Napoleon",
+          "Napoleon"
+        ]
+      },
+      {
+        "canonical_name": "Otto von Bismarck",
+        "entity_type": "person",
+        "aliases": [
+          "Bismarck",
+          "Prince Bismarck"
+        ]
+      },
+      {
+        "canonical_name": "Karl Marx",
+        "entity_type": "person",
+        "aliases": [
+          "Marx"
+        ]
+      },
+      {
+        "canonical_name": "Vladimir Lenin",
+        "entity_type": "person",
+        "aliases": [
+          "Lenin",
+          "Ulyanov"
+        ]
+      },
+      {
+        "canonical_name": "Adam Weishaupt",
+        "entity_type": "person",
+        "aliases": [
+          "Weishaupt",
+          "Spartacus"
+        ]
+      },
+      {
+        "canonical_name": "Jean-Jacques Rousseau",
+        "entity_type": "person",
+        "aliases": [
+          "Rousseau",
+          "Jean-Jacques Rousseau"
+        ]
+      },
+      {
+        "canonical_name": "Giotto",
+        "entity_type": "person",
+        "aliases": [
+          "Giotto",
+          "Giotto di Bondone"
+        ]
+      },
+      {
+        "canonical_name": "John Ruskin",
+        "entity_type": "person",
+        "aliases": [
+          "Ruskin",
+          "Mr. Ruskin"
+        ]
+      },
+      {
+        "canonical_name": "John Maynard Keynes",
+        "entity_type": "person",
+        "aliases": [
+          "J. M. Keynes",
+          "Mr. Keynes"
+        ]
+      },
+      {
+        "canonical_name": "Alexis de Tocqueville",
+        "entity_type": "person",
+        "aliases": [
+          "Tocqueville",
+          "De Tocqueville"
+        ]
+      },
+      {
+        "canonical_name": "Bank of England",
+        "entity_type": "org",
+        "aliases": [
+          "the Bank",
+          "Bank of England"
+        ]
+      },
+      {
+        "canonical_name": "Federal Reserve System",
+        "entity_type": "org",
+        "aliases": [
+          "the Fed",
+          "Federal Reserve"
+        ]
+      },
+      {
+        "canonical_name": "European Commission",
+        "entity_type": "org",
+        "aliases": [
+          "European Commission",
+          "the Commission"
+        ]
+      },
+      {
+        "canonical_name": "Nvidia Corporation",
+        "entity_type": "org",
+        "aliases": [
+          "Nvidia"
+        ]
+      },
+      {
+        "canonical_name": "Alternative for Germany (AfD)",
+        "entity_type": "org",
+        "aliases": [
+          "AfD",
+          "Alternative for Germany",
+          "Alternative für Deutschland"
+        ]
+      },
+      {
+        "canonical_name": "Hamas",
+        "entity_type": "org",
+        "aliases": [
+          "Hamas"
+        ]
+      },
+      {
+        "canonical_name": "UNRWA",
+        "entity_type": "org",
+        "aliases": [
+          "UNRWA"
+        ]
+      },
+      {
+        "canonical_name": "Solomon R. Guggenheim Foundation",
+        "entity_type": "org",
+        "aliases": [
+          "Guggenheim",
+          "Guggenheim Abu Dhabi",
+          "Solomon R. Guggenheim Museum and Foundation"
+        ]
+      },
+      {
+        "canonical_name": "International Criminal Court",
+        "entity_type": "org",
+        "aliases": [
+          "ICC",
+          "International Criminal Court"
+        ]
+      },
+      {
+        "canonical_name": "ECOWAS",
+        "entity_type": "org",
+        "aliases": [
+          "ECOWAS",
+          "Economic Community of West African States"
+        ]
+      },
+      {
+        "canonical_name": "Navigation Acts",
+        "entity_type": "legislation",
+        "aliases": [
+          "Navigation Act",
+          "Navigation Laws"
+        ]
+      },
+      {
+        "canonical_name": "Bank Charter Act 1844",
+        "entity_type": "legislation",
+        "aliases": [
+          "Act of 1844",
+          "Bank Act",
+          "Peel's Act"
+        ]
+      },
+      {
+        "canonical_name": "Reform Act 1832",
+        "entity_type": "legislation",
+        "aliases": [
+          "Reform Act",
+          "Reform Bill of 1832"
+        ]
+      },
+      {
+        "canonical_name": "Parliament Act 1911",
+        "entity_type": "legislation",
+        "aliases": [
+          "Parliament Act"
+        ]
+      },
+      {
+        "canonical_name": "Sherman Antitrust Act",
+        "entity_type": "legislation",
+        "aliases": [
+          "Sherman Act",
+          "Sherman Anti-Trust Law"
+        ]
+      },
+      {
+        "canonical_name": "Foreign Enlistment Act",
+        "entity_type": "legislation",
+        "aliases": [
+          "Foreign Enlistment Act"
+        ]
+      }
+    ],
+    "mentions": [
+      {
+        "doc_id": "D0180",
+        "canonical_name": "Napoleon Bonaparte",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0237",
+        "canonical_name": "Napoleon Bonaparte",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0180",
+        "canonical_name": "Otto von Bismarck",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0192",
+        "canonical_name": "Otto von Bismarck",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "D0198",
+        "canonical_name": "Karl Marx",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0218",
+        "canonical_name": "Karl Marx",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0189",
+        "canonical_name": "Vladimir Lenin",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0194",
+        "canonical_name": "Vladimir Lenin",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0218",
+        "canonical_name": "Adam Weishaupt",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0190",
+        "canonical_name": "Jean-Jacques Rousseau",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "D0218",
+        "canonical_name": "Jean-Jacques Rousseau",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "D0213",
+        "canonical_name": "Giotto",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0214",
+        "canonical_name": "Giotto",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0213",
+        "canonical_name": "John Ruskin",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0214",
+        "canonical_name": "John Ruskin",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0160",
+        "canonical_name": "John Maynard Keynes",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0229",
+        "canonical_name": "John Maynard Keynes",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0187",
+        "canonical_name": "Alexis de Tocqueville",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0226",
+        "canonical_name": "Alexis de Tocqueville",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0208",
+        "canonical_name": "Bank of England",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0221",
+        "canonical_name": "Bank of England",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0233",
+        "canonical_name": "Federal Reserve System",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0234",
+        "canonical_name": "Federal Reserve System",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0002",
+        "canonical_name": "European Commission",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "D0273",
+        "canonical_name": "European Commission",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "D0246",
+        "canonical_name": "Nvidia Corporation",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0346",
+        "canonical_name": "Nvidia Corporation",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0308",
+        "canonical_name": "Alternative for Germany (AfD)",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0326",
+        "canonical_name": "Alternative for Germany (AfD)",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0300",
+        "canonical_name": "Hamas",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "D0385",
+        "canonical_name": "UNRWA",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0253",
+        "canonical_name": "Solomon R. Guggenheim Foundation",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "D0320",
+        "canonical_name": "International Criminal Court",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0399",
+        "canonical_name": "ECOWAS",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0183",
+        "canonical_name": "Navigation Acts",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0161",
+        "canonical_name": "Bank Charter Act 1844",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0208",
+        "canonical_name": "Bank Charter Act 1844",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0192",
+        "canonical_name": "Reform Act 1832",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "D0223",
+        "canonical_name": "Reform Act 1832",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "D0166",
+        "canonical_name": "Parliament Act 1911",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "D0206",
+        "canonical_name": "Parliament Act 1911",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "D0190",
+        "canonical_name": "Sherman Antitrust Act",
+        "confidence": 0.9
+      },
+      {
+        "doc_id": "D0215",
+        "canonical_name": "Foreign Enlistment Act",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "pass2": {
+    "frames": [
+      {
+        "label": "Fragmented computer attacks as an AI-accelerated wave",
+        "signature_terms": [
+          "critical vulnerability",
+          "AI in the hands of criminal gangs",
+          "AI-driven",
+          "data breach",
+          "patch immediately",
+          "post-quantum cryptography"
+        ],
+        "first_seen_at": "2026-12-09T19:05:08Z",
+        "propagating_doc_ids": [
+          "D0232",
+          "D0252",
+          "D0277",
+          "D0294",
+          "D0340",
+          "D0364",
+          "D0368",
+          "D0373",
+          "D0377",
+          "D0405"
+        ]
+      },
+      {
+        "label": "Trump versus an independent central bank",
+        "signature_terms": [
+          "independent does not mean isolated",
+          "rate hike",
+          "inflation target",
+          "emails from the president"
+        ],
+        "first_seen_at": "2026-12-09T21:02:37Z",
+        "propagating_doc_ids": [
+          "D0233",
+          "D0234",
+          "D0255"
+        ]
+      },
+      {
+        "label": "Netanyahu out, Eisenkot in",
+        "signature_terms": [
+          "replaces Netanyahu",
+          "new government",
+          "Knesset confidence vote",
+          "minority coalition",
+          "change the course"
+        ],
+        "first_seen_at": "2026-12-10T04:44:44Z",
+        "propagating_doc_ids": [
+          "D0239",
+          "D0242",
+          "D0265",
+          "D0290",
+          "D0319",
+          "D0329",
+          "D0331"
+        ]
+      },
+      {
+        "label": "Sudan arms-denial controversy over the UN succession",
+        "signature_terms": [
+          "targeted UN investigator",
+          "denial of arms flights",
+          "Nusseibeh candidacy",
+          "weaponisation of hunger",
+          "final boss"
+        ],
+        "first_seen_at": "2026-12-10T06:00:20Z",
+        "propagating_doc_ids": [
+          "D0241",
+          "D0248",
+          "D0337"
+        ]
+      },
+      {
+        "label": "Huang, Nvidia and the China chip-diversion scandal",
+        "signature_terms": [
+          "$1 salary",
+          "suspected Chinese spy",
+          "diverted chips",
+          "security clearance",
+          "Megaspeed"
+        ],
+        "first_seen_at": "2026-12-10T10:10:25Z",
+        "propagating_doc_ids": [
+          "D0246",
+          "D0289",
+          "D0344",
+          "D0346"
+        ]
+      },
+      {
+        "label": "AfD crosses the German “firewall”",
+        "signature_terms": [
+          "first far-right state premier since 1945",
+          "turning point",
+          "firewall broken",
+          "CDU expulsion",
+          "mass protests"
+        ],
+        "first_seen_at": "2026-12-10T15:11:00Z",
+        "propagating_doc_ids": [
+          "D0257",
+          "D0308",
+          "D0311",
+          "D0326",
+          "D0413"
+        ]
+      },
+      {
+        "label": "UK-Eritrea visa ban escalates",
+        "signature_terms": [
+          "unprecedented",
+          "blanket visa penalty",
+          "dignified return",
+          "reciprocal measures",
+          "not an unwilling partner"
+        ],
+        "first_seen_at": "2026-12-10T17:42:51Z",
+        "propagating_doc_ids": [
+          "D0258",
+          "D0291",
+          "D0335"
+        ]
+      },
+      {
+        "label": "Milwaukee mosque attack and the heroic armed bystander",
+        "signature_terms": [
+          "targeted attack on the Muslim community",
+          "swastika",
+          "armed bystander",
+          "heroic",
+          "livestreamed"
+        ],
+        "first_seen_at": "2026-12-11T20:37:07Z",
+        "propagating_doc_ids": [
+          "D0339",
+          "D0345",
+          "D0356",
+          "D0357",
+          "D0361",
+          "D0363",
+          "D0376",
+          "D0387",
+          "D0394"
+        ]
+      },
+      {
+        "label": "Modi in Canada against Sikh protest",
+        "signature_terms": [
+          "Nijjar killing",
+          "Khalistan",
+          "not welcome",
+          "Toronto rally",
+          "heavy police presence"
+        ],
+        "first_seen_at": "2026-12-11T23:49:15Z",
+        "propagating_doc_ids": [
+          "D0350",
+          "D0388",
+          "D0396"
+        ]
+      },
+      {
+        "label": "Serbian explosives blast casualty figures drift",
+        "signature_terms": [
+          "hundreds injured",
+          "about 700",
+          "at least 300 patients",
+          "fatalities feared",
+          "state of emergency"
+        ],
+        "first_seen_at": "2026-12-12T06:51:55Z",
+        "propagating_doc_ids": [
+          "D0398",
+          "D0404",
+          "D0407",
+          "D0412",
+          "D0414"
+        ]
+      }
+    ]
+  },
+  "pass3": {
+    "omissions": [
+      {
+        "outlet_doc_id": "D0255",
+        "primary_source_doc_id": "D0167",
+        "omitted_fact": "The article explains how the consumer price index is compiled and blames demand, supply and tariffs, but says nothing of the underlying proposition linking the money supply, its velocity and the volume of trade to the price level.",
+        "primary_quote": "the purchasing power of money is the reciprocal of the level of prices"
+      },
+      {
+        "outlet_doc_id": "D0292",
+        "primary_source_doc_id": "D0207",
+        "omitted_fact": "The report presents the cash shipments as a neutral 'liquidity' mechanism; it does not say that the government was operating the account because its treasury was at the end of its resources, the historic situation in which such paper and cash expedients have been used.",
+        "primary_quote": "Immediate action is of great importance. The treasury is nearly empty."
+      },
+      {
+        "outlet_doc_id": "D0296",
+        "primary_source_doc_id": "D0178",
+        "omitted_fact": "The dispute over whether a journalist really made the trip is argued from passport lists and hotel details only; the article never asks how a newspaper's own record should be weighed as evidence of its aims and methods.",
+        "primary_quote": "the newspaper is both consciously and unconsciously its own best record of its aims and its methods of attaining them"
+      },
+      {
+        "outlet_doc_id": "D0287",
+        "primary_source_doc_id": "D0228",
+        "omitted_fact": "The growth figures are reported as a healthy sign, with no mention that the wealth they measure rests on a finite mineral store; the long-run argument that progress in this form must be self-limiting is left out entirely.",
+        "primary_quote": "Day by day it becomes more obvious that the Coal we happily possess in excellent quality and abundance is the Mainspring of Modern Material Civilization."
+      }
+    ]
+  }
+}

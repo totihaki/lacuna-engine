@@ -6,7 +6,7 @@ use mimir_savant_bridge::models::{DemoBundle, DocSummary, LockedDossier};
 use mimir_savant_bridge::savant::{PassTelemetry, SavantClient};
 use mimir_savant_bridge::showcases::{all_showcases, get_showcase, ShowcaseEngine};
 use serde::Deserialize;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::fs::{self, File, OpenOptions};
 use std::io::{BufRead, BufReader, Write};
 use std::path::PathBuf;
@@ -48,9 +48,12 @@ enum Commands {
         /// Path to input JSONL (each line: doc_id, source, published_at, body, optional doc_type)
         #[arg(long)]
         input: PathBuf,
-        /// Approximate token budget (4 chars/token heuristic)
-        #[arg(long, default_value_t = 2_500_000)]
+        /// Approximate token budget (~3.15 chars/token conservative multilingual heuristic)
+        #[arg(long, default_value_t = 3_850_000)]
         max_tokens: usize,
+        /// Print exact packed docs, chars, est. tokens, and projected USD cost without calling SubQ API
+        #[arg(long)]
+        dry_run_tokens: bool,
         /// Optional path to write full DemoBundle JSON (for HTML viewer and forensic reports)
         #[arg(long)]
         output_json: Option<PathBuf>,
@@ -89,9 +92,12 @@ enum Commands {
         /// Optional override input JSONL path
         #[arg(long)]
         input: Option<PathBuf>,
-        /// Approximate token budget (4 chars/token heuristic)
-        #[arg(long, default_value_t = 2_500_000)]
+        /// Approximate token budget (~3.15 chars/token conservative multilingual heuristic)
+        #[arg(long, default_value_t = 3_850_000)]
         max_tokens: usize,
+        /// Print exact packed docs, chars, est. tokens, and projected USD cost without calling SubQ API
+        #[arg(long)]
+        dry_run_tokens: bool,
         /// Optional override output bundle JSON path
         #[arg(long)]
         output_json: Option<PathBuf>,
@@ -113,13 +119,14 @@ enum Commands {
 
     /// Run full SurrealDB SmartBatcher -> Savant 3-Pass -> CitationFirewall pipeline
     Synthesize {
-        #[arg(long, default_value = "ws://127.0.0.1:8000")]
-        surreal_url: String,
+        /// SurrealDB WebSocket URL (or set SURREAL_WS_URL env var)
+        #[arg(long)]
+        surreal_url: Option<String>,
         #[arg(long, default_value = "mimir")]
         ns: String,
         #[arg(long, default_value = "awareness")]
         db: String,
-        #[arg(long, default_value_t = 2_500_000)]
+        #[arg(long, default_value_t = 3_850_000)]
         max_tokens: i64,
         #[arg(long, default_value_t = 30)]
         lookback_days: i64,
@@ -167,6 +174,7 @@ fn append_telemetry(
 struct CorpusPipelineConfig {
     input: PathBuf,
     max_tokens: usize,
+    dry_run_tokens: bool,
     output_json: Option<PathBuf>,
     log_file: PathBuf,
     surreal_url: Option<String>,
@@ -180,7 +188,6 @@ struct CorpusPipelineConfig {
 async fn execute_corpus_pipeline(
     cfg: CorpusPipelineConfig,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    let api_key = load_api_key()?;
     let file = File::open(&cfg.input)?;
     let reader = BufReader::new(file);
     let mut records = Vec::new();
@@ -200,9 +207,11 @@ async fn execute_corpus_pipeline(
             .then_with(|| a.doc_id.cmp(&b.doc_id))
     });
 
-    let max_chars = cfg.max_tokens * 4;
+    // Conservative multilingual tokenization heuristic (~3.15 chars/token) to prevent 4M overflow
+    let max_chars = ((cfg.max_tokens as f64) * 3.15) as usize;
     let mut prefix = String::with_capacity(max_chars.min(16 * 1024 * 1024));
     let mut valid_doc_ids = HashSet::new();
+    let mut doc_bodies = HashMap::new();
     let mut doc_summaries = Vec::new();
     let mut total_chars = 0usize;
 
@@ -220,6 +229,7 @@ async fn execute_corpus_pipeline(
             valid_doc_ids.remove(&rec.doc_id);
             break;
         }
+        doc_bodies.insert(rec.doc_id.clone(), body_clean.to_string());
         prefix.push_str(&header);
         prefix.push_str(body_clean);
         prefix.push_str("\n\n");
@@ -234,20 +244,28 @@ async fn execute_corpus_pipeline(
     }
 
     let batch_id = format!("batch_{}", Uuid::now_v7().simple());
-    let approx_tokens = (total_chars / 4) as i64;
+    let approx_tokens = ((total_chars as f64) / 3.15) as i64;
+    let est_3pass_usd = (approx_tokens as f64 / 1_000_000.0) * (0.10 + 0.02) + 0.02;
     println!(
-        "Locked corpus dossier {} ({} docs, ~{} tokens, {} bytes)",
+        "Locked corpus dossier {} ({} docs, {} chars, ~{} tokens @ 3.15 chars/tok, est 3-pass ~${:.2})",
         batch_id,
         doc_summaries.len(),
+        total_chars,
         approx_tokens,
-        prefix.len()
+        est_3pass_usd
     );
+    if cfg.dry_run_tokens {
+        println!("[DRY-RUN] Preflight complete. Zero SubQ API calls made.");
+        return Ok(());
+    }
+    let api_key = load_api_key()?;
 
     let dossier = LockedDossier {
         batch_id: batch_id.clone(),
         total_tokens: approx_tokens,
         serialized_prefix: prefix,
         valid_doc_ids,
+        doc_bodies,
     };
 
     let savant = SavantClient::new(api_key)?.with_max_tokens(32_768);
@@ -256,13 +274,13 @@ async fn execute_corpus_pipeline(
         .await?;
     append_telemetry(&cfg.log_file, &bundle.telemetry)?;
 
-    let mut firewall_report = validate_against_manifest(
+    let validated = validate_against_manifest(
         &dossier,
         bundle.pass1.clone(),
         bundle.pass2.clone(),
         bundle.pass3.clone(),
-    )
-    .report;
+    );
+    let mut firewall_report = validated.report.clone();
 
     if let Some(ref out_path) = cfg.output_json {
         if let Some(parent) = out_path.parent() {
@@ -277,9 +295,9 @@ async fn execute_corpus_pipeline(
             doc_sources: doc_summaries.clone(),
             telemetry: bundle.telemetry.clone(),
             firewall_report: firewall_report.clone(),
-            pass1: bundle.pass1.clone(),
-            pass2: bundle.pass2.clone(),
-            pass3: bundle.pass3.clone(),
+            pass1: validated.accepted_pass1.clone(),
+            pass2: validated.accepted_pass2.clone(),
+            pass3: validated.accepted_pass3.clone(),
         };
         fs::write(out_path, serde_json::to_string_pretty(&prelim)?)?;
     }
@@ -368,9 +386,9 @@ async fn execute_corpus_pipeline(
         doc_sources: doc_summaries,
         telemetry: bundle.telemetry.clone(),
         firewall_report: firewall_report.clone(),
-        pass1: bundle.pass1,
-        pass2: bundle.pass2,
-        pass3: bundle.pass3,
+        pass1: validated.accepted_pass1,
+        pass2: validated.accepted_pass2,
+        pass3: validated.accepted_pass3,
     };
 
     if let Some(out_path) = cfg.output_json {
@@ -430,6 +448,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             let max_chars = max_tokens * 4;
             let mut prefix = String::new();
             let mut valid_doc_ids = HashSet::new();
+            let mut doc_bodies = HashMap::new();
             let mut total_chars = 0usize;
 
             for (idx, path) in entries.into_iter().enumerate() {
@@ -448,6 +467,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     .unwrap_or("unknown");
                 let doc_id = format!("doc:local_{:04}", idx + 1);
                 valid_doc_ids.insert(doc_id.clone());
+                doc_bodies.insert(doc_id.clone(), slice.trim().to_string());
 
                 let block = format!(
                     "=== DOC_ID: {} | SOURCE: {} | DATE: 2026-12-12T00:00:00Z ===\n{}\n\n",
@@ -473,6 +493,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 total_tokens: approx_tokens,
                 serialized_prefix: prefix,
                 valid_doc_ids,
+                doc_bodies,
             };
 
             let savant = SavantClient::new(api_key)?.with_max_tokens(24_576);
@@ -500,6 +521,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Commands::CorpusRun {
             input,
             max_tokens,
+            dry_run_tokens,
             output_json,
             log_file,
             surreal_url,
@@ -531,6 +553,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             execute_corpus_pipeline(CorpusPipelineConfig {
                 input,
                 max_tokens,
+                dry_run_tokens,
                 output_json,
                 log_file,
                 surreal_url,
@@ -548,6 +571,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             engine,
             input,
             max_tokens,
+            dry_run_tokens,
             output_json,
             log_file,
             surreal_url,
@@ -572,6 +596,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             execute_corpus_pipeline(CorpusPipelineConfig {
                 input: input.unwrap_or_else(|| PathBuf::from(spec.default_input)),
                 max_tokens,
+                dry_run_tokens,
                 output_json: Some(output_json.unwrap_or_else(|| PathBuf::from(spec.default_bundle))),
                 log_file,
                 surreal_url,
@@ -598,7 +623,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             let api_key = load_api_key()?;
             let config = Config::new()
                 .websocket(WebsocketConfig::new().max_message_size(Some(128 * 1024 * 1024)))?;
-            let db = any::connect((surreal_url, config)).await?;
+            let ws_url = surreal_url
+                .or_else(|| std::env::var("SURREAL_WS_URL").ok())
+                .unwrap_or_else(|| "ws://127.0.0.1:8000".to_string());
+            let db = any::connect((ws_url, config)).await?;
             db.use_ns(&ns).use_db(&db_name).await?;
 
             let batcher = SmartBatcher::new(db.clone(), max_tokens, 1500, 100);

@@ -310,10 +310,13 @@
     <p>RAG retrieves what you already know to ask for. SubQ Savant 1.4 (4M context) reveals what was left out.</p>
   </div>
   <div class="controls">
-    <button class="btn active" id="tabLive" type="button">Live Dec 2026 (News + Law)</button>
-    <button class="btn" id="tabHist" type="button">2.35M Historical Archive</button>
-    <button class="btn" id="tabDiff" type="button">255-Year Edition Diff (1771→2026)</button>
-    <button class="btn" id="tabEty" type="button">Polyglot Etymology (Multilingual 4M)</button>
+    <button class="btn" id="tabProp4m" type="button">3.42M Corpus Audit</button>
+    <button class="btn active" id="tabDiff4m" type="button">3.48M Edition Diff</button>
+    <button class="btn" id="tabEty4m" type="button">3.74M Polyglot Etymology</button>
+    <button class="btn" id="tabHist" type="button">2.35M Archive (+RAG)</button>
+    <button class="btn" id="tabLive" type="button">Live Dec 2026</button>
+    <button class="btn" id="tabDiff" type="button">Edition Diff (328K)</button>
+    <button class="btn" id="tabEty" type="button">Polyglot (967K)</button>
     <label class="btn" for="fileInput">Load JSON...</label>
     <input type="file" id="fileInput" accept=".json" />
   </div>
@@ -346,6 +349,21 @@ function render(data) {
   const totalRejections = (fw.rejected_mentions || 0) + (fw.rejected_frame_edges || 0) + (fw.rejected_omissions || 0);
   const p2Hit = p2.prompt_tokens ? ((p2.cached_tokens / p2.prompt_tokens) * 100).toFixed(1) : "0.0";
   const p3Hit = p3.prompt_tokens ? ((p3.cached_tokens / p3.prompt_tokens) * 100).toFixed(1) : "0.0";
+
+  const docOffsets = new Map();
+  let cumApprox = 0;
+  for (const ds of (data.doc_sources || [])) {
+    docOffsets.set(ds.doc_id, cumApprox);
+    cumApprox += Number(ds.approx_tokens || 0);
+  }
+  const tokenScale = (p1.prompt_tokens && cumApprox) ? (p1.prompt_tokens / cumApprox) : 1.0;
+  function spanLabel(idA, idB) {
+    if (!docOffsets.has(idA) || !docOffsets.has(idB)) return "";
+    const tokSpan = Math.round(Math.abs(docOffsets.get(idA) - docOffsets.get(idB)) * tokenScale);
+    if (tokSpan >= 1000000) return `${(tokSpan / 1000000).toFixed(2)}M tok apart (>1M window)`;
+    if (tokSpan >= 1000) return `${Math.round(tokSpan / 1000)}K tok apart`;
+    return `${tokSpan} tok apart`;
+  }
 
   const frames = [...(data.pass2?.frames || [])].sort((a, b) => (a.first_seen_at || "").localeCompare(b.first_seen_at || ""));
   const omissions = data.pass3?.omissions || [];
@@ -382,7 +400,7 @@ function render(data) {
       <div class="kpi">
         <div class="label">Citation Firewall Rejections</div>
         <div class="value ${totalRejections === 0 ? "c-green" : "c-amber"}">${totalRejections}</div>
-        <div class="sub">Zero hallucinated DOC_IDs reach SurrealDB</div>
+        <div class="sub">Zero hallucinated IDs or unverified quotes committed</div>
       </div>
     </section>
 
@@ -479,14 +497,17 @@ function render(data) {
           </tr>
         </thead>
         <tbody>
-          ${omissions.map(o => `
+          ${omissions.map(o => {
+            const sp = spanLabel(o.outlet_doc_id, o.primary_source_doc_id);
+            return `
             <tr>
-              <td><span class="chip doc">${esc(o.outlet_doc_id)}</span></td>
+              <td><span class="chip doc">${esc(o.outlet_doc_id)}</span>${sp ? `<div style="margin-top:6px;"><span class="badge ${sp.includes('>1M') ? 'purple' : ''}">${esc(sp)}</span></div>` : ""}</td>
               <td><span class="chip doc">${esc(o.primary_source_doc_id)}</span></td>
               <td>${esc(o.omitted_fact)}</td>
               <td><div class="quote" style="margin:0;">${esc(o.primary_quote)}</div></td>
             </tr>
-          `).join("")}
+          `;
+          }).join("")}
         </tbody>
       </table>
     </section>
@@ -545,13 +566,17 @@ fileInput.addEventListener("change", e => {
   reader.readAsText(file);
 });
 
+const tabProp4m = document.getElementById("tabProp4m");
+const tabDiff4m = document.getElementById("tabDiff4m");
+const tabEty4m = document.getElementById("tabEty4m");
 const tabLive = document.getElementById("tabLive");
 const tabHist = document.getElementById("tabHist");
 const tabDiff = document.getElementById("tabDiff");
 const tabEty = document.getElementById("tabEty");
+const allTabs = [tabProp4m, tabDiff4m, tabEty4m, tabHist, tabLive, tabDiff, tabEty];
 
 function loadBundle(url, activeBtn) {
-  [tabLive, tabHist, tabDiff, tabEty].forEach(b => b.classList.remove("active"));
+  allTabs.forEach(b => b.classList.remove("active"));
   if (activeBtn) activeBtn.classList.add("active");
   fetch(url)
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -561,12 +586,15 @@ function loadBundle(url, activeBtn) {
     });
 }
 
+tabProp4m.addEventListener("click", () => loadBundle("./propaganda_3_8m_bundle.json", tabProp4m));
+tabDiff4m.addEventListener("click", () => loadBundle("./edition_diff_3_7m_bundle.json", tabDiff4m));
+tabEty4m.addEventListener("click", () => loadBundle("./polyglot_3_6m_bundle.json", tabEty4m));
 tabLive.addEventListener("click", () => loadBundle("./live_dec2026_bundle.json", tabLive));
 tabHist.addEventListener("click", () => loadBundle("./demo_bundle.json", tabHist));
 tabDiff.addEventListener("click", () => loadBundle("./edition_diff_1771_2026_bundle.json", tabDiff));
 tabEty.addEventListener("click", () => loadBundle("./polyglot_etymology_bundle.json", tabEty));
 
-loadBundle("./live_dec2026_bundle.json", tabLive);
+loadBundle("./edition_diff_3_7m_bundle.json", tabDiff4m);
 </script>
 </body>
 </html>

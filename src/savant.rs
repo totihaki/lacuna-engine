@@ -151,7 +151,7 @@ pub struct SavantClient {
 impl SavantClient {
     pub fn new(api_key: impl Into<String>) -> Result<Self, SavantError> {
         let http = reqwest::Client::builder()
-            .timeout(Duration::from_secs(600))
+            .timeout(Duration::from_secs(900))
             .connect_timeout(Duration::from_secs(30))
             .tcp_keepalive(Duration::from_secs(30))
             .build()?;
@@ -449,16 +449,16 @@ impl SavantClient {
                     final_usage = Usage::default();
                     ttft_ms = None;
 
-                    let mut sse_buf = String::new();
+                    let mut sse_buf: Vec<u8> = Vec::new();
                     let mut stream_err: Option<SavantError> = None;
 
                     loop {
                         match resp.chunk().await {
                             Ok(Some(bytes)) => {
-                                sse_buf.push_str(&String::from_utf8_lossy(&bytes));
-                                while let Some(nl) = sse_buf.find('\n') {
-                                    let line = sse_buf[..nl].trim().to_string();
-                                    sse_buf.drain(..=nl);
+                                sse_buf.extend_from_slice(&bytes);
+                                while let Some(nl) = sse_buf.iter().position(|&b| b == b'\n') {
+                                    let line_bytes: Vec<u8> = sse_buf.drain(..=nl).collect();
+                                    let line = String::from_utf8_lossy(&line_bytes).trim().to_string();
                                     if !line.starts_with("data:") {
                                         continue;
                                     }
@@ -583,8 +583,86 @@ impl SavantClient {
             });
         }
 
-        let data: T = serde_json::from_str(&final_content)?;
+        let sanitized = sanitize_json_payload(&final_content);
+        let data: T = serde_json::from_str(&sanitized)?;
         Ok((data, telemetry))
+    }
+}
+
+/// Strips optional markdown fences and escapes raw control characters (< 0x20) inside JSON strings.
+fn sanitize_json_payload(raw: &str) -> String {
+    let trimmed = raw.trim();
+    let unfenced = if trimmed.starts_with("```") {
+        let mut s = trimmed.trim_start_matches("```json").trim_start_matches("```");
+        if let Some(end) = s.rfind("```") {
+            s = &s[..end];
+        }
+        s.trim()
+    } else {
+        trimmed
+    };
+
+    let mut out = String::with_capacity(unfenced.len());
+    let mut in_string = false;
+    let chars: Vec<char> = unfenced.chars().collect();
+    let mut i = 0usize;
+    while i < chars.len() {
+        let ch = chars[i];
+        if in_string {
+            if ch == '\\' {
+                if i + 1 < chars.len() {
+                    let nxt = chars[i + 1];
+                    let valid_unicode = nxt == 'u'
+                        && i + 5 < chars.len()
+                        && chars[i + 2..=i + 5].iter().all(|c| c.is_ascii_hexdigit());
+                    if matches!(nxt, '"' | '\\' | '/' | 'b' | 'f' | 'n' | 'r' | 't') || valid_unicode {
+                        out.push('\\');
+                        out.push(nxt);
+                        i += 2;
+                        continue;
+                    }
+                    // Invalid JSON escape (e.g. \' or \s) -> double the backslash
+                    out.push_str("\\\\");
+                    i += 1;
+                    continue;
+                }
+                out.push_str("\\\\");
+            } else if ch == '"' {
+                in_string = false;
+                out.push(ch);
+            } else if (ch as u32) < 0x20 {
+                match ch {
+                    '\n' => out.push_str("\\n"),
+                    '\r' => out.push_str("\\r"),
+                    '\t' => out.push_str("\\t"),
+                    _ => out.push(' '),
+                }
+            } else {
+                out.push(ch);
+            }
+        } else if ch == '"' {
+            in_string = true;
+            out.push(ch);
+        } else if (ch as u32) < 0x20 && ch != '\n' && ch != '\r' && ch != '\t' {
+            out.push(' ');
+        } else {
+            out.push(ch);
+        }
+        i += 1;
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::sanitize_json_payload;
+
+    #[test]
+    fn sanitize_handles_fences_controls_and_bad_escapes() {
+        let raw = "```json\n{\"quote\": \"a\nb\tc \\'ok\\' \\u0041\"}\n```";
+        let clean = sanitize_json_payload(raw);
+        let parsed: serde_json::Value = serde_json::from_str(&clean).expect("should parse sanitized JSON");
+        assert!(parsed["quote"].as_str().unwrap().contains("ok"));
     }
 }
 

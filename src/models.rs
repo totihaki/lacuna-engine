@@ -1,6 +1,6 @@
-use chrono::{DateTime, Utc};
-use serde::{Deserialize, Serialize};
-use std::collections::HashSet;
+use chrono::{DateTime, NaiveDate, Utc};
+use serde::{Deserialize, Deserializer, Serialize};
+use std::collections::{HashMap, HashSet};
 use surrealdb::types::SurrealValue;
 
 /// Document fetched from SurrealDB for dossier packing.
@@ -31,6 +31,8 @@ pub struct LockedDossier {
     pub total_tokens: i64,
     pub serialized_prefix: String,
     pub valid_doc_ids: HashSet<String>,
+    /// Ground-truth normalized/raw document bodies keyed by `doc_id` for deterministic quote checking.
+    pub doc_bodies: HashMap<String, String>,
 }
 
 // --- SubQ Savant Structured Output Payloads ---
@@ -64,8 +66,45 @@ pub struct Pass2FramingOutput {
 pub struct ExtractedFrame {
     pub label: String,
     pub signature_terms: Vec<String>,
+    #[serde(deserialize_with = "deserialize_flexible_utc")]
     pub first_seen_at: DateTime<Utc>,
     pub propagating_doc_ids: Vec<String>,
+}
+
+/// Parses RFC3339 timestamps as well as historical years/ranges (e.g. "1771", "1771-1911", "1842-05-12").
+fn deserialize_flexible_utc<'de, D>(deserializer: D) -> Result<DateTime<Utc>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let raw = String::deserialize(deserializer)?;
+    let s = raw.trim();
+    if let Ok(dt) = DateTime::parse_from_rfc3339(s) {
+        return Ok(dt.with_timezone(&Utc));
+    }
+    if let Ok(d) = NaiveDate::parse_from_str(s, "%Y-%m-%d") {
+        if let Some(ndt) = d.and_hms_opt(0, 0, 0) {
+            return Ok(DateTime::<Utc>::from_naive_utc_and_offset(ndt, Utc));
+        }
+    }
+    let bytes = s.as_bytes();
+    for w in bytes.windows(4) {
+        if w.iter().all(|b| b.is_ascii_digit()) {
+            if let Ok(year) = std::str::from_utf8(w).unwrap_or("").parse::<i32>() {
+                if (1000..=2100).contains(&year) {
+                    if let Some(d) = NaiveDate::from_ymd_opt(year, 1, 1) {
+                        if let Some(ndt) = d.and_hms_opt(0, 0, 0) {
+                            return Ok(DateTime::<Utc>::from_naive_utc_and_offset(ndt, Utc));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let fallback = NaiveDate::from_ymd_opt(1900, 1, 1)
+        .unwrap()
+        .and_hms_opt(0, 0, 0)
+        .unwrap();
+    Ok(DateTime::<Utc>::from_naive_utc_and_offset(fallback, Utc))
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -92,6 +131,8 @@ pub struct FirewallReport {
     pub rejected_frame_edges: usize,
     pub accepted_omissions: usize,
     pub rejected_omissions: usize,
+    #[serde(default)]
+    pub rejected_unverified_quotes: usize,
 }
 
 /// Complete serializable output bundle for viewer and Track B forensic reports.
@@ -115,4 +156,27 @@ pub struct DocSummary {
     pub published_at: String,
     pub doc_type: String,
     pub approx_tokens: i64,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ExtractedFrame;
+    use chrono::Datelike;
+
+    #[test]
+    fn historical_date_formats_deserialize() {
+        for (date_str, expected_year) in [
+            ("1771", 1771),
+            ("1771-1911", 1771),
+            ("1842-05-12", 1842),
+            ("1771-01-01T00:00:00Z", 1771),
+        ] {
+            let payload = format!(
+                r#"{{"label":"test","signature_terms":["a"],"first_seen_at":"{}","propagating_doc_ids":["ED_1"]}}"#,
+                date_str
+            );
+            let frame: ExtractedFrame = serde_json::from_str(&payload).expect("frame should deserialize");
+            assert_eq!(frame.first_seen_at.year(), expected_year);
+        }
+    }
 }
