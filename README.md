@@ -126,6 +126,25 @@ We tested 12 contradictory evidence pairs across 4 span distances (**S1** `<100K
 
 ---
 
+## Selected Verified Findings (Real `3.42M–3.74M` Pass Outputs)
+
+Every finding below was surfaced in a single multi-million-token pass and passed `CitationFirewall::verify_quote_in_body()` verbatim against its raw source text (explorable interactively via `make demo`):
+
+### 1. Press & Economic Forensics (`propaganda-analysis` · `3.42M` tokens, `414` docs)
+- **CPI Coverage vs. Monetary Velocity** (`D0255` *BBC Business* vs. `D0167` *The Purchasing Power of Money*): Modern CPI reporting attributes price changes strictly to demand, supply, and tariffs while omitting the underlying monetary velocity equation — verified quote: *"the purchasing power of money is the reciprocal of the level of prices"*.
+- **"Neutral Liquidity" vs. Treasury Exhaustion** (`D0292` *Guardian World* vs. `D0207` *Financial History of the United States*): Presents emergency cash shipments as a routine liquidity mechanism without noting historical treasury exhaustion — verified quote: *"Immediate action is of great importance. The treasury is nearly empty."*
+- **Growth Reporting vs. Finite Resource Constraints** (`D0287` *BBC Business* vs. `D0228` *The Coal Question*): Reports economic expansion as purely self-sustaining while omitting mineral depletion limits — verified quote: *"Day by day it becomes more obvious that the Coal we happily possess in excellent quality and abundance is the Mainspring of Modern Material Civilization."*
+- *Firewall Proof:* `3` unverified/paraphrased quotes were automatically dropped; `4/4` (`100%`) retained omissions verified against source text.
+
+### 2. 255-Year Encyclopedia Drift (`edition-diff` · `3.48M` tokens, `377` docs · `31.2%` spanning `>1M` tokens)
+- **Modern Summary vs. 1920 Reference Stratum** (`ED_0188` *2026 Wikipedia* vs. `ED_0230` *1920 Encyclopedia Americana*): Across `9/9` (`100%`) exact verbatim quotes, Savant surfaced historical calendar details absent from modern summaries — including the 14-month Julian *"year of confusion"* (`46 B.C.`), England's 1752 11-day skip (*"the day after 2d September becoming the 14th"*), Aloysius Lilius's authorship of the Gregorian reform, and terminology drift (*"Mohammedan"* → *"Islamic"* / *"Hijri"*).
+
+### 3. Comparative Linguistics (`polyglot-etymology` · `3.74M` tokens, `95` docs · `40.0%` spanning `>1M` tokens)
+- **Modern Typological Tables vs. 19th-Century Grammars** (`P0001`/`P0005` *Concepticon / Glottolog / WALS / CLTS* vs. `P0024` *A Grammar of the Latin Language*; `P0013` vs. `P0016` *The English Language*): Surfaces omitted British/Celtic substratum evidence (*"the existence of British words in the present English ; these, though not many, being far more numerous than the Latin of the corresponding period"*) and classical Latin `c` = `/k/` phonology shifts.
+- *Firewall Proof:* `4` paraphrased quotes were automatically dropped; `3/3` (`100%`) retained omissions verified exact.
+
+---
+
 ## SubQ Savant Engineering Notes
 
 1. **Uniform `reasoning_effort` preserves prefix cache:** Keep `reasoning_effort` identical across Passes 1–3 (`low`); changing effort mid-workflow invalidates cached prefixes (`$0.10/M` cold vs `$0.01/M` cached).
