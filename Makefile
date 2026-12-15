@@ -17,11 +17,11 @@ demo:
 
 # Zero-cost token & spend preflight on the sample corpus
 dry-run: build
-	./target/release/mimir-savant-bridge showcase --engine $(ENGINE) --dry-run-tokens
+	./target/release/lacuna-engine showcase --engine $(ENGINE) --dry-run-tokens
 
 # Execute a live 3-pass SubQ showcase run (requires SUBQ_API_KEY in .env or env)
 run: build
-	./target/release/mimir-savant-bridge showcase --engine $(ENGINE) --max-tokens 3850000
+	./target/release/lacuna-engine showcase --engine $(ENGINE) --max-tokens 3850000
 
 # Verify verbatim primary quotes and token-span distribution of an output bundle
 audit:

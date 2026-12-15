@@ -1,6 +1,6 @@
 # Showcase Engine 3: Polyglot Etymology & Comparative Philology (Multilingual 4M)
 
-Built on the `mimir-savant-bridge` Core Engine (`SmartBatcher` + `SavantClient` + `CitationFirewall`).
+Built on the `lacuna-engine` Core Engine (`SmartBatcher` + `SavantClient` + `CitationFirewall`).
 
 ## Purpose
 Demonstrates 4M-context cross-family comparative philology by uniting structured multilingual linguistic databases alongside classical 19th-century comparative grammars inside one prefix-cached dossier:

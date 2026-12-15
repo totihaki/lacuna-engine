@@ -1,6 +1,6 @@
 use clap::ValueEnum;
 
-/// Selectable Showcase Engine built atop the core `mimir-savant-bridge` 4M-context engine.
+/// Selectable Showcase Engine built atop the core `lacuna-engine` 4M-context engine.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
 pub enum ShowcaseEngine {
     /// Coordinated press framing, statutory omissions & disinformation detection

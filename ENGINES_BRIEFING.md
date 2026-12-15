@@ -1,6 +1,6 @@
 # Engines Briefing: Design, Originality, Usefulness & Competition Audit
 
-This briefing provides an honest architectural assessment of the engines inside `mimir-savant-bridge` and their relationship to prior art on GitHub, produced as part of Vör's pre-submission audit.
+This briefing provides an honest architectural assessment of the engines inside `lacuna-engine` and their relationship to prior art on GitHub, produced as part of Vör's pre-submission audit.
 
 ---
 
@@ -26,9 +26,9 @@ A fair technical review must be explicit about what is distinct code versus prom
 
 ## 2. Prior-Art Comparison (Verified Against Public GitHub Repositories)
 
-We do **not** claim to be the only long-context, propaganda, encyclopedia-diff, or etymology project. Below is how `mimir-savant-bridge` compares to verified public repositories inspected during our audit:
+We do **not** claim to be the only long-context, propaganda, encyclopedia-diff, or etymology project. Below is how `lacuna-engine` compares to verified public repositories inspected during our audit:
 
-| Project | Repository | Focus & Approach | How `mimir-savant-bridge` Differs |
+| Project | Repository | Focus & Approach | How `lacuna-engine` Differs |
 |---|---|---|---|
 | **LC vs RAG** | `lixinze777/LC_VS_RAG` | Academic evaluation benchmark comparing Long Context vs RAG on QA benchmarks | Focuses on QA accuracy; does **not** build an operational prefix-cached extraction + zero-trust graph-commit pipeline |
 | **RefChecker** | `markrussinovich/refchecker` *(MIT)* | Verifies academic paper citations via CrossRef/Semantic Scholar/OpenAlex + web search | Open-web scholarly bibliography checker; ours performs **closed-corpus `DOC_ID` + verbatim quote grounding** at 3.5M–4M scale before graph DB writeback |

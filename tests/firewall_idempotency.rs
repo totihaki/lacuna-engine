@@ -1,6 +1,6 @@
 use chrono::{DateTime, Utc};
-use mimir_savant_bridge::firewall::CitationFirewall;
-use mimir_savant_bridge::models::{
+use lacuna_engine::firewall::CitationFirewall;
+use lacuna_engine::models::{
     ExtractedEntity, ExtractedFrame, ExtractedMention, ExtractedOmission, LockedDossier,
     Pass1EntityOutput, Pass2FramingOutput, Pass3OmissionOutput,
 };
@@ -238,7 +238,7 @@ async fn firewall_rejects_hallucinations_and_updates_edges_idempotently() {
     assert_eq!(report1.rejected_unverified_quotes, 1);
 
     // Ensure validated accepted_pass* mirrors Firewall acceptance and drops fabricated quotes/ghost IDs
-    let mem_validated = mimir_savant_bridge::firewall::validate_against_manifest(
+    let mem_validated = lacuna_engine::firewall::validate_against_manifest(
         &dossier,
         Pass1EntityOutput {
             entities: vec![ExtractedEntity {

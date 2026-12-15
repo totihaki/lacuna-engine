@@ -1,6 +1,6 @@
 # Showcase Engine 1: Propaganda & Structural Omission Analysis
 
-Built on the `mimir-savant-bridge` Core Engine (`SmartBatcher` + `SavantClient` + `CitationFirewall`).
+Built on the `lacuna-engine` Core Engine (`SmartBatcher` + `SavantClient` + `CitationFirewall`).
 
 ## Purpose
 Proves why 4M-token full-dossier reasoning beats fixed top-k vector RAG: instead of retrieving single similar chunks, the engine holds complete competing primary gazettes, diplomatic cables, and statutory decrees side-by-side to flag what secondary accounts **omitted** and how coordinated phrases propagate across time.

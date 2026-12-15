@@ -1,7 +1,7 @@
 [workspace]
 
 [package]
-name = "mimir-savant-bridge"
+name = "lacuna-engine"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"

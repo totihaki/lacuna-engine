@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone Reproducible Public-Domain Corpus Builder for `mimir-savant-bridge`.
+Standalone Reproducible Public-Domain Corpus Builder for `lacuna-engine`.
 
 Downloads verified public-domain texts from Archive.org / Project Gutenberg
 and packs them into a normalized JSONL dossier (`doc_id`, `source`, `published_at`,
@@ -44,7 +44,7 @@ def fetch_text(url: str, cache_dir: Path, slug: str) -> str:
     cached = cache_dir / f"{slug}.txt"
     if cached.exists() and cached.stat().st_size > 10_000:
         return cached.read_text(encoding="utf-8", errors="replace")
-    req = urllib.request.Request(url, headers={"User-Agent": "mimir-savant-bridge-corpus-builder/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "lacuna-engine-corpus-builder/1.0"})
     with urllib.request.urlopen(req, timeout=60) as resp:
         text = resp.read().decode("utf-8", errors="replace")
     cached.write_text(text, encoding="utf-8")

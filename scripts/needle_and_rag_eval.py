@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Step 2 Evaluation Suite for mimir-savant-bridge:
+Step 2 Evaluation Suite for lacuna-engine:
   Test A: 5-Needle Distant Contradiction Recall at ~1.5M-1.8M tokens on SubQ Savant 1.4.
   Test B: Real RAG (nomic-embed-text-v1.5 + SurrealDB cosine top-10) vs. Savant single-pass comparison,
           injected into viewer/demo_bundle.json under `rag_comparison`.
@@ -61,7 +61,7 @@ def call_savant(api_key: str, dossier: str, prompt: str, schema: dict, effort: s
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
         "x-session-id": cache_key,
-        "User-Agent": "mimir-savant-bridge-eval/0.1",
+        "User-Agent": "lacuna-engine-eval/0.1",
     }
     t0 = time.time()
     ttft_ms = None

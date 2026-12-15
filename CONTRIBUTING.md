@@ -1,6 +1,6 @@
-# Contributing to `mimir-savant-bridge`
+# Contributing to `lacuna-engine`
 
-Thank you for helping improve `mimir-savant-bridge`!
+Thank you for helping improve `lacuna-engine`!
 
 ## Development Loop (No API Keys Required)
 All unit tests, embedded SurrealDB (`mem://`) Citation Firewall tests, and `wiremock` SSE tests run completely offline:

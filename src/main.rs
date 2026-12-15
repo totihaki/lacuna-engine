@@ -1,10 +1,10 @@
 use chrono::Utc;
 use clap::{Parser, Subcommand};
-use mimir_savant_bridge::batcher::SmartBatcher;
-use mimir_savant_bridge::firewall::{CitationFirewall, validate_against_manifest};
-use mimir_savant_bridge::models::{DemoBundle, DocSummary, LockedDossier};
-use mimir_savant_bridge::savant::{PassTelemetry, SavantClient};
-use mimir_savant_bridge::showcases::{all_showcases, get_showcase, ShowcaseEngine};
+use lacuna_engine::batcher::SmartBatcher;
+use lacuna_engine::firewall::{CitationFirewall, validate_against_manifest};
+use lacuna_engine::models::{DemoBundle, DocSummary, LockedDossier};
+use lacuna_engine::savant::{PassTelemetry, SavantClient};
+use lacuna_engine::showcases::{all_showcases, get_showcase, ShowcaseEngine};
 use serde::Deserialize;
 use std::collections::{HashMap, HashSet};
 use std::fs::{self, File, OpenOptions};
@@ -17,7 +17,7 @@ use uuid::Uuid;
 
 #[derive(Parser)]
 #[command(
-    name = "mimir-savant-bridge",
+    name = "lacuna-engine",
     about = "Rust + SurrealDB 4.0 macro-synthesis engine for SubQ Savant 1.4 (4M context)"
 )]
 struct Cli {
@@ -318,7 +318,7 @@ async fn execute_corpus_pipeline(
             let pub_dt = chrono::DateTime::parse_from_rfc3339(&d.published_at)
                 .map(|dt| dt.with_timezone(&Utc))
                 .unwrap_or_else(|_| Utc::now());
-            let slug = mimir_savant_bridge::firewall::slugify(&d.doc_id);
+            let slug = lacuna_engine::firewall::slugify(&d.doc_id);
             seed_rows.push(serde_json::json!({
                 "slug": slug,
                 "doc_id": d.doc_id,
@@ -413,7 +413,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     tracing_subscriber::fmt()
         .with_env_filter(
             tracing_subscriber::EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("mimir_savant_bridge=info")),
+                .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("lacuna_engine=info")),
         )
         .init();
     let cli = Cli::parse();
@@ -581,7 +581,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             surreal_pass,
         } => {
             if list || engine.is_none() {
-                println!("Available Showcase Engines (built on mimir-savant-bridge Core Engine):");
+                println!("Available Showcase Engines (built on lacuna-engine Core Engine):");
                 for sc in all_showcases() {
                     println!(
                         "  - {:20} | {} [default input: {}, bundle: {}]",

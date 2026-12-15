@@ -1,6 +1,6 @@
 # Data Sources, Reproducibility & Licensing
 
-`mimir-savant-bridge` operates exclusively on **public-domain texts**, **open-access linguistic catalogs**, and **official public statutory/regulatory publications**.
+`lacuna-engine` operates exclusively on **public-domain texts**, **open-access linguistic catalogs**, and **official public statutory/regulatory publications**.
 
 ## Included Sample Corpora (Reproducible Offline)
 - `data/sample_corpus_50k.jsonl` — Compact historical chronology & maritime dispatch sample for quick local tests.
@@ -28,5 +28,5 @@ Create any UTF-8 JSONL file where each line matches:
 Then run a **$0 cost** preflight token & cost check before touching any paid API:
 
 ```bash
-./target/release/mimir-savant-bridge corpus-run --input my_corpus.jsonl --max-tokens 3850000 --dry-run-tokens
+./target/release/lacuna-engine corpus-run --input my_corpus.jsonl --max-tokens 3850000 --dry-run-tokens
 ```

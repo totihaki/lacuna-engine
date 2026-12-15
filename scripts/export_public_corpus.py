@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Export sanitized public-domain corpora from a local SurrealKV instance (read-only)
-into chronological JSONL files for mimir-savant-bridge benchmarking & evaluation.
+into chronological JSONL files for lacuna-engine benchmarking & evaluation.
 
 Outputs:
   1. $EXPORT_CORPUS_OUT (default: data/public_chronicles_full.jsonl)

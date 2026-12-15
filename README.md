@@ -1,10 +1,10 @@
-# `mimir-savant-bridge`
+# Lacuna (`lacuna-engine`)
 
-**A Rust whole-corpus forensic audit toolkit for detecting structural omissions, cross-document contradictions, and terminology drift across up to `4M` tokens in a single prefix-cached pass.**
+**A Rust whole-corpus forensic audit engine for detecting structural omissions (*lacunae*), cross-document contradictions, and terminology drift across up to `4M` tokens in a single prefix-cached pass.**
 
 > *Vector RAG retrieves what you already know to ask for. Holding an entire archive in one chronological window reveals what an account left out.*
 
-`mimir-savant-bridge` packs up to **3.98M tokens** of primary documents (statutory decrees, historical gazettes, regulatory filings, encyclopedia editions, or multilingual lexicons) into a deterministic chronological prefix, runs **three prefix-cached analytical passes** (`Entities` → `Framing` → `Omissions & Contradictions`) on `subq-savant-1.4`, and passes every output through a **zero-trust Rust `CitationFirewall`** (`DOC_ID` manifest enforcement + verbatim `primary_quote` verification) before optionally committing to SurrealDB.
+`lacuna-engine` packs up to **3.98M tokens** of primary documents (statutory decrees, historical gazettes, regulatory filings, encyclopedia editions, or multilingual lexicons) into a deterministic chronological prefix, runs **three prefix-cached analytical passes** (`Entities` → `Framing` → `Omissions & Contradictions`) on `subq-savant-1.4`, and passes every output through a **zero-trust Rust `CitationFirewall`** (`DOC_ID` manifest enforcement + verbatim `primary_quote` verification) before optionally committing to SurrealDB.
 
 ---
 
@@ -29,7 +29,7 @@ cargo test
 make demo        # opens http://127.0.0.1:8099
 
 # 3. Estimate exact tokens and projected USD cost before calling any paid API
-./target/release/mimir-savant-bridge showcase --engine edition-diff --dry-run-tokens
+./target/release/lacuna-engine showcase --engine edition-diff --dry-run-tokens
 ```
 
 ### Running on Your Own Corpus (Requires Only Rust + `SUBQ_API_KEY`)
@@ -42,8 +42,8 @@ make demo        # opens http://127.0.0.1:8099
 3. Run a `$0` preflight token/cost check, then execute:
    ```bash
    cargo build --release
-   ./target/release/mimir-savant-bridge corpus-run --input data/public_3_6m.jsonl --dry-run-tokens
-   ./target/release/mimir-savant-bridge corpus-run --input data/public_3_6m.jsonl --output-json viewer/custom_bundle.json
+   ./target/release/lacuna-engine corpus-run --input data/public_3_6m.jsonl --dry-run-tokens
+   ./target/release/lacuna-engine corpus-run --input data/public_3_6m.jsonl --output-json viewer/custom_bundle.json
    ```
 
 ---

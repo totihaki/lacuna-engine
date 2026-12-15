@@ -1,6 +1,6 @@
-use mimir_savant_bridge::models::{LockedDossier, Pass1EntityOutput};
-use mimir_savant_bridge::savant::{ReasoningEffort, SavantClient, SavantError};
-use mimir_savant_bridge::showcases::{all_showcases, get_showcase, ShowcaseEngine};
+use lacuna_engine::models::{LockedDossier, Pass1EntityOutput};
+use lacuna_engine::savant::{ReasoningEffort, SavantClient, SavantError};
+use lacuna_engine::showcases::{all_showcases, get_showcase, ShowcaseEngine};
 use serde_json::json;
 use std::collections::{HashMap, HashSet};
 use wiremock::matchers::{header, method, path};

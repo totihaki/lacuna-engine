@@ -1,4 +1,4 @@
--- SurrealDB 4.0 Unified Schema for mimir-savant-bridge
+-- SurrealDB 4.0 Unified Schema for lacuna-engine
 -- Vector (HNSW / DISKANN) + Graph with composite UNIQUE indexes for idempotent writeback
 
 -- 1. Core ingested document table (Fast Path target)
