@@ -3,36 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>lacuna-engine · 4M-Context Macro-Synthesis Viewer</title>
+<title>Lacuna · 4M-Context Forensic Audit Viewer</title>
 <style>
   :root {
-    --bg: #0b0e14;
-    --panel: #131823;
-    --panel-alt: #181f2e;
-    --border: #263044;
-    --text: #e6edf5;
-    --muted: #93a4bd;
-    --accent: #38bdf8;
-    --green: #34d399;
-    --amber: #fbbf24;
-    --red: #f87171;
-    --purple: #a78bfa;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --bg: #13100d;
+    --panel: #1c1713;
+    --panel-alt: #241e18;
+    --inset: #15110d;
+    --border: #382e24;
+    --border-gold: rgba(226, 176, 98, 0.42);
+    --text: #f5efe6;
+    --sand: #c6b9a6;
+    --muted: #938676;
+    --accent: #e2b062;
+    --green: #6bb087;
+    --amber: #d98a3c;
+    --red: #cf6344;
+    --serif: Georgia, "Times New Roman", serif;
     --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--bg);
+    background:
+      radial-gradient(ellipse at 14% 8%, rgba(226, 176, 98, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 88% 92%, rgba(107, 176, 135, 0.06) 0%, transparent 50%),
+      var(--bg);
     color: var(--text);
     font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.55;
   }
   header {
-    padding: 24px 32px;
+    padding: 22px 32px;
     border-bottom: 1px solid var(--border);
-    background: linear-gradient(180deg, #101622 0%, #0b0e14 100%);
+    background: linear-gradient(180deg, #1b1611 0%, #13100d 100%);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -41,38 +47,66 @@
   }
   .brand h1 {
     margin: 0;
-    font-size: 24px;
+    font-family: var(--serif);
+    font-size: 26px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
   .brand h1 span { color: var(--accent); }
+  .brand h1 small {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 6px;
+  }
   .brand p {
     margin: 4px 0 0;
-    color: var(--muted);
-    font-size: 15px;
+    color: var(--sand);
+    font-size: 14px;
   }
   .controls {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     align-items: center;
-  }
-  .btn.active {
-    background: rgba(56, 189, 248, 0.16);
-    border-color: var(--accent);
-    color: var(--accent);
   }
   .btn {
     background: var(--panel-alt);
-    color: var(--text);
+    color: var(--sand);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 8px 14px;
-    font-size: 14px;
+    padding: 7px 13px;
+    font-size: 13px;
     cursor: pointer;
     font-weight: 600;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
   }
-  .btn:hover { border-color: var(--accent); }
+  .btn:hover { border-color: var(--accent); color: var(--text); }
+  .btn.active {
+    background: rgba(226, 176, 98, 0.14);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .btn.fw-toggle {
+    margin-top: 10px;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(207, 99, 68, 0.10);
+    border-color: rgba(207, 99, 68, 0.42);
+    color: #f3b5a4;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-family: var(--mono);
+  }
+  .btn.fw-toggle:hover {
+    background: rgba(207, 99, 68, 0.18);
+    border-color: var(--red);
+    color: var(--text);
+  }
   input[type="file"] { display: none; }
 
   main {
@@ -81,22 +115,23 @@
     padding: 24px 32px 64px;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 24px;
   }
 
   .hero-bar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 14px;
   }
   .kpi {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 13px;
     padding: 16px 18px;
   }
   .kpi .label {
-    font-size: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--muted);
@@ -104,14 +139,14 @@
   }
   .kpi .value {
     margin-top: 6px;
-    font-size: 26px;
+    font-size: 21px;
     font-weight: 700;
     font-family: var(--mono);
   }
   .kpi .sub {
     margin-top: 4px;
-    font-size: 13px;
-    color: var(--muted);
+    font-size: 12.5px;
+    color: var(--sand);
   }
   .c-accent { color: var(--accent); }
   .c-green { color: var(--green); }
@@ -128,7 +163,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: 12px;
     margin-bottom: 16px;
     border-bottom: 1px solid var(--border);
@@ -136,12 +171,14 @@
   }
   .section-head h2 {
     margin: 0;
+    font-family: var(--serif);
     font-size: 20px;
     font-weight: 700;
+    color: var(--text);
   }
   .section-head .meta {
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--muted);
   }
 
@@ -159,34 +196,190 @@
   .pass-card .title {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     font-weight: 700;
     margin-bottom: 8px;
   }
+
   .badge {
     display: inline-block;
-    padding: 2px 8px;
+    padding: 2px 9px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-family: var(--mono);
-    font-weight: 600;
-    background: rgba(56, 189, 248, 0.14);
+    font-weight: 700;
+    background: rgba(226, 176, 98, 0.14);
     color: var(--accent);
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    border: 1px solid var(--border-gold);
+    white-space: nowrap;
   }
   .badge.green {
-    background: rgba(52, 211, 153, 0.14);
+    background: rgba(107, 176, 135, 0.16);
     color: var(--green);
-    border-color: rgba(52, 211, 153, 0.35);
+    border-color: rgba(107, 176, 135, 0.42);
   }
   .badge.amber {
-    background: rgba(251, 191, 36, 0.14);
+    background: rgba(217, 138, 60, 0.16);
     color: var(--amber);
-    border-color: rgba(251, 191, 36, 0.35);
+    border-color: rgba(217, 138, 60, 0.42);
   }
-  .badge.purple {
-    background: rgba(167, 139, 250, 0.14);
-    color: var(--purple);
-    border-color: rgba(167, 139, 250, 0.35);
+  .badge.red {
+    background: rgba(207, 99, 68, 0.16);
+    color: var(--red);
+    border-color: rgba(207, 99, 68, 0.45);
+  }
+
+  /* Firewall Audit Drawer */
+  .fw-drawer {
+    display: none;
+    border: 1px solid rgba(207, 99, 68, 0.45);
+    background: linear-gradient(180deg, rgba(207, 99, 68, 0.08) 0%, var(--panel) 100%);
+  }
+  .fw-drawer.open { display: block; }
+  .audit-log-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 12px;
+  }
+  .audit-card {
+    background: var(--inset);
+    border: 1px solid rgba(207, 99, 68, 0.35);
+    border-left: 3px solid var(--red);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .audit-quote {
+    margin-top: 8px;
+    padding: 8px 11px;
+    border-radius: 7px;
+    background: rgba(207, 99, 68, 0.09);
+    border: 1px solid rgba(207, 99, 68, 0.25);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: #f4c4b8;
+  }
+
+  /* Forensic Omission Cards + 4M Span Ruler */
+  .omissions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .om-card {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .om-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .om-pair {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+  }
+  .om-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .om-fact {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 6px 0 10px;
+    line-height: 1.4;
+  }
+
+  /* 4M Token-Span Ruler */
+  .ruler-box {
+    background: var(--inset);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 14px 18px;
+    margin-bottom: 10px;
+  }
+  .ruler-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .ruler-track {
+    position: relative;
+    height: 10px;
+    background: #28211a;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .ruler-span {
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    background: linear-gradient(90deg, rgba(207, 99, 68, 0.72), rgba(226, 176, 98, 0.85), rgba(107, 176, 135, 0.78));
+    border-radius: 999px;
+  }
+  .ruler-tick {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    border-left: 1px dashed rgba(226, 176, 98, 0.55);
+    pointer-events: none;
+  }
+  .ruler-tick span {
+    position: absolute;
+    top: 13px;
+    left: 3px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .ruler-dot {
+    position: absolute;
+    top: 50%;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--inset);
+  }
+  .ruler-dot.outlet { background: var(--red); }
+  .ruler-dot.primary { background: var(--green); }
+
+  /* In-Context Quote Block */
+  .quote-context {
+    background: var(--inset);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+    white-space: pre-wrap;
+  }
+  mark.quote-hl {
+    background: rgba(107, 176, 135, 0.18);
+    color: #e6f5ec;
+    border-bottom: 1px solid rgba(107, 176, 135, 0.6);
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-family: var(--serif);
+    font-size: 14.5px;
   }
 
   .split {
@@ -207,13 +400,13 @@
   .compare-box.win { border-left: 4px solid var(--green); }
   .compare-box h3 { margin: 0 0 8px; font-size: 17px; }
   .quote {
-    background: #0d121b;
+    background: var(--inset);
     border-left: 3px solid var(--accent);
     padding: 10px 14px;
     margin: 10px 0;
     font-family: var(--mono);
     font-size: 13px;
-    color: #d6e2f0;
+    color: var(--sand);
     white-space: pre-wrap;
   }
 
@@ -235,40 +428,25 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  .frame-label { font-size: 18px; font-weight: 700; color: var(--text); }
+  .frame-label { font-size: 17px; font-weight: 700; color: var(--text); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .chip {
     font-family: var(--mono);
     font-size: 12px;
     padding: 3px 8px;
     border-radius: 6px;
-    background: #0d121b;
+    background: var(--inset);
     border: 1px solid var(--border);
-    color: var(--muted);
+    color: var(--sand);
   }
-  .chip.doc { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); }
+  .chip.doc { color: var(--accent); border-color: var(--border-gold); }
+  .chip.primary { color: var(--green); border-color: rgba(107, 176, 135, 0.45); }
+  .chip.outlet { color: #f29d85; border-color: rgba(207, 99, 68, 0.45); }
 
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
-  }
-  th, td {
-    text-align: left;
-    padding: 12px 10px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-  }
-  th {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-  }
   .search-input {
     width: 300px;
     max-width: 100%;
-    background: #0d121b;
+    background: var(--inset);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 8px 12px;
@@ -288,7 +466,7 @@
   }
   .bar-bg {
     height: 6px;
-    background: #0d121b;
+    background: var(--inset);
     border-radius: 999px;
     overflow: hidden;
     margin-top: 8px;
@@ -306,24 +484,23 @@
 <body>
 <header>
   <div class="brand">
-    <h1><span>lacuna-engine</span> · 4M-Context Forensic Viewer</h1>
-    <p>RAG retrieves what you already know to ask for. SubQ Savant 1.4 (4M context) reveals what was left out.</p>
+    <h1><span>Lacuna</span> <small>(lacuna-engine) · 4M Forensic Viewer</small></h1>
+    <p>Search retrieves what you already know to ask for. Holding an archive in one chronological window reveals what was left out.</p>
   </div>
   <div class="controls">
-    <button class="btn" id="tabProp4m" type="button">3.42M Corpus Audit</button>
-    <button class="btn active" id="tabDiff4m" type="button">3.48M Edition Diff</button>
+    <button class="btn active" id="tabSec4m" type="button">SVB SEC Audit (2.75M)</button>
+    <button class="btn" id="tabDiff4m" type="button">3.48M Edition Diff</button>
+    <button class="btn" id="tabPress4m" type="button">3.42M Press vs Primary</button>
     <button class="btn" id="tabEty4m" type="button">3.74M Polyglot Etymology</button>
     <button class="btn" id="tabHist" type="button">2.35M Archive (+RAG)</button>
     <button class="btn" id="tabLive" type="button">Live Dec 2026</button>
-    <button class="btn" id="tabDiff" type="button">Edition Diff (328K)</button>
-    <button class="btn" id="tabEty" type="button">Polyglot (967K)</button>
     <label class="btn" for="fileInput">Load JSON...</label>
     <input type="file" id="fileInput" accept=".json" />
   </div>
 </header>
 
 <main id="app">
-  <div class="empty-banner">Loading <code>demo_bundle.json</code>... (or drop/select a bundle JSON file above)</div>
+  <div class="empty-banner">Loading <code>sec_disclosure_3_6m_bundle.json</code>... (or drop/select a bundle JSON file above)</div>
 </main>
 
 <script>
@@ -340,6 +517,12 @@ function fmtNum(n) {
   return Number(n || 0).toLocaleString("en-US");
 }
 
+function fmtTokShort(n) {
+  if (n >= 1000000) return `${(n / 1000000).toFixed(2)}M`;
+  if (n >= 1000) return `${Math.round(n / 1000)}K`;
+  return `${n}`;
+}
+
 function render(data) {
   const telem = data.telemetry || [];
   const p1 = telem[0] || {};
@@ -347,28 +530,56 @@ function render(data) {
   const p3 = telem[2] || {};
   const fw = data.firewall_report || {};
   const totalRejections = (fw.rejected_mentions || 0) + (fw.rejected_frame_edges || 0) + (fw.rejected_omissions || 0);
-  const p2Hit = p2.prompt_tokens ? ((p2.cached_tokens / p2.prompt_tokens) * 100).toFixed(1) : "0.0";
-  const p3Hit = p3.prompt_tokens ? ((p3.cached_tokens / p3.prompt_tokens) * 100).toFixed(1) : "0.0";
+  const auditLog = fw.rejected_audit_log || [];
+  const p2Hit = p2.prompt_tokens ? ((p2.cached_tokens / p2.prompt_tokens) * 100).toFixed(2) : "0.00";
+  const p3Hit = p3.prompt_tokens ? ((p3.cached_tokens / p3.prompt_tokens) * 100).toFixed(2) : "0.00";
+
+  const p1Prompt = p1.prompt_tokens || data.approx_tokens || 1;
+  const p1Ttft = p1.ttft_ms || p1.elapsed_ms || 0;
+  const p3Ttft = p3.ttft_ms || p3.elapsed_ms || 0;
+  const speedup = (p1Ttft && p3Ttft) ? (p1Ttft / p3Ttft).toFixed(1) : null;
+
+  // $0.10/M uncached input, $0.01/M cached input
+  const estUsd = telem.reduce((sum, t) => {
+    const pt = t.prompt_tokens || 0;
+    const ct = t.cached_tokens || 0;
+    const uncached = Math.max(0, pt - ct);
+    return sum + (uncached / 1e6) * 0.10 + (ct / 1e6) * 0.01;
+  }, 0);
 
   const docOffsets = new Map();
+  const docMeta = new Map();
   let cumApprox = 0;
   for (const ds of (data.doc_sources || [])) {
     docOffsets.set(ds.doc_id, cumApprox);
+    docMeta.set(ds.doc_id, ds);
     cumApprox += Number(ds.approx_tokens || 0);
   }
-  const tokenScale = (p1.prompt_tokens && cumApprox) ? (p1.prompt_tokens / cumApprox) : 1.0;
-  function spanLabel(idA, idB) {
-    if (!docOffsets.has(idA) || !docOffsets.has(idB)) return "";
-    const tokSpan = Math.round(Math.abs(docOffsets.get(idA) - docOffsets.get(idB)) * tokenScale);
-    if (tokSpan >= 1000000) return `${(tokSpan / 1000000).toFixed(2)}M tok apart (>1M window)`;
-    if (tokSpan >= 1000) return `${Math.round(tokSpan / 1000)}K tok apart`;
-    return `${tokSpan} tok apart`;
+  const tokenScale = (p1Prompt && cumApprox) ? (p1Prompt / cumApprox) : 1.0;
+  const rulerCeiling = Math.max(4000000, p1Prompt);
+
+  function docPos(id) {
+    if (!docOffsets.has(id)) return null;
+    return Math.round(docOffsets.get(id) * tokenScale);
   }
 
   const frames = [...(data.pass2?.frames || [])].sort((a, b) => (a.first_seen_at || "").localeCompare(b.first_seen_at || ""));
   const omissions = data.pass3?.omissions || [];
   const entities = data.pass1?.entities || [];
   const mentions = data.pass1?.mentions || [];
+
+  const allSpans = [];
+  for (const o of omissions) {
+    const a = docPos(o.outlet_doc_id);
+    const b = docPos(o.primary_source_doc_id);
+    if (a !== null && b !== null) allSpans.push(Math.abs(a - b));
+  }
+  for (const f of frames) {
+    const ps = (f.propagating_doc_ids || []).map(docPos).filter(v => v !== null);
+    if (ps.length >= 2) allSpans.push(Math.max(...ps) - Math.min(...ps));
+  }
+  const pct128 = allSpans.length ? ((allSpans.filter(s => s > 128000).length / allSpans.length) * 100).toFixed(1) : "0.0";
+  const pct1M = allSpans.length ? ((allSpans.filter(s => s > 1000000).length / allSpans.length) * 100).toFixed(1) : "0.0";
 
   const mentionStats = new Map();
   for (const m of mentions) {
@@ -379,28 +590,135 @@ function render(data) {
   }
 
   const rag = data.rag_comparison;
+  const tick128Pct = ((128000 / rulerCeiling) * 100).toFixed(2);
+  const tick1MPct = ((1000000 / rulerCeiling) * 100).toFixed(2);
 
   app.innerHTML = `
     <section class="hero-bar">
       <div class="kpi">
         <div class="label">Single-Pass Context</div>
-        <div class="value c-accent">${fmtNum(p1.prompt_tokens || data.approx_tokens)} tok</div>
-        <div class="sub">${fmtNum(data.doc_count)} docs · 1 pass · No chunked RAG</div>
+        <div class="value c-accent">${fmtNum(p1Prompt)} tok</div>
+        <div class="sub">${fmtNum(data.doc_count)} docs · 1 locked prefix · no chunked RAG</div>
       </div>
       <div class="kpi">
-        <div class="label">Prefix Cache Hit (Pass 2 / 3)</div>
+        <div class="label">Prefix Cache &amp; Speedup</div>
         <div class="value c-green">${p2Hit}% / ${p3Hit}%</div>
-        <div class="sub">${fmtNum(p2.cached_tokens || 0)} cached tokens ($0.01/M)</div>
+        <div class="sub">${speedup ? `${speedup}× faster TTFT (${(p1Ttft/1000).toFixed(1)}s → ${(p3Ttft/1000).toFixed(1)}s)` : `${fmtNum(p2.cached_tokens || 0)} cached`} · ~$${estUsd.toFixed(2)} est.</div>
       </div>
       <div class="kpi">
-        <div class="label">Synthesized Graph Signals</div>
-        <div class="value">${fmtNum(fw.accepted_entities)} / ${fmtNum(fw.accepted_frames)} / ${fmtNum(fw.accepted_omissions)}</div>
-        <div class="sub">Entities · Frames · Omissions committed</div>
+        <div class="label">Verified Omissions &amp; Span</div>
+        <div class="value">${omissions.length} verified</div>
+        <div class="sub">${pct128}% &gt;128K · ${pct1M}% &gt;1M · ${fmtNum(fw.accepted_entities)} entities</div>
       </div>
       <div class="kpi">
-        <div class="label">Citation Firewall Rejections</div>
-        <div class="value ${totalRejections === 0 ? "c-green" : "c-amber"}">${totalRejections}</div>
-        <div class="sub">Zero hallucinated IDs or unverified quotes committed</div>
+        <div class="label">CitationFirewall Gate</div>
+        <div class="value ${totalRejections === 0 ? "c-green" : "c-amber"}">${fw.verified_exact ?? omissions.length} exact · ${totalRejections} blocked</div>
+        <div class="sub">${fw.verified_normalized ? `${fw.verified_normalized} normalized · ` : ""}Zero unverified quotes committed</div>
+        <button class="btn fw-toggle" id="fwDrawerBtn" type="button">
+          <span>Inspect Firewall Audit Log (${auditLog.length || totalRejections})</span>
+          <span id="fwDrawerChevron">▼</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section fw-drawer" id="firewallDrawer">
+      <div class="section-head">
+        <h2>CitationFirewall Audit Log (Rejected Claims &amp; Paraphrases)</h2>
+        <div class="meta">candidates: ${fw.omission_candidates_total ?? omissions.length} · exact: ${fw.verified_exact ?? omissions.length} · normalized: ${fw.verified_normalized ?? 0} · rejected: ${totalRejections}</div>
+      </div>
+      ${auditLog.length ? `
+        <div class="audit-log-grid">
+          ${auditLog.map(item => `
+            <div class="audit-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                <span class="badge red">${esc(item.kind)}</span>
+                <span class="mono" style="font-size:12px;color:var(--sand);">${esc(item.doc_id)}${item.secondary_doc_id ? ` ← ${esc(item.secondary_doc_id)}` : ""}</span>
+              </div>
+              <div style="font-size:14px;font-weight:600;color:var(--text);">${esc(item.claim)}</div>
+              ${item.quote ? `<div class="audit-quote">${esc(item.quote)}</div>` : ""}
+              <div style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:8px;">Reason: ${esc(item.reason)}</div>
+            </div>
+          `).join("")}
+        </div>
+      ` : `
+        <div style="color:var(--sand);font-size:14px;">
+          ${totalRejections === 0
+            ? "All candidate claims, DOC_IDs, and quotes in this run passed deterministic CitationFirewall verification (0 rejections)."
+            : `Legacy bundle summary: ${fw.rejected_omissions || 0} omission(s), ${fw.rejected_unverified_quotes || 0} unverified quote(s), ${fw.rejected_mentions || 0} mention(s) blocked before output. Re-run with lacuna-engine v0.1+ to inspect individual rejected items.`}
+        </div>
+      `}
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Verified Structural Omissions &amp; 4M Token-Span Visualizer</h2>
+        <div class="meta">${omissions.length} verified claims · dashed lines mark 128K and 1M context ceilings</div>
+      </div>
+      <div class="omissions-list">
+        ${omissions.map(o => {
+          const posA = docPos(o.outlet_doc_id);
+          const posB = docPos(o.primary_source_doc_id);
+          const metaA = docMeta.get(o.outlet_doc_id);
+          const metaB = docMeta.get(o.primary_source_doc_id);
+          const hasPos = posA !== null && posB !== null;
+          const spanTok = hasPos ? Math.abs(posA - posB) : 0;
+          const leftPct = hasPos ? ((Math.min(posA, posB) / rulerCeiling) * 100).toFixed(2) : "0";
+          const widthPct = hasPos ? Math.max(1.2, ((spanTok / rulerCeiling) * 100)).toFixed(2) : "0";
+          const posAPct = hasPos ? ((posA / rulerCeiling) * 100).toFixed(2) : "0";
+          const posBPct = hasPos ? ((posB / rulerCeiling) * 100).toFixed(2) : "0";
+
+          const tier = o.verification_tier;
+          const tierBadge = tier === "exact"
+            ? `<span class="badge green">EXACT MATCH</span>`
+            : tier === "normalized_exact"
+              ? `<span class="badge">NORMALIZED EXACT</span>`
+              : `<span class="badge green">VERIFIED</span>`;
+
+          const spanBadge = hasPos
+            ? `<span class="badge ${spanTok >= 1000000 ? "amber" : ""}">${fmtTokShort(spanTok)} tok apart${spanTok >= 1000000 ? " · >1M window" : spanTok >= 128000 ? " · >128K" : ""}</span>`
+            : "";
+
+          const cleanCtx = s => String(s || "").replace(/\s*\n+\s*/g, " ").trim();
+          const ctxBefore = cleanCtx(o.context_before);
+          const ctxAfter = cleanCtx(o.context_after);
+          const quoteHtml = (ctxBefore || ctxAfter)
+            ? `${ctxBefore ? `…${esc(ctxBefore)} ` : ""}<mark class="quote-hl">${esc(o.primary_quote)}</mark>${ctxAfter ? ` ${esc(ctxAfter)}…` : ""}`
+            : `<mark class="quote-hl">${esc(o.primary_quote)}</mark>`;
+
+          return `
+            <article class="om-card">
+              <div class="om-head">
+                <div class="om-pair">
+                  <span class="chip outlet">Outlet: <b>${esc(o.outlet_doc_id)}</b>${metaA ? ` (${esc(metaA.source)})` : ""}</span>
+                  <span class="c-accent">vs.</span>
+                  <span class="chip primary">Primary: <b>${esc(o.primary_source_doc_id)}</b>${metaB ? ` (${esc(metaB.source)})` : ""}</span>
+                </div>
+                <div class="om-badges">
+                  ${spanBadge}
+                  ${tierBadge}
+                </div>
+              </div>
+              <div class="om-fact">${esc(o.omitted_fact)}</div>
+              ${hasPos ? `
+                <div class="ruler-box">
+                  <div class="ruler-meta">
+                    <span>0 tok</span>
+                    <span>Outlet @ ${fmtTokShort(posA)} &nbsp;·&nbsp; Primary @ ${fmtTokShort(posB)}</span>
+                    <span>${fmtTokShort(rulerCeiling)} window</span>
+                  </div>
+                  <div class="ruler-track">
+                    <div class="ruler-tick" style="left:${tick128Pct}%"><span>128K</span></div>
+                    <div class="ruler-tick" style="left:${tick1MPct}%"><span>1M</span></div>
+                    <div class="ruler-span" style="left:${leftPct}%;width:${widthPct}%"></div>
+                    <div class="ruler-dot outlet" style="left:${posAPct}%" title="Outlet: ${esc(o.outlet_doc_id)}"></div>
+                    <div class="ruler-dot primary" style="left:${posBPct}%" title="Primary: ${esc(o.primary_source_doc_id)}"></div>
+                  </div>
+                </div>
+              ` : ""}
+              <div class="quote-context">${quoteHtml}</div>
+            </article>
+          `;
+        }).join("")}
       </div>
     </section>
 
@@ -411,14 +729,14 @@ function render(data) {
       </div>
       <div class="telemetry-grid">
         ${telem.map(t => {
-          const hit = t.prompt_tokens ? ((t.cached_tokens / t.prompt_tokens) * 100).toFixed(1) : "0.0";
+          const hit = t.prompt_tokens ? ((t.cached_tokens / t.prompt_tokens) * 100).toFixed(2) : "0.00";
           return `
             <div class="pass-card">
               <div class="title">
                 <span>${esc(t.pass_name)}</span>
                 <span class="badge ${t.cached_tokens > 0 ? "green" : ""}">${t.cached_tokens > 0 ? hit + "% cached" : "Cold load"}</span>
               </div>
-              <div style="font-family:var(--mono);font-size:13px;color:var(--muted)">
+              <div style="font-family:var(--mono);font-size:12.5px;color:var(--sand)">
                 Prompt: <b>${fmtNum(t.prompt_tokens)}</b> · Cached: <b>${fmtNum(t.cached_tokens)}</b><br/>
                 Output: <b>${fmtNum(t.completion_tokens)}</b> (Reasoning: <b>${fmtNum(t.reasoning_tokens)}</b>)<br/>
                 TTFT: <b>${((t.ttft_ms || t.elapsed_ms) / 1000).toFixed(2)}s</b> · Total: <b>${(t.elapsed_ms / 1000).toFixed(2)}s</b>
@@ -448,8 +766,8 @@ function render(data) {
           <h3>SubQ Savant 1.4 Single-Pass — <span class="c-green">CAUGHT IN ONE PASS</span></h3>
           ${rag.savant_single_pass_catch.type === "structural_omission" ? `
             <div class="chips" style="margin-bottom:8px;">
-              <span class="chip doc">Outlet: ${esc(rag.savant_single_pass_catch.outlet_doc_id)}</span>
-              <span class="chip doc">Primary: ${esc(rag.savant_single_pass_catch.primary_source_doc_id)}</span>
+              <span class="chip outlet">Outlet: ${esc(rag.savant_single_pass_catch.outlet_doc_id)}</span>
+              <span class="chip primary">Primary: ${esc(rag.savant_single_pass_catch.primary_source_doc_id)}</span>
             </div>
             <div><b>Omitted Fact:</b> ${esc(rag.savant_single_pass_catch.finding)}</div>
             <div class="quote">${esc(rag.savant_single_pass_catch.primary_quote)}</div>
@@ -463,7 +781,7 @@ function render(data) {
 
     <section class="section">
       <div class="section-head">
-        <h2>Synchronized Framing & Lexicon Propagation Timeline</h2>
+        <h2>Disclosure &amp; Framing Drift Timeline</h2>
         <div class="meta">${frames.length} detected frames sorted by earliest appearance</div>
       </div>
       <div class="timeline">
@@ -471,7 +789,7 @@ function render(data) {
           <div class="frame-card">
             <div class="frame-top">
               <div class="frame-label">${esc(f.label)}</div>
-              <span class="badge purple">first_seen_at: ${esc(f.first_seen_at)}</span>
+              <span class="badge">first_seen_at: ${esc(f.first_seen_at)}</span>
             </div>
             <div class="chips">
               ${(f.signature_terms || []).map(t => `<span class="chip">term: ${esc(t)}</span>`).join("")}
@@ -484,42 +802,20 @@ function render(data) {
 
     <section class="section">
       <div class="section-head">
-        <h2>Structural Omission & Contradiction Matrix</h2>
-        <div class="meta">${omissions.length} verified cross-document omissions</div>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th style="width:18%">Outlet / Account</th>
-            <th style="width:18%">Primary Source</th>
-            <th style="width:30%">Omitted / Contradicted Fact</th>
-            <th style="width:34%">Verbatim Primary Quote</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${omissions.map(o => {
-            const sp = spanLabel(o.outlet_doc_id, o.primary_source_doc_id);
-            return `
-            <tr>
-              <td><span class="chip doc">${esc(o.outlet_doc_id)}</span>${sp ? `<div style="margin-top:6px;"><span class="badge ${sp.includes('>1M') ? 'purple' : ''}">${esc(sp)}</span></div>` : ""}</td>
-              <td><span class="chip doc">${esc(o.primary_source_doc_id)}</span></td>
-              <td>${esc(o.omitted_fact)}</td>
-              <td><div class="quote" style="margin:0;">${esc(o.primary_quote)}</div></td>
-            </tr>
-          `;
-          }).join("")}
-        </tbody>
-      </table>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <h2>Canonical Entity & Alias Graph</h2>
+        <h2>Canonical Entity &amp; Alias Graph</h2>
         <input id="entityFilter" class="search-input" placeholder="Filter entities or aliases..." />
       </div>
       <div class="entity-grid" id="entityGrid"></div>
     </section>
   `;
+
+  const fwBtn = document.getElementById("fwDrawerBtn");
+  const fwDrawer = document.getElementById("firewallDrawer");
+  const fwChev = document.getElementById("fwDrawerChevron");
+  fwBtn.addEventListener("click", () => {
+    const isOpen = fwDrawer.classList.toggle("open");
+    fwChev.textContent = isOpen ? "▲" : "▼";
+  });
 
   const grid = document.getElementById("entityGrid");
   const filterInput = document.getElementById("entityFilter");
@@ -566,14 +862,13 @@ fileInput.addEventListener("change", e => {
   reader.readAsText(file);
 });
 
-const tabProp4m = document.getElementById("tabProp4m");
+const tabSec4m = document.getElementById("tabSec4m");
 const tabDiff4m = document.getElementById("tabDiff4m");
+const tabPress4m = document.getElementById("tabPress4m");
 const tabEty4m = document.getElementById("tabEty4m");
-const tabLive = document.getElementById("tabLive");
 const tabHist = document.getElementById("tabHist");
-const tabDiff = document.getElementById("tabDiff");
-const tabEty = document.getElementById("tabEty");
-const allTabs = [tabProp4m, tabDiff4m, tabEty4m, tabHist, tabLive, tabDiff, tabEty];
+const tabLive = document.getElementById("tabLive");
+const allTabs = [tabSec4m, tabDiff4m, tabPress4m, tabEty4m, tabHist, tabLive];
 
 function loadBundle(url, activeBtn) {
   allTabs.forEach(b => b.classList.remove("active"));
@@ -582,19 +877,18 @@ function loadBundle(url, activeBtn) {
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(render)
     .catch(() => {
-      app.innerHTML = `<div class="empty-banner">Could not auto-fetch <code>${esc(url)}</code> (if opened via <code>file://</code>, click <b>Load JSON...</b> above or run <code>python3 -m http.server 8099</code> in <code>viewer/</code>).</div>`;
+      app.innerHTML = `<div class="empty-banner">Could not auto-fetch <code>${esc(url)}</code> (if opened via <code>file://</code>, click <b>Load JSON...</b> above or run <code>python3 -m http.server 8099 --directory viewer</code>).</div>`;
     });
 }
 
-tabProp4m.addEventListener("click", () => loadBundle("./propaganda_3_8m_bundle.json", tabProp4m));
+tabSec4m.addEventListener("click", () => loadBundle("./sec_disclosure_3_6m_bundle.json", tabSec4m));
 tabDiff4m.addEventListener("click", () => loadBundle("./edition_diff_3_7m_bundle.json", tabDiff4m));
+tabPress4m.addEventListener("click", () => loadBundle("./propaganda_3_8m_bundle.json", tabPress4m));
 tabEty4m.addEventListener("click", () => loadBundle("./polyglot_3_6m_bundle.json", tabEty4m));
-tabLive.addEventListener("click", () => loadBundle("./live_dec2026_bundle.json", tabLive));
 tabHist.addEventListener("click", () => loadBundle("./demo_bundle.json", tabHist));
-tabDiff.addEventListener("click", () => loadBundle("./edition_diff_1771_2026_bundle.json", tabDiff));
-tabEty.addEventListener("click", () => loadBundle("./polyglot_etymology_bundle.json", tabEty));
+tabLive.addEventListener("click", () => loadBundle("./live_dec2026_bundle.json", tabLive));
 
-loadBundle("./edition_diff_3_7m_bundle.json", tabDiff4m);
+loadBundle("./sec_disclosure_3_6m_bundle.json", tabSec4m);
 </script>
 </body>
 </html>
