@@ -268,7 +268,7 @@ async fn execute_corpus_pipeline(
         doc_bodies,
     };
 
-    let savant = SavantClient::new(api_key)?.with_max_tokens(32_768);
+    let savant = SavantClient::new(api_key)?.with_max_tokens(49_152);
     let bundle = savant
         .run_three_pass_with_prompts(&dossier, &cfg.prompts.0, &cfg.prompts.1, &cfg.prompts.2)
         .await?;

@@ -120,9 +120,9 @@ Identify 20 to 30 key philologists, linguists, Sanskrit/Dravidian scholars, clas
 Extract 6 to 10 systematic cognate shifts, sound-law correspondences, or cross-family semantic fields uniting Indo-European (Sanskrit/Greek/Latin/Germanic), \
 Sino-Tibetan/CJK (Unihan), Dravidian, Uralic, Turkic, and Afro-Asiatic witnesses with exact `propagating_doc_ids`. Reason briefly and emit compact JSON.",
             pass3_prompt: "TASK: PASS 3 — PHILOLOGICAL OMISSIONS & CROSS-FAMILY COLLISIONS.\n\
-Flag 12 to 18 concrete empirical gaps or collisions comparing 19th-century classical treatises against modern \
+Flag 8 to 12 concrete empirical gaps or collisions comparing 19th-century classical treatises against modern \
 cross-family CLDF/Concepticon/NorthEuraLex/ASJP/Glottolog/Unihan evidence. `primary_source_doc_id` MUST be the exact document from which `primary_quote` is copied character-for-character (12 to 35 continuous words, NO ellipses `...`, NO paraphrasing, NO silent spelling corrections), \
-and `outlet_doc_id` MUST be a distinct contrasting document separated by >128K tokens where possible. Reason briefly and emit compact JSON.",
+and `outlet_doc_id` MUST be a distinct contrasting document separated by >128K tokens where possible. Keep hidden reasoning brief and emit compact JSON directly.",
         },
     }
 }

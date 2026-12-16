@@ -1,5 +1,5 @@
 {
-  "batch_id": "batch_01a272a2eb5972139d7012b984258a67",
+  "batch_id": "batch_01a27d497fc17394872b75c2fe8c1471",
   "doc_count": 377,
   "approx_tokens": 3661693,
   "doc_sources": [
@@ -8,3145 +8,3218 @@
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 181
+      "approx_tokens": 230
     },
     {
       "doc_id": "ED_0002",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 218
+      "approx_tokens": 277
     },
     {
       "doc_id": "ED_0003",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 128
+      "approx_tokens": 163
     },
     {
       "doc_id": "ED_0004",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 629
+      "approx_tokens": 799
     },
     {
       "doc_id": "ED_0005",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 712
+      "approx_tokens": 905
     },
     {
       "doc_id": "ED_0006",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 786
+      "approx_tokens": 999
     },
     {
       "doc_id": "ED_0007",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 876
+      "approx_tokens": 1112
     },
     {
       "doc_id": "ED_0008",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 690
+      "approx_tokens": 877
     },
     {
       "doc_id": "ED_0009",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 710
+      "approx_tokens": 902
     },
     {
       "doc_id": "ED_0010",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 727
+      "approx_tokens": 923
     },
     {
       "doc_id": "ED_0011",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 727
+      "approx_tokens": 923
     },
     {
       "doc_id": "ED_0012",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 694
+      "approx_tokens": 882
     },
     {
       "doc_id": "ED_0013",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 673
+      "approx_tokens": 855
     },
     {
       "doc_id": "ED_0014",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 656
+      "approx_tokens": 834
     },
     {
       "doc_id": "ED_0015",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 494
+      "approx_tokens": 628
     },
     {
       "doc_id": "ED_0016",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1221
+      "approx_tokens": 1551
     },
     {
       "doc_id": "ED_0017",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1632
+      "approx_tokens": 2073
     },
     {
       "doc_id": "ED_0018",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1639
+      "approx_tokens": 2082
     },
     {
       "doc_id": "ED_0019",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1647
+      "approx_tokens": 2092
     },
     {
       "doc_id": "ED_0020",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1689
+      "approx_tokens": 2145
     },
     {
       "doc_id": "ED_0021",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1722
+      "approx_tokens": 2188
     },
     {
       "doc_id": "ED_0022",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1619
+      "approx_tokens": 2056
     },
     {
       "doc_id": "ED_0023",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 926
+      "approx_tokens": 1177
     },
     {
       "doc_id": "ED_0024",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1681
+      "approx_tokens": 2135
     },
     {
       "doc_id": "ED_0025",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1755
+      "approx_tokens": 2230
     },
     {
       "doc_id": "ED_0026",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1724
+      "approx_tokens": 2189
     },
     {
       "doc_id": "ED_0027",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1659
+      "approx_tokens": 2107
     },
     {
       "doc_id": "ED_0028",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1606
+      "approx_tokens": 2040
     },
     {
       "doc_id": "ED_0029",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1603
+      "approx_tokens": 2036
     },
     {
       "doc_id": "ED_0030",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1633
+      "approx_tokens": 2074
     },
     {
       "doc_id": "ED_0031",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1665
+      "approx_tokens": 2115
     },
     {
       "doc_id": "ED_0032",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1602
+      "approx_tokens": 2035
     },
     {
       "doc_id": "ED_0033",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1681
+      "approx_tokens": 2135
     },
     {
       "doc_id": "ED_0034",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1664
+      "approx_tokens": 2113
     },
     {
       "doc_id": "ED_0035",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1654
+      "approx_tokens": 2101
     },
     {
       "doc_id": "ED_0036",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1607
+      "approx_tokens": 2042
     },
     {
       "doc_id": "ED_0037",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1699
+      "approx_tokens": 2158
     },
     {
       "doc_id": "ED_0038",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1479
+      "approx_tokens": 1879
     },
     {
       "doc_id": "ED_0039",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1639
+      "approx_tokens": 2082
     },
     {
       "doc_id": "ED_0040",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1664
+      "approx_tokens": 2114
     },
     {
       "doc_id": "ED_0041",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1704
+      "approx_tokens": 2165
     },
     {
       "doc_id": "ED_0042",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1656
+      "approx_tokens": 2104
     },
     {
       "doc_id": "ED_0043",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1724
+      "approx_tokens": 2190
     },
     {
       "doc_id": "ED_0044",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1673
+      "approx_tokens": 2125
     },
     {
       "doc_id": "ED_0045",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1740
+      "approx_tokens": 2210
     },
     {
       "doc_id": "ED_0046",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1708
+      "approx_tokens": 2169
     },
     {
       "doc_id": "ED_0047",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1696
+      "approx_tokens": 2155
     },
     {
       "doc_id": "ED_0048",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1695
+      "approx_tokens": 2153
     },
     {
       "doc_id": "ED_0049",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1691
+      "approx_tokens": 2148
     },
     {
       "doc_id": "ED_0050",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1688
+      "approx_tokens": 2144
     },
     {
       "doc_id": "ED_0051",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1702
+      "approx_tokens": 2162
     },
     {
       "doc_id": "ED_0052",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1678
+      "approx_tokens": 2131
     },
     {
       "doc_id": "ED_0053",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1708
+      "approx_tokens": 2170
     },
     {
       "doc_id": "ED_0054",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1594
+      "approx_tokens": 2024
     },
     {
       "doc_id": "ED_0055",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1729
+      "approx_tokens": 2196
     },
     {
       "doc_id": "ED_0056",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1710
+      "approx_tokens": 2172
     },
     {
       "doc_id": "ED_0057",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1718
+      "approx_tokens": 2182
     },
     {
       "doc_id": "ED_0058",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1714
+      "approx_tokens": 2177
     },
     {
       "doc_id": "ED_0059",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1690
+      "approx_tokens": 2147
     },
     {
       "doc_id": "ED_0060",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1727
+      "approx_tokens": 2193
     },
     {
       "doc_id": "ED_0061",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1602
+      "approx_tokens": 2035
     },
     {
       "doc_id": "ED_0062",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1670
+      "approx_tokens": 2121
     },
     {
       "doc_id": "ED_0063",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1579
+      "approx_tokens": 2005
     },
     {
       "doc_id": "ED_0064",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1674
+      "approx_tokens": 2126
     },
     {
       "doc_id": "ED_0065",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1616
+      "approx_tokens": 2053
     },
     {
       "doc_id": "ED_0066",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1654
+      "approx_tokens": 2101
     },
     {
       "doc_id": "ED_0067",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1663
+      "approx_tokens": 2112
     },
     {
       "doc_id": "ED_0068",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1669
+      "approx_tokens": 2120
     },
     {
       "doc_id": "ED_0069",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1494
+      "approx_tokens": 1898
     },
     {
       "doc_id": "ED_0070",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1037
+      "approx_tokens": 1317
     },
     {
       "doc_id": "ED_0071",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 979
+      "approx_tokens": 1243
     },
     {
       "doc_id": "ED_0072",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 933
+      "approx_tokens": 1185
     },
     {
       "doc_id": "ED_0073",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1916
+      "approx_tokens": 2433
     },
     {
       "doc_id": "ED_0074",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1678
+      "approx_tokens": 2132
     },
     {
       "doc_id": "ED_0075",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1645
+      "approx_tokens": 2089
     },
     {
       "doc_id": "ED_0076",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1727
+      "approx_tokens": 2193
     },
     {
       "doc_id": "ED_0077",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1648
+      "approx_tokens": 2093
     },
     {
       "doc_id": "ED_0078",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1569
+      "approx_tokens": 1993
     },
     {
       "doc_id": "ED_0079",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1692
+      "approx_tokens": 2149
     },
     {
       "doc_id": "ED_0080",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1678
+      "approx_tokens": 2132
     },
     {
       "doc_id": "ED_0081",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1613
+      "approx_tokens": 2049
     },
     {
       "doc_id": "ED_0082",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 2045
+      "approx_tokens": 2597
     },
     {
       "doc_id": "ED_0083",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1728
+      "approx_tokens": 2195
     },
     {
       "doc_id": "ED_0084",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1705
+      "approx_tokens": 2165
     },
     {
       "doc_id": "ED_0085",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1724
+      "approx_tokens": 2190
     },
     {
       "doc_id": "ED_0086",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1701
+      "approx_tokens": 2160
     },
     {
       "doc_id": "ED_0087",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1699
+      "approx_tokens": 2157
     },
     {
       "doc_id": "ED_0088",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1709
+      "approx_tokens": 2171
     },
     {
       "doc_id": "ED_0089",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1681
+      "approx_tokens": 2136
     },
     {
       "doc_id": "ED_0090",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1670
+      "approx_tokens": 2121
     },
     {
       "doc_id": "ED_0091",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1761
+      "approx_tokens": 2237
     },
     {
       "doc_id": "ED_0092",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1707
+      "approx_tokens": 2168
     },
     {
       "doc_id": "ED_0093",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1715
+      "approx_tokens": 2178
     },
     {
       "doc_id": "ED_0094",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1714
+      "approx_tokens": 2177
     },
     {
       "doc_id": "ED_0095",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1727
+      "approx_tokens": 2194
     },
     {
       "doc_id": "ED_0096",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1707
+      "approx_tokens": 2169
     },
     {
       "doc_id": "ED_0097",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1709
+      "approx_tokens": 2171
     },
     {
       "doc_id": "ED_0098",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1678
+      "approx_tokens": 2131
     },
     {
       "doc_id": "ED_0099",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1691
+      "approx_tokens": 2148
     },
     {
       "doc_id": "ED_0100",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1706
+      "approx_tokens": 2167
     },
     {
       "doc_id": "ED_0101",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1438
+      "approx_tokens": 1827
     },
     {
       "doc_id": "ED_0102",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1714
+      "approx_tokens": 2177
     },
     {
       "doc_id": "ED_0103",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1716
+      "approx_tokens": 2179
     },
     {
       "doc_id": "ED_0104",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1713
+      "approx_tokens": 2176
     },
     {
       "doc_id": "ED_0105",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 2273
+      "approx_tokens": 2887
     },
     {
       "doc_id": "ED_0106",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1691
+      "approx_tokens": 2148
     },
     {
       "doc_id": "ED_0107",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1686
+      "approx_tokens": 2141
     },
     {
       "doc_id": "ED_0108",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1732
+      "approx_tokens": 2200
     },
     {
       "doc_id": "ED_0109",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1716
+      "approx_tokens": 2179
     },
     {
       "doc_id": "ED_0110",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1679
+      "approx_tokens": 2133
     },
     {
       "doc_id": "ED_0111",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1704
+      "approx_tokens": 2165
     },
     {
       "doc_id": "ED_0112",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1669
+      "approx_tokens": 2119
     },
     {
       "doc_id": "ED_0113",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1653
+      "approx_tokens": 2100
     },
     {
       "doc_id": "ED_0114",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1745
+      "approx_tokens": 2217
     },
     {
       "doc_id": "ED_0115",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1719
+      "approx_tokens": 2183
     },
     {
       "doc_id": "ED_0116",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 2114
+      "approx_tokens": 2685
     },
     {
       "doc_id": "ED_0117",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1726
+      "approx_tokens": 2192
     },
     {
       "doc_id": "ED_0118",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1661
+      "approx_tokens": 2110
     },
     {
       "doc_id": "ED_0119",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1655
+      "approx_tokens": 2103
     },
     {
       "doc_id": "ED_0120",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1657
+      "approx_tokens": 2104
     },
     {
       "doc_id": "ED_0121",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1679
+      "approx_tokens": 2132
     },
     {
       "doc_id": "ED_0122",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1714
+      "approx_tokens": 2177
     },
     {
       "doc_id": "ED_0123",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1691
+      "approx_tokens": 2148
     },
     {
       "doc_id": "ED_0124",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1677
+      "approx_tokens": 2130
     },
     {
       "doc_id": "ED_0125",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1699
+      "approx_tokens": 2158
     },
     {
       "doc_id": "ED_0126",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1616
+      "approx_tokens": 2052
     },
     {
       "doc_id": "ED_0127",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1639
+      "approx_tokens": 2082
     },
     {
       "doc_id": "ED_0128",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1589
+      "approx_tokens": 2019
     },
     {
       "doc_id": "ED_0129",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1526
+      "approx_tokens": 1938
     },
     {
       "doc_id": "ED_0130",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1599
+      "approx_tokens": 2030
     },
     {
       "doc_id": "ED_0131",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1668
+      "approx_tokens": 2119
     },
     {
       "doc_id": "ED_0132",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 2095
+      "approx_tokens": 2661
     },
     {
       "doc_id": "ED_0133",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1705
+      "approx_tokens": 2166
     },
     {
       "doc_id": "ED_0134",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1612
+      "approx_tokens": 2047
     },
     {
       "doc_id": "ED_0135",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1663
+      "approx_tokens": 2112
     },
     {
       "doc_id": "ED_0136",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1635
+      "approx_tokens": 2077
     },
     {
       "doc_id": "ED_0137",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1659
+      "approx_tokens": 2107
     },
     {
       "doc_id": "ED_0138",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1628
+      "approx_tokens": 2068
     },
     {
       "doc_id": "ED_0139",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1603
+      "approx_tokens": 2037
     },
     {
       "doc_id": "ED_0140",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1628
+      "approx_tokens": 2068
     },
     {
       "doc_id": "ED_0141",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1600
+      "approx_tokens": 2032
     },
     {
       "doc_id": "ED_0142",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1557
+      "approx_tokens": 1978
     },
     {
       "doc_id": "ED_0143",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1618
+      "approx_tokens": 2055
     },
     {
       "doc_id": "ED_0144",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1626
+      "approx_tokens": 2065
     },
     {
       "doc_id": "ED_0145",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1701
+      "approx_tokens": 2161
     },
     {
       "doc_id": "ED_0146",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1645
+      "approx_tokens": 2089
     },
     {
       "doc_id": "ED_0147",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1676
+      "approx_tokens": 2128
     },
     {
       "doc_id": "ED_0148",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1661
+      "approx_tokens": 2110
     },
     {
       "doc_id": "ED_0149",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1621
+      "approx_tokens": 2059
     },
     {
       "doc_id": "ED_0150",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1587
+      "approx_tokens": 2015
     },
     {
       "doc_id": "ED_0151",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1543
+      "approx_tokens": 1959
     },
     {
       "doc_id": "ED_0152",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1671
+      "approx_tokens": 2123
     },
     {
       "doc_id": "ED_0153",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1545
+      "approx_tokens": 1963
     },
     {
       "doc_id": "ED_0154",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1750
+      "approx_tokens": 2223
     },
     {
       "doc_id": "ED_0155",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1508
+      "approx_tokens": 1916
     },
     {
       "doc_id": "ED_0156",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1758
+      "approx_tokens": 2233
     },
     {
       "doc_id": "ED_0157",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1684
+      "approx_tokens": 2139
     },
     {
       "doc_id": "ED_0158",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1753
+      "approx_tokens": 2226
     },
     {
       "doc_id": "ED_0159",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1723
+      "approx_tokens": 2189
     },
     {
       "doc_id": "ED_0160",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1635
+      "approx_tokens": 2077
     },
     {
       "doc_id": "ED_0161",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1711
+      "approx_tokens": 2173
     },
     {
       "doc_id": "ED_0162",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1649
+      "approx_tokens": 2095
     },
     {
       "doc_id": "ED_0163",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1732
+      "approx_tokens": 2200
     },
     {
       "doc_id": "ED_0164",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1662
+      "approx_tokens": 2110
     },
     {
       "doc_id": "ED_0165",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1552
+      "approx_tokens": 1971
     },
     {
       "doc_id": "ED_0166",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1678
+      "approx_tokens": 2131
     },
     {
       "doc_id": "ED_0167",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1629
+      "approx_tokens": 2069
     },
     {
       "doc_id": "ED_0168",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1635
+      "approx_tokens": 2077
     },
     {
       "doc_id": "ED_0169",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1659
+      "approx_tokens": 2108
     },
     {
       "doc_id": "ED_0170",
       "source": "Britannica_1771",
       "published_at": "1771-01-01T00:00:00Z",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1619
+      "approx_tokens": 2057
     },
     {
       "doc_id": "ED_BK_0001",
       "source": "wishlist_wave3/WLC_volta_a_history_of_the_theories_of_aether_and_electric.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21321
+      "approx_tokens": 27075
     },
     {
       "doc_id": "ED_BK_0002",
       "source": "wishlist_wave3/WLC_volta_a_history_of_the_theories_of_aether_and_electric.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21310
+      "approx_tokens": 27061
     },
     {
       "doc_id": "ED_BK_0003",
       "source": "wishlist_wave3/WLC_volta_a_history_of_the_theories_of_aether_and_electric.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21323
+      "approx_tokens": 27077
     },
     {
       "doc_id": "ED_BK_0004",
       "source": "wishlist_mega20/WLC_volta_electric_waves.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21306
+      "approx_tokens": 27056
     },
     {
       "doc_id": "ED_BK_0005",
       "source": "wishlist_mega20/WLC_volta_electric_waves.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21303
+      "approx_tokens": 27052
     },
     {
       "doc_id": "ED_BK_0006",
       "source": "wishlist_mega20/WLC_volta_electric_waves.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21308
+      "approx_tokens": 27058
     },
     {
       "doc_id": "ED_BK_0007",
       "source": "wishlist_wave2/WLC_euclid_on_the_connexion_of_the_physical_sciences.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21537
+      "approx_tokens": 27349
     },
     {
       "doc_id": "ED_BK_0008",
       "source": "wishlist_wave2/WLC_euclid_on_the_connexion_of_the_physical_sciences.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21323
+      "approx_tokens": 27078
     },
     {
       "doc_id": "ED_BK_0009",
       "source": "wishlist_wave2/WLC_euclid_on_the_connexion_of_the_physical_sciences.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21321
+      "approx_tokens": 27075
     },
     {
       "doc_id": "ED_BK_0010",
       "source": "wishlist_wave6/WLC_humboldt_climate_and_time_in_their_geological_relations.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21497
+      "approx_tokens": 27298
     },
     {
       "doc_id": "ED_BK_0011",
       "source": "wishlist_wave6/WLC_humboldt_climate_and_time_in_their_geological_relations.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21356
+      "approx_tokens": 27120
     },
     {
       "doc_id": "ED_BK_0012",
       "source": "wishlist_wave6/WLC_humboldt_climate_and_time_in_their_geological_relations.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21340
+      "approx_tokens": 27098
     },
     {
       "doc_id": "ED_BK_0013",
       "source": "wishlist_wave1/WLB_volta_aether_and_matter.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21310
+      "approx_tokens": 27060
     },
     {
       "doc_id": "ED_BK_0014",
       "source": "wishlist_wave1/WLB_volta_aether_and_matter.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21306
+      "approx_tokens": 27055
     },
     {
       "doc_id": "ED_BK_0015",
       "source": "wishlist_wave1/WLB_volta_aether_and_matter.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21331
+      "approx_tokens": 27087
     },
     {
       "doc_id": "ED_BK_0016",
       "source": "wishlist_mega20/WLA_pascal_the_electric_telegraph_popularised.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21496
+      "approx_tokens": 27297
     },
     {
       "doc_id": "ED_BK_0017",
       "source": "wishlist_mega20/WLA_pascal_the_electric_telegraph_popularised.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21337
+      "approx_tokens": 27095
     },
     {
       "doc_id": "ED_BK_0018",
       "source": "wishlist_mega20/WLA_pascal_the_electric_telegraph_popularised.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21333
+      "approx_tokens": 27090
     },
     {
       "doc_id": "ED_BK_0019",
       "source": "wishlist_mega20/WLC_euclid_the_mathematical_theory_of_relativity.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21339
+      "approx_tokens": 27097
     },
     {
       "doc_id": "ED_BK_0020",
       "source": "wishlist_mega20/WLC_euclid_the_mathematical_theory_of_relativity.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21333
+      "approx_tokens": 27090
     },
     {
       "doc_id": "ED_BK_0021",
       "source": "wishlist_mega20/WLC_euclid_the_mathematical_theory_of_relativity.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21384
+      "approx_tokens": 27155
     },
     {
       "doc_id": "ED_BK_0022",
       "source": "wishlist_mega20/WLC_euclid_space_time_and_gravitation.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21317
+      "approx_tokens": 27070
     },
     {
       "doc_id": "ED_BK_0023",
       "source": "wishlist_mega20/WLC_euclid_space_time_and_gravitation.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21322
+      "approx_tokens": 27076
     },
     {
       "doc_id": "ED_BK_0024",
       "source": "wishlist_mega20/WLC_euclid_space_time_and_gravitation.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21316
+      "approx_tokens": 27068
     },
     {
       "doc_id": "ED_BK_0025",
       "source": "wishlist_wave5/WLC_volta_electricity_and_matter.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21325
+      "approx_tokens": 27080
     },
     {
       "doc_id": "ED_BK_0026",
       "source": "wishlist_wave5/WLC_volta_electricity_and_matter.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21310
+      "approx_tokens": 27061
     },
     {
       "doc_id": "ED_BK_0027",
       "source": "wishlist_wave5/WLC_volta_electricity_and_matter.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 16847
+      "approx_tokens": 21393
     },
     {
       "doc_id": "ED_BK_0028",
       "source": "wishlist_mega20/WLB_silvan_the_functions_of_the_brain.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21565
+      "approx_tokens": 27384
     },
     {
       "doc_id": "ED_BK_0029",
       "source": "wishlist_mega20/WLB_silvan_the_functions_of_the_brain.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21344
+      "approx_tokens": 27104
     },
     {
       "doc_id": "ED_BK_0030",
       "source": "wishlist_mega20/WLB_silvan_the_functions_of_the_brain.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21320
+      "approx_tokens": 27073
     },
     {
       "doc_id": "ED_BK_0031",
       "source": "wishlist_mega20/WLA_pascal_a_history_of_the_growth_of_the_steam_engine.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21320
+      "approx_tokens": 27074
     },
     {
       "doc_id": "ED_BK_0032",
       "source": "wishlist_mega20/WLA_pascal_a_history_of_the_growth_of_the_steam_engine.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21316
+      "approx_tokens": 27068
     },
     {
       "doc_id": "ED_BK_0033",
       "source": "wishlist_mega20/WLA_pascal_a_history_of_the_growth_of_the_steam_engine.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21320
+      "approx_tokens": 27074
     },
     {
       "doc_id": "ED_BK_0034",
       "source": "wishlist_mega20/WLC_volta_the_theory_of_electrons.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21322
+      "approx_tokens": 27076
     },
     {
       "doc_id": "ED_BK_0035",
       "source": "wishlist_mega20/WLC_volta_the_theory_of_electrons.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21340
+      "approx_tokens": 27099
     },
     {
       "doc_id": "ED_BK_0036",
       "source": "wishlist_mega20/WLC_volta_the_theory_of_electrons.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21324
+      "approx_tokens": 27079
     },
     {
       "doc_id": "ED_BK_0037",
       "source": "wishlist_mega20/WLC_volta_a_history_of_wireless_telegraphy.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21353
+      "approx_tokens": 27115
     },
     {
       "doc_id": "ED_BK_0038",
       "source": "wishlist_mega20/WLC_volta_a_history_of_wireless_telegraphy.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21337
+      "approx_tokens": 27095
     },
     {
       "doc_id": "ED_BK_0039",
       "source": "wishlist_mega20/WLC_volta_a_history_of_wireless_telegraphy.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21322
+      "approx_tokens": 27077
     },
     {
       "doc_id": "ED_BK_0040",
       "source": "wishlist_mega20/WLC_volta_theory_of_heat.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21310
+      "approx_tokens": 27061
     },
     {
       "doc_id": "ED_BK_0041",
       "source": "wishlist_mega20/WLC_volta_theory_of_heat.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21322
+      "approx_tokens": 27076
     },
     {
       "doc_id": "ED_BK_0042",
       "source": "wishlist_mega20/WLC_volta_theory_of_heat.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21317
+      "approx_tokens": 27070
     },
     {
       "doc_id": "ED_BK_0043",
       "source": "wishlist_wave5/WLB_humboldt_personal_narrative_of_travels_to_the_equinoctial.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21359
+      "approx_tokens": 27123
     },
     {
       "doc_id": "ED_BK_0044",
       "source": "wishlist_wave5/WLB_humboldt_personal_narrative_of_travels_to_the_equinoctial.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21397
+      "approx_tokens": 27172
     },
     {
       "doc_id": "ED_BK_0045",
       "source": "wishlist_wave5/WLB_humboldt_personal_narrative_of_travels_to_the_equinoctial.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21416
+      "approx_tokens": 27195
     },
     {
       "doc_id": "ED_BK_0046",
       "source": "wishlist_mega20/WLC_euclid_a_treatise_on_hydrodynamics.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21442
+      "approx_tokens": 27228
     },
     {
       "doc_id": "ED_BK_0047",
       "source": "wishlist_mega20/WLC_euclid_a_treatise_on_hydrodynamics.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21462
+      "approx_tokens": 27254
     },
     {
       "doc_id": "ED_BK_0048",
       "source": "wishlist_mega20/WLC_euclid_a_treatise_on_hydrodynamics.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21432
+      "approx_tokens": 27216
     },
     {
       "doc_id": "ED_BK_0049",
       "source": "wishlist_wave2/WLC_volta_the_conservation_of_energy.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21326
+      "approx_tokens": 27082
     },
     {
       "doc_id": "ED_BK_0050",
       "source": "wishlist_wave2/WLC_volta_the_conservation_of_energy.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21314
+      "approx_tokens": 27066
     },
     {
       "doc_id": "ED_BK_0051",
       "source": "wishlist_wave2/WLC_volta_the_conservation_of_energy.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21318
+      "approx_tokens": 27070
     },
     {
       "doc_id": "ED_BK_0052",
       "source": "wishlist_mega20/WLA_pascal_the_story_of_electricity.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21491
+      "approx_tokens": 27291
     },
     {
       "doc_id": "ED_BK_0053",
       "source": "wishlist_mega20/WLA_pascal_the_story_of_electricity.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21454
+      "approx_tokens": 27243
     },
     {
       "doc_id": "ED_BK_0054",
       "source": "wishlist_mega20/WLA_pascal_the_story_of_electricity.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21414
+      "approx_tokens": 27193
     },
     {
       "doc_id": "ED_BK_0055",
       "source": "wishlist_mega20/WLC_volta_matter_and_motion.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21304
+      "approx_tokens": 27054
     },
     {
       "doc_id": "ED_BK_0056",
       "source": "wishlist_mega20/WLC_volta_matter_and_motion.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21300
+      "approx_tokens": 27049
     },
     {
       "doc_id": "ED_BK_0057",
       "source": "wishlist_mega20/WLC_volta_matter_and_motion.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21305
+      "approx_tokens": 27055
     },
     {
       "doc_id": "ED_BK_0058",
       "source": "wishlist_wave2/WLB_cassian_the_annals_of_the_world.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21294
+      "approx_tokens": 27040
     },
     {
       "doc_id": "ED_BK_0059",
       "source": "wishlist_wave2/WLB_cassian_the_annals_of_the_world.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21293
+      "approx_tokens": 27039
     },
     {
       "doc_id": "ED_BK_0060",
       "source": "wishlist_wave2/WLB_cassian_the_annals_of_the_world.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21292
+      "approx_tokens": 27037
     },
     {
       "doc_id": "ED_BK_0061",
       "source": "wishlist_mega20/WLB_severin_dictionary_of_national_biography.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21304
+      "approx_tokens": 27054
     },
     {
       "doc_id": "ED_BK_0062",
       "source": "wishlist_mega20/WLB_severin_dictionary_of_national_biography.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21303
+      "approx_tokens": 27051
     },
     {
       "doc_id": "ED_BK_0063",
       "source": "wishlist_mega20/WLB_severin_dictionary_of_national_biography.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21301
+      "approx_tokens": 27049
     },
     {
       "doc_id": "ED_BK_0064",
       "source": "wishlist_mega20/WLB_silvan_elements_of_physiology.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21466
+      "approx_tokens": 27259
     },
     {
       "doc_id": "ED_BK_0065",
       "source": "wishlist_mega20/WLB_silvan_elements_of_physiology.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21375
+      "approx_tokens": 27143
     },
     {
       "doc_id": "ED_BK_0066",
       "source": "wishlist_mega20/WLB_silvan_elements_of_physiology.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21343
+      "approx_tokens": 27103
     },
     {
       "doc_id": "ED_BK_0067",
       "source": "wishlist_mega20/WLB_silvan_a_treatise_on_hygiene_and_public_health.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21470
+      "approx_tokens": 27264
     },
     {
       "doc_id": "ED_BK_0068",
       "source": "wishlist_mega20/WLB_silvan_a_treatise_on_hygiene_and_public_health.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21337
+      "approx_tokens": 27095
     },
     {
       "doc_id": "ED_BK_0069",
       "source": "wishlist_mega20/WLB_silvan_a_treatise_on_hygiene_and_public_health.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21341
+      "approx_tokens": 27101
     },
     {
       "doc_id": "ED_BK_0070",
       "source": "wishlist_wave6/WLB_hypatia_the_philosophy_of_the_inductive_sciences.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21317
+      "approx_tokens": 27070
     },
     {
       "doc_id": "ED_BK_0071",
       "source": "wishlist_wave6/WLB_hypatia_the_philosophy_of_the_inductive_sciences.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21326
+      "approx_tokens": 27082
     },
     {
       "doc_id": "ED_BK_0072",
       "source": "wishlist_wave6/WLB_hypatia_the_philosophy_of_the_inductive_sciences.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21311
+      "approx_tokens": 27062
     },
     {
       "doc_id": "ED_BK_0073",
       "source": "wishlist_mega20/WLC_humboldt_a_journey_in_brazil.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21692
+      "approx_tokens": 27546
     },
     {
       "doc_id": "ED_BK_0074",
       "source": "wishlist_mega20/WLC_humboldt_a_journey_in_brazil.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21387
+      "approx_tokens": 27158
     },
     {
       "doc_id": "ED_BK_0075",
       "source": "wishlist_mega20/WLC_humboldt_a_journey_in_brazil.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21400
+      "approx_tokens": 27176
     },
     {
       "doc_id": "ED_BK_0076",
       "source": "wishlist_mega20/WLC_volta_heat_considered_as_a_mode_of_motion.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21484
+      "approx_tokens": 27282
     },
     {
       "doc_id": "ED_BK_0077",
       "source": "wishlist_mega20/WLC_volta_heat_considered_as_a_mode_of_motion.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21315
+      "approx_tokens": 27068
     },
     {
       "doc_id": "ED_BK_0078",
       "source": "wishlist_mega20/WLC_volta_heat_considered_as_a_mode_of_motion.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21338
+      "approx_tokens": 27097
     },
     {
       "doc_id": "ED_BK_0079",
       "source": "wishlist_wave5/WLC_euclid_a_history_of_the_mathematical_theories_of_attrac.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21336
+      "approx_tokens": 27094
     },
     {
       "doc_id": "ED_BK_0080",
       "source": "wishlist_wave5/WLC_euclid_a_history_of_the_mathematical_theories_of_attrac.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21346
+      "approx_tokens": 27106
     },
     {
       "doc_id": "ED_BK_0081",
       "source": "wishlist_wave5/WLC_euclid_a_history_of_the_mathematical_theories_of_attrac.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21315
+      "approx_tokens": 27068
     },
     {
       "doc_id": "ED_BK_0082",
       "source": "wishlist_wave1/WLB_cassian_handbuch_der_mathematischen_und_technischen_chro.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21519
+      "approx_tokens": 27326
     },
     {
       "doc_id": "ED_BK_0083",
       "source": "wishlist_wave1/WLB_cassian_handbuch_der_mathematischen_und_technischen_chro.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21503
+      "approx_tokens": 27306
     },
     {
       "doc_id": "ED_BK_0084",
       "source": "wishlist_wave1/WLB_cassian_handbuch_der_mathematischen_und_technischen_chro.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21499
+      "approx_tokens": 27301
     },
     {
       "doc_id": "ED_BK_0085",
       "source": "wishlist_wave3/WLC_volta_a_treatise_on_electricity_and_magnetism.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21334
+      "approx_tokens": 27091
     },
     {
       "doc_id": "ED_BK_0086",
       "source": "wishlist_wave3/WLC_volta_a_treatise_on_electricity_and_magnetism.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21319
+      "approx_tokens": 27072
     },
     {
       "doc_id": "ED_BK_0087",
       "source": "wishlist_wave3/WLC_volta_a_treatise_on_electricity_and_magnetism.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21309
+      "approx_tokens": 27059
     },
     {
       "doc_id": "ED_BK_0088",
       "source": "wishlist_wave2/WLC_volta_an_elementary_treatise_on_electricity.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21333
+      "approx_tokens": 27090
     },
     {
       "doc_id": "ED_BK_0089",
       "source": "wishlist_wave2/WLC_volta_an_elementary_treatise_on_electricity.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21319
+      "approx_tokens": 27072
     },
     {
       "doc_id": "ED_BK_0090",
       "source": "wishlist_wave2/WLC_volta_an_elementary_treatise_on_electricity.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21308
+      "approx_tokens": 27059
     },
     {
       "doc_id": "ED_BK_0091",
       "source": "wishlist_mega20/WLC_volta_dynamo_electric_machinery.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21322
+      "approx_tokens": 27076
     },
     {
       "doc_id": "ED_BK_0092",
       "source": "wishlist_mega20/WLC_volta_dynamo_electric_machinery.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21332
+      "approx_tokens": 27089
     },
     {
       "doc_id": "ED_BK_0093",
       "source": "wishlist_mega20/WLC_volta_dynamo_electric_machinery.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21321
+      "approx_tokens": 27075
     },
     {
       "doc_id": "ED_BK_0094",
       "source": "wishlist_wave1/WLB_volta_modern_views_of_electricity.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21345
+      "approx_tokens": 27105
     },
     {
       "doc_id": "ED_BK_0095",
       "source": "wishlist_wave1/WLB_volta_modern_views_of_electricity.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21338
+      "approx_tokens": 27097
     },
     {
       "doc_id": "ED_BK_0096",
       "source": "wishlist_wave1/WLB_volta_modern_views_of_electricity.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21346
+      "approx_tokens": 27106
     },
     {
       "doc_id": "ED_BK_0097",
       "source": "wishlist_mega20/WLB_thalia_modern_painters.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21340
+      "approx_tokens": 27099
     },
     {
       "doc_id": "ED_BK_0098",
       "source": "wishlist_mega20/WLB_thalia_modern_painters.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21326
+      "approx_tokens": 27081
     },
     {
       "doc_id": "ED_BK_0099",
       "source": "wishlist_mega20/WLB_thalia_modern_painters.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21332
+      "approx_tokens": 27089
     },
     {
       "doc_id": "ED_BK_0100",
       "source": "wishlist_mega20/WLC_volta_the_mechanical_theory_of_heat.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21376
+      "approx_tokens": 27145
     },
     {
       "doc_id": "ED_BK_0101",
       "source": "wishlist_mega20/WLC_volta_the_mechanical_theory_of_heat.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21515
+      "approx_tokens": 27321
     },
     {
       "doc_id": "ED_BK_0102",
       "source": "wishlist_mega20/WLC_volta_the_mechanical_theory_of_heat.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21484
+      "approx_tokens": 27281
     },
     {
       "doc_id": "ED_BK_0103",
       "source": "wishlist_wave4/WLC_humboldt_the_naturalist_in_nicaragua.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21636
+      "approx_tokens": 27475
     },
     {
       "doc_id": "ED_BK_0104",
       "source": "wishlist_wave4/WLC_humboldt_the_naturalist_in_nicaragua.txt (Part 2)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21379
+      "approx_tokens": 27149
     },
     {
       "doc_id": "ED_BK_0105",
       "source": "wishlist_wave4/WLC_humboldt_the_naturalist_in_nicaragua.txt (Part 3)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21355
+      "approx_tokens": 27117
     },
     {
       "doc_id": "ED_BK_0106",
       "source": "wishlist_wave5/WLB_hypatia_discourse_on_the_method.txt (Part 1)",
       "published_at": "1890-01-01T00:00:00Z",
       "doc_type": "primary_scientific_treatise",
-      "approx_tokens": 21313
+      "approx_tokens": 27065
     },
     {
       "doc_id": "ED_0211",
       "source": "1911_britannica_ws",
       "published_at": "1911",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 192
+      "approx_tokens": 244
     },
     {
       "doc_id": "ED_0212",
       "source": "1911_britannica_ws",
       "published_at": "1911",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 210
+      "approx_tokens": 267
     },
     {
       "doc_id": "ED_0230",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 3406
+      "approx_tokens": 4325
     },
     {
       "doc_id": "ED_0231",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 252
+      "approx_tokens": 321
     },
     {
       "doc_id": "ED_0232",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 310
+      "approx_tokens": 395
     },
     {
       "doc_id": "ED_0233",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 985
+      "approx_tokens": 1252
     },
     {
       "doc_id": "ED_0234",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 266
+      "approx_tokens": 338
     },
     {
       "doc_id": "ED_0235",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 561
+      "approx_tokens": 713
     },
     {
       "doc_id": "ED_0236",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 249
+      "approx_tokens": 317
     },
     {
       "doc_id": "ED_0237",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 282
+      "approx_tokens": 358
     },
     {
       "doc_id": "ED_0238",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 446
+      "approx_tokens": 567
     },
     {
       "doc_id": "ED_0239",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 690
+      "approx_tokens": 877
     },
     {
       "doc_id": "ED_0240",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 347
+      "approx_tokens": 441
     },
     {
       "doc_id": "ED_0241",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1018
+      "approx_tokens": 1293
     },
     {
       "doc_id": "ED_0242",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1406
+      "approx_tokens": 1786
     },
     {
       "doc_id": "ED_0243",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 186
+      "approx_tokens": 236
     },
     {
       "doc_id": "ED_0244",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 154
+      "approx_tokens": 196
     },
     {
       "doc_id": "ED_0245",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 446
+      "approx_tokens": 567
     },
     {
       "doc_id": "ED_0246",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 543
+      "approx_tokens": 690
     },
     {
       "doc_id": "ED_0247",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 205
+      "approx_tokens": 261
     },
     {
       "doc_id": "ED_0248",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1702
+      "approx_tokens": 2161
     },
     {
       "doc_id": "ED_0249",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 198
+      "approx_tokens": 252
     },
     {
       "doc_id": "ED_0250",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 730
+      "approx_tokens": 927
     },
     {
       "doc_id": "ED_0251",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 527
+      "approx_tokens": 670
     },
     {
       "doc_id": "ED_0252",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 531
+      "approx_tokens": 675
     },
     {
       "doc_id": "ED_0253",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 575
+      "approx_tokens": 731
     },
     {
       "doc_id": "ED_0254",
       "source": "1920_americana",
       "published_at": "1920",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 297
+      "approx_tokens": 377
     },
     {
       "doc_id": "ED_0255",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 203
+      "approx_tokens": 258
     },
     {
       "doc_id": "ED_0256",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 152
+      "approx_tokens": 193
     },
     {
       "doc_id": "ED_0257",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 683
+      "approx_tokens": 867
     },
     {
       "doc_id": "ED_0258",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 278
+      "approx_tokens": 354
     },
     {
       "doc_id": "ED_0259",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 278
+      "approx_tokens": 354
     },
     {
       "doc_id": "ED_0260",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 184
+      "approx_tokens": 235
     },
     {
       "doc_id": "ED_0261",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 184
+      "approx_tokens": 235
     },
     {
       "doc_id": "ED_0262",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 197
+      "approx_tokens": 251
     },
     {
       "doc_id": "ED_0263",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 156
+      "approx_tokens": 198
     },
     {
       "doc_id": "ED_0264",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 219
+      "approx_tokens": 278
     },
     {
       "doc_id": "ED_0265",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 157
+      "approx_tokens": 199
     },
     {
       "doc_id": "ED_0266",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1281
+      "approx_tokens": 1627
     },
     {
       "doc_id": "ED_0267",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 292
+      "approx_tokens": 371
     },
     {
       "doc_id": "ED_0268",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 846
+      "approx_tokens": 1075
     },
     {
       "doc_id": "ED_0269",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 539
+      "approx_tokens": 685
     },
     {
       "doc_id": "ED_0270",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 144
+      "approx_tokens": 183
     },
     {
       "doc_id": "ED_0271",
       "source": "1921_colliers",
       "published_at": "1921",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 235
+      "approx_tokens": 299
     },
     {
       "doc_id": "ED_0213",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 156
+      "approx_tokens": 199
     },
     {
       "doc_id": "ED_0214",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 710
+      "approx_tokens": 902
     },
     {
       "doc_id": "ED_0215",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 2128
+      "approx_tokens": 2703
     },
     {
       "doc_id": "ED_0216",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 473
+      "approx_tokens": 601
     },
     {
       "doc_id": "ED_0217",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 792
+      "approx_tokens": 1007
     },
     {
       "doc_id": "ED_0218",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 421
+      "approx_tokens": 535
     },
     {
       "doc_id": "ED_0219",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11277
+      "approx_tokens": 14320
     },
     {
       "doc_id": "ED_0220",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 764
+      "approx_tokens": 971
     },
     {
       "doc_id": "ED_0221",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1928
+      "approx_tokens": 2449
     },
     {
       "doc_id": "ED_0222",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 315
+      "approx_tokens": 401
     },
     {
       "doc_id": "ED_0223",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1127
+      "approx_tokens": 1431
     },
     {
       "doc_id": "ED_0224",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 430
+      "approx_tokens": 546
     },
     {
       "doc_id": "ED_0225",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 185
+      "approx_tokens": 235
     },
     {
       "doc_id": "ED_0226",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11309
+      "approx_tokens": 14361
     },
     {
       "doc_id": "ED_0227",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 478
+      "approx_tokens": 607
     },
     {
       "doc_id": "ED_0228",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 672
+      "approx_tokens": 854
     },
     {
       "doc_id": "ED_0229",
       "source": "1922_britannica",
       "published_at": "1922",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 213
+      "approx_tokens": 271
     },
     {
       "doc_id": "ED_0171",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 743
+      "approx_tokens": 944
     },
     {
       "doc_id": "ED_0172",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11335
+      "approx_tokens": 14394
     },
     {
       "doc_id": "ED_0173",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 7479
+      "approx_tokens": 9497
     },
     {
       "doc_id": "ED_0174",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11294
+      "approx_tokens": 14342
     },
     {
       "doc_id": "ED_0175",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 2910
+      "approx_tokens": 3695
     },
     {
       "doc_id": "ED_0176",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 10850
+      "approx_tokens": 13778
     },
     {
       "doc_id": "ED_0177",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 9474
+      "approx_tokens": 12031
     },
     {
       "doc_id": "ED_0178",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 442
+      "approx_tokens": 562
     },
     {
       "doc_id": "ED_0179",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 10947
+      "approx_tokens": 13902
     },
     {
       "doc_id": "ED_0180",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11291
+      "approx_tokens": 14338
     },
     {
       "doc_id": "ED_0181",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11285
+      "approx_tokens": 14330
     },
     {
       "doc_id": "ED_0182",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11279
+      "approx_tokens": 14323
     },
     {
       "doc_id": "ED_0183",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11277
+      "approx_tokens": 14321
     },
     {
       "doc_id": "ED_0184",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 9018
+      "approx_tokens": 11452
     },
     {
       "doc_id": "ED_0185",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 9199
+      "approx_tokens": 11681
     },
     {
       "doc_id": "ED_0186",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 3316
+      "approx_tokens": 4211
     },
     {
       "doc_id": "ED_0187",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 5036
+      "approx_tokens": 6396
     },
     {
       "doc_id": "ED_0188",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 5947
+      "approx_tokens": 7552
     },
     {
       "doc_id": "ED_0189",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11277
+      "approx_tokens": 14320
     },
     {
       "doc_id": "ED_0190",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 3258
+      "approx_tokens": 4138
     },
     {
       "doc_id": "ED_0191",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 5328
+      "approx_tokens": 6766
     },
     {
       "doc_id": "ED_0192",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11299
+      "approx_tokens": 14349
     },
     {
       "doc_id": "ED_0193",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 8201
+      "approx_tokens": 10414
     },
     {
       "doc_id": "ED_0194",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 1648
+      "approx_tokens": 2093
     },
     {
       "doc_id": "ED_0195",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 7402
+      "approx_tokens": 9399
     },
     {
       "doc_id": "ED_0196",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 3666
+      "approx_tokens": 4656
     },
     {
       "doc_id": "ED_0197",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 6030
+      "approx_tokens": 7658
     },
     {
       "doc_id": "ED_0198",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 520
+      "approx_tokens": 661
     },
     {
       "doc_id": "ED_0199",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 9407
+      "approx_tokens": 11946
     },
     {
       "doc_id": "ED_0200",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 6112
+      "approx_tokens": 7762
     },
     {
       "doc_id": "ED_0201",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11277
+      "approx_tokens": 14320
     },
     {
       "doc_id": "ED_0202",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11289
+      "approx_tokens": 14335
     },
     {
       "doc_id": "ED_0203",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11276
+      "approx_tokens": 14319
     },
     {
       "doc_id": "ED_0204",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 7540
+      "approx_tokens": 9576
     },
     {
       "doc_id": "ED_0205",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 11283
+      "approx_tokens": 14329
     },
     {
       "doc_id": "ED_0206",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 4302
+      "approx_tokens": 5463
     },
     {
       "doc_id": "ED_0207",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 6372
+      "approx_tokens": 8092
     },
     {
       "doc_id": "ED_0208",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 6667
+      "approx_tokens": 8467
     },
     {
       "doc_id": "ED_0209",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 9494
+      "approx_tokens": 12056
     },
     {
       "doc_id": "ED_0210",
       "source": "2026_wikipedia",
       "published_at": "2026",
       "doc_type": "encyclopedia_stratum",
-      "approx_tokens": 4798
+      "approx_tokens": 6093
     }
   ],
   "telemetry": [
     {
-      "batch_id": "batch_01a272a2eb5972139d7012b984258a67",
+      "batch_id": "batch_01a27d497fc17394872b75c2fe8c1471",
       "tier_label": "~3661k_tokens",
       "pass_name": "pass1_entities",
       "model": "subq-savant-1.4",
       "prompt_tokens": 3482952,
-      "cached_tokens": 3482880,
-      "completion_tokens": 21542,
-      "reasoning_tokens": 19390,
-      "ttft_ms": 26860,
-      "elapsed_ms": 216870
+      "cached_tokens": 0,
+      "completion_tokens": 8712,
+      "reasoning_tokens": 6256,
+      "ttft_ms": 112135,
+      "elapsed_ms": 228249
     },
     {
-      "batch_id": "batch_01a272a2eb5972139d7012b984258a67",
+      "batch_id": "batch_01a27d497fc17394872b75c2fe8c1471",
       "tier_label": "~3661k_tokens",
       "pass_name": "pass2_framing",
       "model": "subq-savant-1.4",
       "prompt_tokens": 3482945,
-      "cached_tokens": 3482880,
-      "completion_tokens": 4814,
-      "reasoning_tokens": 4040,
-      "ttft_ms": 24175,
-      "elapsed_ms": 74023
+      "cached_tokens": 3482752,
+      "completion_tokens": 3440,
+      "reasoning_tokens": 2467,
+      "ttft_ms": 32544,
+      "elapsed_ms": 85379
     },
     {
-      "batch_id": "batch_01a272a2eb5972139d7012b984258a67",
+      "batch_id": "batch_01a27d497fc17394872b75c2fe8c1471",
       "tier_label": "~3661k_tokens",
       "pass_name": "pass3_omissions",
       "model": "subq-savant-1.4",
-      "prompt_tokens": 3482938,
+      "prompt_tokens": 3482986,
       "cached_tokens": 3482752,
-      "completion_tokens": 3872,
-      "reasoning_tokens": 3259,
-      "ttft_ms": 23031,
-      "elapsed_ms": 57110
+      "completion_tokens": 26874,
+      "reasoning_tokens": 25043,
+      "ttft_ms": 28329,
+      "elapsed_ms": 348786
     }
   ],
   "firewall_report": {
-    "batch_id": "batch_01a272a2eb5972139d7012b984258a67",
+    "batch_id": "batch_01a27d497fc17394872b75c2fe8c1471",
     "accepted_entities": 30,
-    "accepted_mentions": 33,
+    "accepted_mentions": 45,
     "rejected_mentions": 0,
     "accepted_frames": 8,
     "rejected_frame_edges": 0,
     "accepted_omissions": 9,
-    "rejected_omissions": 0
+    "rejected_omissions": 6,
+    "rejected_unverified_quotes": 6,
+    "omission_candidates_total": 15,
+    "verified_exact": 2,
+    "verified_normalized": 7,
+    "rejected_audit_log": [
+      {
+        "kind": "omission_quote",
+        "doc_id": "ED_BK_0088",
+        "secondary_doc_id": "ED_0176",
+        "claim": "Maxwell defines electric charge through the vitreous/resinous algebraic convention; the 2026 account replaces this with electron and proton charge and treats the old vocabulary as merely historical.",
+        "quote": "When we speak therefore of a body being charged with a quantity e of electricity we mean simply that the body is electrified, and that the electrification is vitreous",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "ED_BK_0037",
+        "secondary_doc_id": "ED_0200",
+        "claim": "Fahie records Steinheil's bare-conduction experiments as a live programme of 'wireless telegraphy'; the 2026 article restricts the term to radiotelegraphy and lists ground conduction among 'unsuccessful technologies'.",
+        "quote": "It only holds good, however, for small distances; and it must be left to the future to decide whether we shall ever succeed in telegraphing at great distances without any metallic communication at all.",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "ED_BK_0050",
+        "secondary_doc_id": "ED_0197",
+        "claim": "Balfour Stewart argues at length for the equivalence of heat and work; the 2026 calorimetry article assumes heat to be energy transfer and confines the old argument to a short historical section.",
+        "quote": "heat may be generated by the application of work, and that for every unit of heat which is generated a certain quantity of mechanical energy disappears",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "ED_BK_0023",
+        "secondary_doc_id": "ED_0177",
+        "claim": "Eddington argues over which properties the aether need or need not possess; the 2026 gravity article mentions the aether only as a discarded historical hypothesis and states relativity in metric-tensor language.",
+        "quote": "but we do deny that the aether need have such properties as to separate space and time in the way supposed",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "ED_BK_0015",
+        "secondary_doc_id": "ED_0192",
+        "claim": "Larmor treats the Michelson-Morley null result as a second-order effect demanding a dynamical explanation (the FitzGerald contraction); the 2026 interferometry article reports it as a famous 'failed experiment' and historical step toward relativity.",
+        "quote": "But according to the experiments, which have recently been repeated with a refinement that leaves no room for doubt, this effect depending on the square of v/V is entirely absent.",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "ED_BK_0082",
+        "secondary_doc_id": "ED_0175",
+        "claim": "Ideler grounds chronology in a philosophical account of time as a subjective form; the 2026 chronology article begins directly with calendar eras and synchronization methods, dropping the epistemological discussion.",
+        "quote": "Die Zeit ist also nichts objektives oder ausser uns vorhandenes, sondern etwas subjektives, nämlich die Vorstellungsart oder Denkform, nach der wir die auf einander folgenden Dinge ordnen",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      }
+    ]
   },
   "pass1": {
     "entities": [
       {
-        "canonical_name": "Isaac Newton",
+        "canonical_name": "Einstein, Albert",
         "entity_type": "person",
         "aliases": [
-          "Newton",
+          "Albert Einstein"
+        ]
+      },
+      {
+        "canonical_name": "Faraday, Michael",
+        "entity_type": "person",
+        "aliases": [
+          "Michael Faraday"
+        ]
+      },
+      {
+        "canonical_name": "Maxwell, James Clerk",
+        "entity_type": "person",
+        "aliases": [
+          "James Clerk Maxwell"
+        ]
+      },
+      {
+        "canonical_name": "Newton, Isaac",
+        "entity_type": "person",
+        "aliases": [
           "Isaac Newton"
         ]
       },
       {
-        "canonical_name": "René Descartes",
+        "canonical_name": "Huygens, Christiaan",
         "entity_type": "person",
         "aliases": [
-          "Descartes",
-          "René Descartes"
-        ]
-      },
-      {
-        "canonical_name": "Christiaan Huygens",
-        "entity_type": "person",
-        "aliases": [
-          "Huygens",
           "Christiaan Huygens"
         ]
       },
       {
-        "canonical_name": "Robert Hooke",
+        "canonical_name": "Laplace, Pierre-Simon",
         "entity_type": "person",
         "aliases": [
-          "Hooke",
-          "Robert Hooke"
+          "Pierre-Simon Laplace"
+        ]
+      },
+      {
+        "canonical_name": "Archimedes",
+        "entity_type": "person",
+        "aliases": [
+          "Archimedes of Syracuse"
+        ]
+      },
+      {
+        "canonical_name": "Aristotle",
+        "entity_type": "person",
+        "aliases": [
+          "Aristoteles"
+        ]
+      },
+      {
+        "canonical_name": "Bacon, Francis",
+        "entity_type": "person",
+        "aliases": [
+          "Francis Bacon"
+        ]
+      },
+      {
+        "canonical_name": "Descartes, René",
+        "entity_type": "person",
+        "aliases": [
+          "René Descartes"
         ]
       },
       {
         "canonical_name": "Galileo Galilei",
         "entity_type": "person",
         "aliases": [
-          "Galileo",
           "Galileo Galilei"
         ]
       },
       {
-        "canonical_name": "Pierre de Fermat",
+        "canonical_name": "Kepler, Johannes",
         "entity_type": "person",
         "aliases": [
-          "Fermat",
-          "Pierre de Fermat"
+          "Johannes Kepler"
         ]
       },
       {
-        "canonical_name": "Ole Rømer",
+        "canonical_name": "Copernicus, Nicolaus",
         "entity_type": "person",
         "aliases": [
-          "Roemer",
-          "Ole Rømer"
+          "Nicolaus Copernicus"
         ]
       },
       {
-        "canonical_name": "Heinrich Hertz",
+        "canonical_name": "Franklin, Benjamin",
         "entity_type": "person",
         "aliases": [
-          "Hertz",
-          "Heinrich Hertz"
+          "Benjamin Franklin"
         ]
       },
       {
-        "canonical_name": "Hermann von Helmholtz",
+        "canonical_name": "Coulomb, Charles-Augustin de",
         "entity_type": "person",
         "aliases": [
-          "Helmholtz",
+          "Charles-Augustin de Coulomb"
+        ]
+      },
+      {
+        "canonical_name": "Joule, James Prescott",
+        "entity_type": "person",
+        "aliases": [
+          "J. P. Joule"
+        ]
+      },
+      {
+        "canonical_name": "Rumford, Count",
+        "entity_type": "person",
+        "aliases": [
+          "Count Rumford",
+          "Benjamin Thompson"
+        ]
+      },
+      {
+        "canonical_name": "Carnot, Sadi",
+        "entity_type": "person",
+        "aliases": [
+          "Sadi Carnot"
+        ]
+      },
+      {
+        "canonical_name": "Clausius, Rudolf",
+        "entity_type": "person",
+        "aliases": [
+          "R. Clausius"
+        ]
+      },
+      {
+        "canonical_name": "Kelvin, Lord",
+        "entity_type": "person",
+        "aliases": [
+          "William Thomson, Lord Kelvin"
+        ]
+      },
+      {
+        "canonical_name": "Helmholtz, Hermann von",
+        "entity_type": "person",
+        "aliases": [
           "Hermann von Helmholtz"
         ]
       },
       {
-        "canonical_name": "Lord Kelvin",
+        "canonical_name": "Humboldt, Alexander von",
         "entity_type": "person",
         "aliases": [
-          "Lord Kelvin",
-          "Kelvin",
-          "William Thomson"
+          "A. von Humboldt"
         ]
       },
       {
-        "canonical_name": "Michael Faraday",
+        "canonical_name": "Ptolemy, Claudius",
         "entity_type": "person",
         "aliases": [
-          "Faraday",
-          "Michael Faraday"
+          "Claudius Ptolemaeus",
+          "Ptolemäus"
         ]
       },
       {
-        "canonical_name": "James Clerk Maxwell",
+        "canonical_name": "Hipparchus",
         "entity_type": "person",
         "aliases": [
-          "Maxwell",
-          "Clerk Maxwell",
-          "James Clerk Maxwell"
+          "Hipparch"
         ]
       },
       {
-        "canonical_name": "Albert Einstein",
+        "canonical_name": "Régnault, Henri-Victor",
         "entity_type": "person",
         "aliases": [
-          "Einstein",
-          "Albert Einstein"
+          "H. V. Regnault"
         ]
       },
       {
-        "canonical_name": "Hendrik Antoon Lorentz",
+        "canonical_name": "Hooke, Robert",
         "entity_type": "person",
         "aliases": [
-          "Lorentz",
-          "H. A. Lorentz"
+          "Robert Hooke"
         ]
       },
       {
-        "canonical_name": "Euclid",
+        "canonical_name": "Edison, Thomas Alva",
         "entity_type": "person",
         "aliases": [
-          "Euclid"
+          "Thomas Alva Edison"
         ]
       },
       {
-        "canonical_name": "Henri Poincaré",
+        "canonical_name": "Marconi, Guglielmo",
         "entity_type": "person",
         "aliases": [
-          "Poincaré",
-          "Henri Poincaré"
+          "Guglielmo Marconi"
         ]
       },
       {
-        "canonical_name": "Nikolai Lobachevsky",
+        "canonical_name": "Oersted, Hans Christian",
         "entity_type": "person",
         "aliases": [
-          "Lobatchewsky",
-          "Nikolai Lobachevsky"
-        ]
-      },
-      {
-        "canonical_name": "Bernhard Riemann",
-        "entity_type": "person",
-        "aliases": [
-          "Riemann",
-          "Bernhard Riemann"
-        ]
-      },
-      {
-        "canonical_name": "James Ussher",
-        "entity_type": "person",
-        "aliases": [
-          "James Ussher",
-          "Ussher"
-        ]
-      },
-      {
-        "canonical_name": "Alexander von Humboldt",
-        "entity_type": "person",
-        "aliases": [
-          "Humboldt",
-          "Alexander de Humboldt"
-        ]
-      },
-      {
-        "canonical_name": "Dionysius Lardner",
-        "entity_type": "person",
-        "aliases": [
-          "Lardner",
-          "Dr. Lardner"
-        ]
-      },
-      {
-        "canonical_name": "Alessandro Volta",
-        "entity_type": "person",
-        "aliases": [
-          "Volta",
-          "Alessandro Volta"
-        ]
-      },
-      {
-        "canonical_name": "Luigi Galvani",
-        "entity_type": "person",
-        "aliases": [
-          "Galvani",
-          "Luigi Galvani"
-        ]
-      },
-      {
-        "canonical_name": "Hans Christian Ørsted",
-        "entity_type": "person",
-        "aliases": [
-          "Oersted",
           "Hans Christian Ørsted"
         ]
       },
       {
-        "canonical_name": "André-Marie Ampère",
+        "canonical_name": "Hertz, Heinrich",
         "entity_type": "person",
         "aliases": [
-          "Ampere",
-          "André-Marie Ampère"
-        ]
-      },
-      {
-        "canonical_name": "William Whewell",
-        "entity_type": "person",
-        "aliases": [
-          "Whewell",
-          "William Whewell"
-        ]
-      },
-      {
-        "canonical_name": "Mary Somerville",
-        "entity_type": "person",
-        "aliases": [
-          "Mary Somerville",
-          "Mrs. Somerville"
-        ]
-      },
-      {
-        "canonical_name": "Thomas Edison",
-        "entity_type": "person",
-        "aliases": [
-          "Edison",
-          "T. A. Edison"
-        ]
-      },
-      {
-        "canonical_name": "Guglielmo Marconi",
-        "entity_type": "person",
-        "aliases": [
-          "Marconi",
-          "G. Marconi"
-        ]
-      },
-      {
-        "canonical_name": "John Tyndall",
-        "entity_type": "person",
-        "aliases": [
-          "Tyndall",
-          "Professor Tyndall"
+          "Heinrich Hertz"
         ]
       }
     ],
     "mentions": [
       {
-        "doc_id": "ED_BK_0001",
-        "canonical_name": "Isaac Newton",
-        "confidence": 0.97
+        "doc_id": "ED_0258",
+        "canonical_name": "Einstein, Albert",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED_0177",
+        "canonical_name": "Einstein, Albert",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_0257",
+        "canonical_name": "Faraday, Michael",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_0176",
+        "canonical_name": "Faraday, Michael",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED_BK_0055",
+        "canonical_name": "Maxwell, James Clerk",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED_BK_0085",
+        "canonical_name": "Maxwell, James Clerk",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_BK_0085",
+        "canonical_name": "Newton, Isaac",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_BK_0079",
+        "canonical_name": "Newton, Isaac",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_BK_0079",
+        "canonical_name": "Huygens, Christiaan",
+        "confidence": 0.98
       },
       {
         "doc_id": "ED_BK_0001",
-        "canonical_name": "René Descartes",
-        "confidence": 0.96
-      },
-      {
-        "doc_id": "ED_BK_0001",
-        "canonical_name": "Christiaan Huygens",
-        "confidence": 0.91
-      },
-      {
-        "doc_id": "ED_BK_0001",
-        "canonical_name": "Robert Hooke",
-        "confidence": 0.93
-      },
-      {
-        "doc_id": "ED_BK_0001",
-        "canonical_name": "Galileo Galilei",
-        "confidence": 0.9
-      },
-      {
-        "doc_id": "ED_BK_0001",
-        "canonical_name": "Pierre de Fermat",
-        "confidence": 0.9
-      },
-      {
-        "doc_id": "ED_BK_0001",
-        "canonical_name": "Ole Rømer",
-        "confidence": 0.88
-      },
-      {
-        "doc_id": "ED_BK_0004",
-        "canonical_name": "Heinrich Hertz",
+        "canonical_name": "Huygens, Christiaan",
         "confidence": 0.97
       },
       {
-        "doc_id": "ED_BK_0004",
-        "canonical_name": "Hermann von Helmholtz",
-        "confidence": 0.96
+        "doc_id": "ED_BK_0079",
+        "canonical_name": "Laplace, Pierre-Simon",
+        "confidence": 0.98
       },
       {
-        "doc_id": "ED_BK_0004",
-        "canonical_name": "Lord Kelvin",
-        "confidence": 0.9
+        "doc_id": "ED_BK_0080",
+        "canonical_name": "Laplace, Pierre-Simon",
+        "confidence": 0.99
       },
       {
-        "doc_id": "ED_BK_0004",
-        "canonical_name": "Michael Faraday",
-        "confidence": 0.9
+        "doc_id": "ED_0209",
+        "canonical_name": "Archimedes",
+        "confidence": 0.99
       },
       {
-        "doc_id": "ED_BK_0004",
-        "canonical_name": "Isaac Newton",
-        "confidence": 0.9
-      },
-      {
-        "doc_id": "ED_BK_0004",
-        "canonical_name": "James Clerk Maxwell",
-        "confidence": 0.93
-      },
-      {
-        "doc_id": "ED_BK_0013",
-        "canonical_name": "Michael Faraday",
-        "confidence": 0.9
-      },
-      {
-        "doc_id": "ED_BK_0013",
-        "canonical_name": "James Clerk Maxwell",
-        "confidence": 0.9
-      },
-      {
-        "doc_id": "ED_BK_0019",
-        "canonical_name": "Albert Einstein",
+        "doc_id": "ED_BK_0083",
+        "canonical_name": "Archimedes",
         "confidence": 0.97
       },
       {
-        "doc_id": "ED_BK_0019",
-        "canonical_name": "Hendrik Antoon Lorentz",
-        "confidence": 0.9
+        "doc_id": "ED_BK_0083",
+        "canonical_name": "Aristotle",
+        "confidence": 0.99
       },
       {
-        "doc_id": "ED_BK_0022",
-        "canonical_name": "Euclid",
-        "confidence": 0.95
+        "doc_id": "ED_0211",
+        "canonical_name": "Aristotle",
+        "confidence": 0.99
       },
       {
-        "doc_id": "ED_BK_0022",
-        "canonical_name": "Henri Poincaré",
-        "confidence": 0.9
-      },
-      {
-        "doc_id": "ED_BK_0022",
-        "canonical_name": "Nikolai Lobachevsky",
-        "confidence": 0.9
-      },
-      {
-        "doc_id": "ED_BK_0022",
-        "canonical_name": "Bernhard Riemann",
-        "confidence": 0.85
-      },
-      {
-        "doc_id": "ED_BK_0058",
-        "canonical_name": "James Ussher",
-        "confidence": 0.97
-      },
-      {
-        "doc_id": "ED_BK_0043",
-        "canonical_name": "Alexander von Humboldt",
-        "confidence": 0.97
-      },
-      {
-        "doc_id": "ED_BK_0016",
-        "canonical_name": "Dionysius Lardner",
-        "confidence": 0.97
-      },
-      {
-        "doc_id": "ED_BK_0016",
-        "canonical_name": "Alessandro Volta",
-        "confidence": 0.9
-      },
-      {
-        "doc_id": "ED_BK_0016",
-        "canonical_name": "Luigi Galvani",
-        "confidence": 0.9
-      },
-      {
-        "doc_id": "ED_BK_0016",
-        "canonical_name": "Hans Christian Ørsted",
-        "confidence": 0.88
-      },
-      {
-        "doc_id": "ED_BK_0016",
-        "canonical_name": "André-Marie Ampère",
-        "confidence": 0.88
-      },
-      {
-        "doc_id": "ED_BK_0070",
-        "canonical_name": "William Whewell",
-        "confidence": 0.97
+        "doc_id": "ED_BK_0083",
+        "canonical_name": "Bacon, Francis",
+        "confidence": 0.99
       },
       {
         "doc_id": "ED_BK_0007",
-        "canonical_name": "Mary Somerville",
+        "canonical_name": "Bacon, Francis",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED_BK_0106",
+        "canonical_name": "Descartes, René",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_BK_0001",
+        "canonical_name": "Descartes, René",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED_0177",
+        "canonical_name": "Galileo Galilei",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_0209",
+        "canonical_name": "Galileo Galilei",
         "confidence": 0.97
       },
       {
-        "doc_id": "ED_BK_0037",
-        "canonical_name": "Thomas Edison",
-        "confidence": 0.85
+        "doc_id": "ED_0177",
+        "canonical_name": "Kepler, Johannes",
+        "confidence": 0.99
       },
       {
-        "doc_id": "ED_BK_0037",
-        "canonical_name": "Guglielmo Marconi",
-        "confidence": 0.9
+        "doc_id": "ED_BK_0001",
+        "canonical_name": "Kepler, Johannes",
+        "confidence": 0.97
       },
       {
-        "doc_id": "ED_BK_0011",
-        "canonical_name": "John Tyndall",
-        "confidence": 0.85
+        "doc_id": "ED_0173",
+        "canonical_name": "Copernicus, Nicolaus",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED_0052",
+        "canonical_name": "Franklin, Benjamin",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_0176",
+        "canonical_name": "Franklin, Benjamin",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_0176",
+        "canonical_name": "Coulomb, Charles-Augustin de",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_BK_0089",
+        "canonical_name": "Coulomb, Charles-Augustin de",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "ED_BK_0102",
+        "canonical_name": "Joule, James Prescott",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED_BK_0055",
+        "canonical_name": "Joule, James Prescott",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED_BK_0102",
+        "canonical_name": "Rumford, Count",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED_BK_0102",
+        "canonical_name": "Carnot, Sadi",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_BK_0102",
+        "canonical_name": "Clausius, Rudolf",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_BK_0004",
+        "canonical_name": "Kelvin, Lord",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_BK_0004",
+        "canonical_name": "Helmholtz, Hermann von",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_BK_0012",
+        "canonical_name": "Humboldt, Alexander von",
+        "confidence": 0.96
+      },
+      {
+        "doc_id": "ED_BK_0084",
+        "canonical_name": "Ptolemy, Claudius",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "ED_BK_0084",
+        "canonical_name": "Hipparchus",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "ED_BK_0102",
+        "canonical_name": "Régnault, Henri-Victor",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED_BK_0002",
+        "canonical_name": "Hooke, Robert",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "ED_0052",
+        "canonical_name": "Edison, Thomas Alva",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_0229",
+        "canonical_name": "Marconi, Guglielmo",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_0235",
+        "canonical_name": "Oersted, Hans Christian",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "ED_BK_0004",
+        "canonical_name": "Hertz, Heinrich",
+        "confidence": 0.99
       }
     ]
   },
   "pass2": {
     "frames": [
       {
-        "label": "aether -> relativity / electron field",
+        "label": "aether -> relativistic field",
         "signature_terms": [
-          "luminiferous aether",
-          "ether",
+          "aether",
+          "ether-drift",
           "relativity",
-          "electron"
+          "Michelson-Morley"
         ],
-        "first_seen_at": "2026-01-01T00:00:00Z",
+        "first_seen_at": "1900-01-01T00:00:00Z",
         "propagating_doc_ids": [
-          "ED_0171",
           "ED_BK_0001",
-          "ED_BK_0019",
+          "ED_BK_0014",
+          "ED_BK_0022",
+          "ED_BK_0023",
+          "ED_BK_0024",
+          "ED_0171",
+          "ED_0178",
           "ED_0216",
-          "ED_BK_0094"
+          "ED_0258"
         ]
       },
       {
-        "label": "alchemy -> chemistry",
-        "signature_terms": [
-          "alchemy",
-          "chrysopoeia",
-          "chemistry",
-          "quintessence"
-        ],
-        "first_seen_at": "2026-01-01T00:00:00Z",
-        "propagating_doc_ids": [
-          "ED_0172",
-          "ED_0211",
-          "ED_0231"
-        ]
-      },
-      {
-        "label": "caloric / material heat -> mechanical theory of heat",
+        "label": "caloric -> mechanical theory of heat",
         "signature_terms": [
           "caloric",
           "latent heat",
           "mechanical equivalent",
-          "thermodynamics",
-          "entropy"
+          "thermodynamics"
         ],
-        "first_seen_at": "1867-01-01T00:00:00Z",
+        "first_seen_at": "1900-01-01T00:00:00Z",
         "propagating_doc_ids": [
           "ED_BK_0040",
           "ED_BK_0076",
@@ -3155,83 +3228,104 @@
         ]
       },
       {
-        "label": "electric fluids -> electrons and electromagnetic field",
+        "label": "alchemy -> chemistry",
         "signature_terms": [
-          "electric fluid",
-          "corpuscle",
-          "electron",
-          "dielectric",
-          "field"
+          "quintessence",
+          "transmutation",
+          "chrysopoeia",
+          "chemistry"
         ],
-        "first_seen_at": "1873-01-01T00:00:00Z",
+        "first_seen_at": "1900-01-01T00:00:00Z",
         "propagating_doc_ids": [
-          "ED_BK_0025",
-          "ED_BK_0034",
-          "ED_BK_0085",
-          "ED_BK_0094"
+          "ED_0211",
+          "ED_0172",
+          "ED_0231"
         ]
       },
       {
-        "label": "miasma / equivocal generation -> germ theory and immunology",
+        "label": "miasma and equivocal generation -> germ theory",
         "signature_terms": [
           "miasma",
+          "night air",
           "equivocal generation",
           "germ theory",
-          "bacteria",
-          "immunity"
+          "immunology"
         ],
-        "first_seen_at": "2026-01-01T00:00:00Z",
+        "first_seen_at": "1900-01-01T00:00:00Z",
         "propagating_doc_ids": [
           "ED_0207",
-          "ED_BK_0067",
-          "ED_BK_0069",
-          "ED_0206"
+          "ED_0206",
+          "ED_0184",
+          "ED_BK_0064"
         ]
       },
       {
-        "label": "metallic / bimetallic standard -> central-bank fiat money",
+        "label": "four elements/quintessence -> atoms and electrons",
+        "signature_terms": [
+          "quintessence",
+          "element",
+          "atom",
+          "electron",
+          "corpuscle"
+        ],
+        "first_seen_at": "1900-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED_0211",
+          "ED_0174",
+          "ED_BK_0025",
+          "ED_BK_0035"
+        ]
+      },
+      {
+        "label": "Cassinian oblong earth -> Newtonian oblate earth",
+        "signature_terms": [
+          "oblatum",
+          "oblongum",
+          "ellipticity",
+          "figure of the earth"
+        ],
+        "first_seen_at": "1900-01-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "ED_BK_0079",
+          "ED_BK_0080",
+          "ED_BK_0081"
+        ]
+      },
+      {
+        "label": "gold standard -> fiat central banking",
         "signature_terms": [
           "gold standard",
-          "bimetallism",
+          "convertibility",
           "central bank",
           "fiat currency",
-          "Federal Reserve"
+          "inflation"
         ],
-        "first_seen_at": "2026-01-01T00:00:00Z",
+        "first_seen_at": "1900-01-01T00:00:00Z",
         "propagating_doc_ids": [
           "ED_0180",
           "ED_0182",
           "ED_0201",
-          "ED_0210"
+          "ED_0181",
+          "ED_0219"
         ]
       },
       {
-        "label": "absolute sovereign immunity -> rule-of-law and restrictive state immunity",
+        "label": "Julian calendar -> Gregorian calendar",
         "signature_terms": [
-          "rex non potest peccare",
-          "crown immunity",
-          "state immunity",
-          "restrictive immunity"
+          "old style",
+          "new style",
+          "Julian year",
+          "Gregorian calendar",
+          "intercalation"
         ],
-        "first_seen_at": "2026-01-01T00:00:00Z",
+        "first_seen_at": "1900-01-01T00:00:00Z",
         "propagating_doc_ids": [
-          "ED_0193"
-        ]
-      },
-      {
-        "label": "sacred / biblical chronology -> technical scientific chronology",
-        "signature_terms": [
-          "Annals of the World",
-          "Julian period",
-          "chronology",
-          "calendar"
-        ],
-        "first_seen_at": "1825-01-01T00:00:00Z",
-        "propagating_doc_ids": [
-          "ED_BK_0058",
           "ED_BK_0082",
-          "ED_0175",
-          "ED_0230"
+          "ED_BK_0083",
+          "ED_BK_0084",
+          "ED_0230",
+          "ED_0188",
+          "ED_0175"
         ]
       }
     ]
@@ -3239,58 +3333,85 @@
   "pass3": {
     "omissions": [
       {
-        "outlet_doc_id": "ED_0188",
-        "primary_source_doc_id": "ED_0230",
-        "omitted_fact": "Julian reform's 14-month 'year of confusion'",
-        "primary_quote": "the year 707 (46 B.C.), called from this circumstance the year of confusion, contained 14 months."
+        "outlet_doc_id": "ED_0171",
+        "primary_source_doc_id": "ED_BK_0001",
+        "omitted_fact": "Whittaker's history states that the aether is the sole real occupant of space; the 2026 entry compresses 'aether' into a disambiguation list of historical and postulated media.",
+        "primary_quote": "The aether is the solitary tenant of the universe, save for that infinitesimal fraction of space which is occupied by ordinary matter.",
+        "verification_tier": "normalized_exact",
+        "context_before": "space;  around  and  between  them  is  an  incessant \nconveyance  and  transformation  of  energy.  To  the  vehicle  of  this \nactivity  the  name  aetlier  has  been  given.",
+        "context_after": "Hence  arises  a  problem  which  has  long  engaged \nattention,  and  is  not  yet  completely  solved :  What  relation \nsubsists  between  the  medium  which  fills  the  inte"
+      },
+      {
+        "outlet_doc_id": "ED_0173",
+        "primary_source_doc_id": "ED_BK_0007",
+        "omitted_fact": "Somerville presents astronomy as the unifying science of all physical knowledge; the 2026 article treats it as one specialized natural science among others, with a list of subfields.",
+        "primary_quote": "Astronomy affords the most extensive example of the connection of the physical sciences.",
+        "verification_tier": "normalized_exact",
+        "context_before": "ind  of  man  is  raised  from  low  and  perishable \nobjects,  and  prepared  for  those  high  destinies  which  are  appointed \nfor  all  those  who  are  capable  of  them.\"",
+        "context_after": "In  it  are  combined  the  sciences  of \nnumber  and  quantity,  of  rest  and  motion.  In  it  we  perceive  the \noperation  of  a  force  which  is  mixed  up  with  everythi"
+      },
+      {
+        "outlet_doc_id": "ED_0174",
+        "primary_source_doc_id": "ED_BK_0026",
+        "omitted_fact": "Thomson's term 'corpuscle' is erased from the 2026 atom article, where the same entities are named 'electrons' and classed among subatomic particles.",
+        "primary_quote": "I have proposed the name corpuscle for these units of negative electricity. These corpuscles are the same however the electrification may have arisen or wherever they may be found.",
+        "verification_tier": "normalized_exact",
+        "context_before": "one- \nthousandth  part  of  the  mass  of  hydrogen  atom ; \nthe  mass  was  for  a  long  time  regarded  as  the  small- \nest mass  able  to  have  an  independent  existence.",
+        "context_after": "Negative \nelectricity,  in  a  gas  at  a  low  pressure,  has  thus  a \nstructure  analogous  to  that  of  a  gas,  the  corpuscles \ntaking  the  place  of  the  molecules.  Th"
       },
       {
         "outlet_doc_id": "ED_0188",
         "primary_source_doc_id": "ED_0230",
-        "omitted_fact": "Nicene rule fixing Easter to the Sunday after the first full moon following the vernal equinox",
-        "primary_quote": "Easter should be solemnized on the Sunday following the first full moon after the vernal equinox"
+        "omitted_fact": "The Americana explains the calendar as a pontifical proclamation tied to the new moon; the 2026 article reduces this to a one-clause etymology and treats the calendar as an abstract arithmetic system.",
+        "primary_quote": "it was the custom of the pontifex maximus, on the first day of the month, which began with the new moon, to proclaim (calare) the month",
+        "verification_tier": "normalized_exact",
+        "context_before": "a system of dividing time\ninto years, months, weeks and days for use in\ncivil life, or a register of these or similar\ndivisions. Among the old Romans, for want of\nsuch a register,",
+        "context_after": ", with the festivals\noccurring in it. Hence, calendæ (the first of\nthe month) and calendar. The periodical\noccurrence of certain natural phenomena gave rise\nto the first division o"
       },
       {
-        "outlet_doc_id": "ED_0188",
-        "primary_source_doc_id": "ED_0230",
-        "omitted_fact": "Attribution of the Gregorian reform to Aloysius Lilius",
-        "primary_quote": "Luigi Lilio Ghiraldi, frequently called Aloysius Lilius, a physician of Verona, projected a plan for amending the calendar"
+        "outlet_doc_id": "ED_0183",
+        "primary_source_doc_id": "ED_0212",
+        "omitted_fact": "The 1922 entry defines propaganda as an institution (the Roman congregation); the 2026 article defines it as a form of mass communication and persuasion, mentioning the ecclesiastical origin only as etymology.",
+        "primary_quote": "The term \"propaganda,\" often wrongly used as a plural word, means properly an organization or association for the spreading of particular beliefs or opinions",
+        "verification_tier": "exact",
+        "context_before": "nce to generate, reproduce and generally to extend or increase. It is in this sense that \"propagation\" is used of the spreading or dissemination of doctrines, ideas, opinions, &c.",
+        "context_after": ", and is an adaptation of the name of that committee of cardinals in the Roman curia which supervises foreign missions, the full title being Congregatio de propaganda fide."
       },
       {
-        "outlet_doc_id": "ED_0188",
-        "primary_source_doc_id": "ED_0230",
-        "omitted_fact": "Exact date of the Hijra epoch",
-        "primary_quote": "It corresponds with 15 July 622 of the Christian era."
+        "outlet_doc_id": "ED_0172",
+        "primary_source_doc_id": "ED_0231",
+        "omitted_fact": "The Americana's Hitchcock notice treats alchemy as a symbolic humanism divorced from gold-making; the 2026 article reframes alchemy as a proto-scientific and esoteric tradition whose aims included chrysopoeia.",
+        "primary_quote": "In 1855 he printed for private circulation a pamphlet in support of his opinion that genuine alchemy was not an art for making gold, but that the alchemists were students of man",
+        "verification_tier": "normalized_exact",
+        "context_before": "fice he continued until 1833. He\nserved in Florida against the Indians, and in\nthe war with Mexico, where he received two\nbrevets, one as colonel and another as brigadier-general.",
+        "context_after": ", whose perfection was symbolized by their\n‘philosophers stone.’ He subsequently\npublished ‘Remarks upon Alchemy and the\nAlchemists’ (1857); ‘Swedenborg a Hermetic\nPhilosopher’ (18"
       },
       {
-        "outlet_doc_id": "ED_0188",
-        "primary_source_doc_id": "ED_0230",
-        "omitted_fact": "England's 1752 eleven-day drop",
-        "primary_quote": "the day after 2d September becoming the 14th"
+        "outlet_doc_id": "ED_0203",
+        "primary_source_doc_id": "ED_0252",
+        "omitted_fact": "The caveat, a central patent-office instrument in the 1920 Americana account, is completely absent from the 2026 patent article, which lists only modern examination and opposition procedures.",
+        "primary_quote": "The law providing for the filing of caveats was repealed by Congress in 1910.",
+        "verification_tier": "normalized_exact",
+        "context_before": "If no interfering application is filed,\nthe caveator's rights remain valid for one year,\nand may be renewed at the end of that term,\nfor one year more, on payment of a second\nfee.",
+        "context_after": "Other uses of the caveat are to prohibit (without\nnotice to the caveator) the admission of a\nwill to probate, the enrolment of a decree in\nchancery, the grant of letters testament"
       },
       {
-        "outlet_doc_id": "ED_0188",
-        "primary_source_doc_id": "ED_0230",
-        "omitted_fact": "Russia and Greece still on the Julian calendar, then 13 days behind",
-        "primary_quote": "Russia and Greece still adhere to the Julian calendar"
+        "outlet_doc_id": "ED_0181",
+        "primary_source_doc_id": "ED_0219",
+        "omitted_fact": "The 1922 Britannica insists on distinguishing inflation from a general price rise caused by scarcity; the 2026 article defines inflation precisely as a rise in the average price level and treats monetary inflation as its original sense.",
+        "primary_quote": "It is sometimes used as equivalent to a general rise in prices, but a general rise in prices may be due to causes primarily associated with commodities, e.g. scarcity.",
+        "verification_tier": "exact",
+        "context_before": "INFLATION.— As with most economic terms in popular use, analysis shows that \"inflation\" has different meanings with varying contexts.",
+        "context_after": "Even if the term is confined to money (metallic and representative) it is possible that a general rise of prices may take place which although due to monetary causes cannot proper"
       },
       {
-        "outlet_doc_id": "ED_0188",
-        "primary_source_doc_id": "ED_0230",
-        "omitted_fact": "Mosaic divine-command explanation for the seven-day week",
-        "primary_quote": "has been attributed to the divine command to Moses in regard to the observation of the seventh day as a day of rest."
-      },
-      {
-        "outlet_doc_id": "ED_0188",
-        "primary_source_doc_id": "ED_0230",
-        "omitted_fact": "Solon's alternating 29- and 30-day months, totaling 354 days",
-        "primary_quote": "The Greeks in the time of Solon had a year of 12 months alternately of 29 and 30 days, the total number of days being 354"
-      },
-      {
-        "outlet_doc_id": "ED_0188",
-        "primary_source_doc_id": "ED_0230",
-        "omitted_fact": "'Mohammedan' terminology replaced by 'Islamic'/'Hijri'",
-        "primary_quote": "The Mohammedans employ a lunar year of 354 days and 12 lunar months"
+        "outlet_doc_id": "ED_0178",
+        "primary_source_doc_id": "ED_0258",
+        "omitted_fact": "The 1921 biography makes Einstein's motivating problem the ether-drift experiment; the 2026 relativity entry drops Einstein's name and the aether from its headings and attributes special relativity jointly to Einstein, Poincaré, and Lorentz.",
+        "primary_quote": "Einstein came into prominence through his theory of relativity, which grew out of his participation in the effort to explain the Michelson-Morley experiment, on the so-called ether-drift of the earth and its negative result.",
+        "verification_tier": "normalized_exact",
+        "context_before": "rsity of Prague. Later he\nheld a research position in an institution\naffiliated with the University of Berlin.\nIn 1914 he protested against the manifesto\nof the German professors.",
+        "context_after": "The principle of the\ntheory is the conception of time as a\nfourth dimension. His theory of\nrelativity was published in 1905 in a book,\n“Annalen der Physik.” It was further\nexpound"
       }
     ]
   }

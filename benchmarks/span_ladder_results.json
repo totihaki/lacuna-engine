@@ -1007,6 +1007,114 @@
           }
         ]
       }
+    },
+    {
+      "condition": "4M_single_pass_trial2_with_neg_controls",
+      "provider": "subq",
+      "model": "subq-savant-1.4",
+      "window_tokens": 4000000,
+      "telemetry": {
+        "prompt_tokens": 3854729,
+        "cached_tokens": 0,
+        "completion_tokens": 2739,
+        "reasoning_tokens": 1544,
+        "ttft_ms": 759330,
+        "elapsed_ms": 794961
+      },
+      "score": {
+        "exact_hits": 12,
+        "total_needles": 12,
+        "recall_pct": 100.0,
+        "by_span_class": {
+          "S1": {
+            "hits": 3,
+            "total": 3
+          },
+          "S2": {
+            "hits": 3,
+            "total": 3
+          },
+          "S3": {
+            "hits": 3,
+            "total": 3
+          },
+          "S4": {
+            "hits": 3,
+            "total": 3
+          }
+        },
+        "matches": [
+          {
+            "id": "S1_01_tonnage",
+            "span_class": "S1",
+            "hit": true
+          },
+          {
+            "id": "S1_02_canal_toll",
+            "span_class": "S1",
+            "hit": true
+          },
+          {
+            "id": "S1_03_mint_weight",
+            "span_class": "S1",
+            "hit": true
+          },
+          {
+            "id": "S2_01_treaty_clause",
+            "span_class": "S2",
+            "hit": true
+          },
+          {
+            "id": "S2_02_quarantine",
+            "span_class": "S2",
+            "hit": true
+          },
+          {
+            "id": "S2_03_rail_bond",
+            "span_class": "S2",
+            "hit": true
+          },
+          {
+            "id": "S3_01_mint_assay",
+            "span_class": "S3",
+            "hit": true
+          },
+          {
+            "id": "S3_02_expedition",
+            "span_class": "S3",
+            "hit": true
+          },
+          {
+            "id": "S3_03_cable",
+            "span_class": "S3",
+            "hit": true
+          },
+          {
+            "id": "S4_01_bond_default",
+            "span_class": "S4",
+            "hit": true
+          },
+          {
+            "id": "S4_02_bank_suspension",
+            "span_class": "S4",
+            "hit": true
+          },
+          {
+            "id": "S4_03_falkland_garrison",
+            "span_class": "S4",
+            "hit": true
+          }
+        ],
+        "negative_controls_total": 4,
+        "false_positives_on_controls": 0,
+        "false_positive_rate_pct": 0.0,
+        "matched_control_ids": []
+      },
+      "unit_economics": {
+        "est_single_pass_usd": 0.3855,
+        "est_3pass_cached_usd": 0.4626,
+        "usd_per_verified_hit": 0.0321
+      }
     }
   ],
   "c3_rag": {
