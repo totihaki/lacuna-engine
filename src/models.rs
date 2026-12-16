@@ -107,17 +107,43 @@ where
     Ok(DateTime::<Utc>::from_naive_utc_and_offset(fallback, Utc))
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum VerificationTier {
+    Exact,
+    NormalizedExact,
+    Rejected,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RejectedAuditEntry {
+    pub kind: String, // "mention" | "frame_edge" | "omission_id" | "omission_quote"
+    pub doc_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub secondary_doc_id: Option<String>,
+    pub claim: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quote: Option<String>,
+    pub reason: String,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Pass3OmissionOutput {
     pub omissions: Vec<ExtractedOmission>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ExtractedOmission {
     pub outlet_doc_id: String,
     pub primary_source_doc_id: String,
     pub omitted_fact: String,
     pub primary_quote: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub verification_tier: Option<VerificationTier>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub context_before: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub context_after: Option<String>,
 }
 
 /// Audit metrics returned by the Citation Firewall after writeback.
@@ -133,6 +159,14 @@ pub struct FirewallReport {
     pub rejected_omissions: usize,
     #[serde(default)]
     pub rejected_unverified_quotes: usize,
+    #[serde(default)]
+    pub omission_candidates_total: usize,
+    #[serde(default)]
+    pub verified_exact: usize,
+    #[serde(default)]
+    pub verified_normalized: usize,
+    #[serde(default)]
+    pub rejected_audit_log: Vec<RejectedAuditEntry>,
 }
 
 /// Complete serializable output bundle for viewer and Track B forensic reports.

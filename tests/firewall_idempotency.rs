@@ -203,24 +203,28 @@ async fn firewall_rejects_hallucinations_and_updates_edges_idempotently() {
                         primary_source_doc_id: "doc:primary_01".into(),
                         omitted_fact: "Sunset clause expires in 2028".into(),
                         primary_quote: "Article 14: expires Dec 2028.".into(),
+                        ..Default::default()
                     },
                     ExtractedOmission {
                         outlet_doc_id: "doc:outlet_a".into(),
                         primary_source_doc_id: "doc:nonexistent_filing".into(),
                         omitted_fact: "Invented clause".into(),
                         primary_quote: "N/A".into(),
+                        ..Default::default()
                     },
                     ExtractedOmission {
                         outlet_doc_id: "doc:outlet_a".into(),
                         primary_source_doc_id: "doc:outlet_a".into(),
                         omitted_fact: "Self loop".into(),
                         primary_quote: "N/A".into(),
+                        ..Default::default()
                     },
                     ExtractedOmission {
                         outlet_doc_id: "doc:outlet_a".into(),
                         primary_source_doc_id: "doc:primary_01".into(),
                         omitted_fact: "Valid DOC_IDs but fabricated quote".into(),
                         primary_quote: "This sentence never appears anywhere in the primary filing.".into(),
+                        ..Default::default()
                     },
                 ],
             },
@@ -266,12 +270,14 @@ async fn firewall_rejects_hallucinations_and_updates_edges_idempotently() {
                     primary_source_doc_id: "doc:primary_01".into(),
                     omitted_fact: "Sunset clause expires in 2028".into(),
                     primary_quote: "Article 14: expires Dec 2028.".into(),
+                    ..Default::default()
                 },
                 ExtractedOmission {
                     outlet_doc_id: "doc:outlet_a".into(),
                     primary_source_doc_id: "doc:primary_01".into(),
                     omitted_fact: "Valid DOC_IDs but fabricated quote".into(),
                     primary_quote: "This sentence never appears anywhere in the primary filing.".into(),
+                    ..Default::default()
                 },
             ],
         },
@@ -282,6 +288,9 @@ async fn firewall_rejects_hallucinations_and_updates_edges_idempotently() {
     assert_eq!(mem_validated.accepted_pass3.omissions.len(), mem_validated.report.accepted_omissions);
     assert_eq!(mem_validated.accepted_pass3.omissions.len(), 1);
     assert_eq!(mem_validated.accepted_pass3.omissions[0].omitted_fact, "Sunset clause expires in 2028");
+    assert_eq!(mem_validated.report.omission_candidates_total, 2);
+    assert_eq!(mem_validated.report.verified_exact, 1);
+    assert_eq!(mem_validated.report.rejected_audit_log.len(), 3);
 
     // RUN 2: Re-run the same LockedDossier with updated values + a 2nd distinct omission
     let firewall_v2 = CitationFirewall::new(db.clone(), "subq-savant-1.4-run2");
@@ -322,12 +331,14 @@ async fn firewall_rejects_hallucinations_and_updates_edges_idempotently() {
                         primary_source_doc_id: "doc:primary_01".into(),
                         omitted_fact: "Sunset clause expires in 2028".into(),
                         primary_quote: "Article 14(2): full sunset on 31 Dec 2028.".into(),
+                        ..Default::default()
                     },
                     ExtractedOmission {
                         outlet_doc_id: "doc:outlet_a".into(),
                         primary_source_doc_id: "doc:primary_01".into(),
                         omitted_fact: "Exemption for sovereign debt issuers".into(),
                         primary_quote: "Annex II excludes sovereign bonds.".into(),
+                        ..Default::default()
                     },
                 ],
             },
