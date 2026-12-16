@@ -1,0 +1,1542 @@
+{
+  "batch_id": "batch_01a27d0d46fb73809d20feb46d98c6de",
+  "doc_count": 107,
+  "approx_tokens": 3601113,
+  "doc_sources": [
+    {
+      "doc_id": "S0001",
+      "source": "SVB_8-K_2018-01-25",
+      "published_at": "2018-01-25T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1105
+    },
+    {
+      "doc_id": "S0002",
+      "source": "SVB_8-K_2018-01-31",
+      "published_at": "2018-01-31T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1024
+    },
+    {
+      "doc_id": "S0003",
+      "source": "SVB_10-K_2018-02-28",
+      "published_at": "2018-02-28T00:00:00Z",
+      "doc_type": "sec_10k",
+      "approx_tokens": 189114
+    },
+    {
+      "doc_id": "S0004",
+      "source": "SVB_DEF 14A_2018-03-08",
+      "published_at": "2018-03-08T00:00:00Z",
+      "doc_type": "sec_def 14a",
+      "approx_tokens": 77773
+    },
+    {
+      "doc_id": "S0005",
+      "source": "SVB_8-K_2018-04-26",
+      "published_at": "2018-04-26T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1091
+    },
+    {
+      "doc_id": "S0006",
+      "source": "SVB_8-K_2018-04-30",
+      "published_at": "2018-04-30T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1394
+    },
+    {
+      "doc_id": "S0007",
+      "source": "SVB_8-K_2018-05-04",
+      "published_at": "2018-05-04T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1012
+    },
+    {
+      "doc_id": "S0008",
+      "source": "SVB_10-Q_2018-05-08",
+      "published_at": "2018-05-08T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 89813
+    },
+    {
+      "doc_id": "S0009",
+      "source": "SVB_8-K_2018-07-26",
+      "published_at": "2018-07-26T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1089
+    },
+    {
+      "doc_id": "S0010",
+      "source": "SVB_8-K_2018-07-27",
+      "published_at": "2018-07-27T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1014
+    },
+    {
+      "doc_id": "S0011",
+      "source": "SVB_10-Q_2018-08-07",
+      "published_at": "2018-08-07T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 101309
+    },
+    {
+      "doc_id": "S0012",
+      "source": "SVB_8-K_2018-10-25",
+      "published_at": "2018-10-25T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1000
+    },
+    {
+      "doc_id": "S0013",
+      "source": "SVB_8-K_2018-11-02",
+      "published_at": "2018-11-02T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1016
+    },
+    {
+      "doc_id": "S0014",
+      "source": "SVB_10-Q_2018-11-09",
+      "published_at": "2018-11-09T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 103870
+    },
+    {
+      "doc_id": "S0015",
+      "source": "SVB_8-K_2018-11-13",
+      "published_at": "2018-11-13T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 12394
+    },
+    {
+      "doc_id": "S0016",
+      "source": "SVB_8-K_2018-11-13",
+      "published_at": "2018-11-13T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2730
+    },
+    {
+      "doc_id": "S0017",
+      "source": "SVB_8-K_2018-12-04",
+      "published_at": "2018-12-04T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2580
+    },
+    {
+      "doc_id": "S0018",
+      "source": "SVB_8-K_2019-01-04",
+      "published_at": "2019-01-04T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2626
+    },
+    {
+      "doc_id": "S0019",
+      "source": "SVB_8-K_2019-01-10",
+      "published_at": "2019-01-10T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2792
+    },
+    {
+      "doc_id": "S0020",
+      "source": "SVB_8-K_2019-01-24",
+      "published_at": "2019-01-24T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1006
+    },
+    {
+      "doc_id": "S0021",
+      "source": "SVB_8-K_2019-02-01",
+      "published_at": "2019-02-01T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1024
+    },
+    {
+      "doc_id": "S0022",
+      "source": "SVB_8-K_2019-02-20",
+      "published_at": "2019-02-20T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1801
+    },
+    {
+      "doc_id": "S0023",
+      "source": "SVB_10-K_2019-02-28",
+      "published_at": "2019-02-28T00:00:00Z",
+      "doc_type": "sec_10k",
+      "approx_tokens": 194664
+    },
+    {
+      "doc_id": "S0024",
+      "source": "SVB_DEF 14A_2019-03-11",
+      "published_at": "2019-03-11T00:00:00Z",
+      "doc_type": "sec_def 14a",
+      "approx_tokens": 112293
+    },
+    {
+      "doc_id": "S0025",
+      "source": "SVB_8-K_2019-03-29",
+      "published_at": "2019-03-29T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1259
+    },
+    {
+      "doc_id": "S0026",
+      "source": "SVB_8-K_2019-04-25",
+      "published_at": "2019-04-25T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 995
+    },
+    {
+      "doc_id": "S0027",
+      "source": "SVB_8-K_2019-04-29",
+      "published_at": "2019-04-29T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1712
+    },
+    {
+      "doc_id": "S0028",
+      "source": "SVB_8-K_2019-04-29",
+      "published_at": "2019-04-29T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1014
+    },
+    {
+      "doc_id": "S0029",
+      "source": "SVB_10-Q_2019-05-09",
+      "published_at": "2019-05-09T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 96224
+    },
+    {
+      "doc_id": "S0030",
+      "source": "SVB_8-K_2019-07-25",
+      "published_at": "2019-07-25T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 12237
+    },
+    {
+      "doc_id": "S0031",
+      "source": "SVB_8-K_2019-08-02",
+      "published_at": "2019-08-02T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1082
+    },
+    {
+      "doc_id": "S0032",
+      "source": "SVB_10-Q_2019-08-09",
+      "published_at": "2019-08-09T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 108388
+    },
+    {
+      "doc_id": "S0033",
+      "source": "SVB_8-K_2019-09-03",
+      "published_at": "2019-09-03T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1355
+    },
+    {
+      "doc_id": "S0034",
+      "source": "SVB_8-K_2019-09-12",
+      "published_at": "2019-09-12T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2548
+    },
+    {
+      "doc_id": "S0035",
+      "source": "SVB_8-K_2019-10-24",
+      "published_at": "2019-10-24T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1243
+    },
+    {
+      "doc_id": "S0036",
+      "source": "SVB_8-K_2019-11-05",
+      "published_at": "2019-11-05T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1100
+    },
+    {
+      "doc_id": "S0037",
+      "source": "SVB_10-Q_2019-11-12",
+      "published_at": "2019-11-12T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 111782
+    },
+    {
+      "doc_id": "S0038",
+      "source": "SVB_8-K_2019-11-15",
+      "published_at": "2019-11-15T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2462
+    },
+    {
+      "doc_id": "S0039",
+      "source": "SVB_8-K_2019-12-09",
+      "published_at": "2019-12-09T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2471
+    },
+    {
+      "doc_id": "S0040",
+      "source": "SVB_8-K_2019-12-18",
+      "published_at": "2019-12-18T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1129
+    },
+    {
+      "doc_id": "S0041",
+      "source": "SVB_8-K_2020-01-23",
+      "published_at": "2020-01-23T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1203
+    },
+    {
+      "doc_id": "S0042",
+      "source": "SVB_8-K_2020-01-31",
+      "published_at": "2020-01-31T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1164
+    },
+    {
+      "doc_id": "S0043",
+      "source": "SVB_8-K_2020-02-14",
+      "published_at": "2020-02-14T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1017
+    },
+    {
+      "doc_id": "S0044",
+      "source": "SVB_10-K_2020-02-28",
+      "published_at": "2020-02-28T00:00:00Z",
+      "doc_type": "sec_10k",
+      "approx_tokens": 193524
+    },
+    {
+      "doc_id": "S0045",
+      "source": "SVB_DEF 14A_2020-03-09",
+      "published_at": "2020-03-09T00:00:00Z",
+      "doc_type": "sec_def 14a",
+      "approx_tokens": 82856
+    },
+    {
+      "doc_id": "S0046",
+      "source": "SVB_8-K_2020-04-03",
+      "published_at": "2020-04-03T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1241
+    },
+    {
+      "doc_id": "S0047",
+      "source": "SVB_8-K_2020-04-23",
+      "published_at": "2020-04-23T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1369
+    },
+    {
+      "doc_id": "S0048",
+      "source": "SVB_8-K_2020-04-27",
+      "published_at": "2020-04-27T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1494
+    },
+    {
+      "doc_id": "S0049",
+      "source": "SVB_8-K_2020-05-01",
+      "published_at": "2020-05-01T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1242
+    },
+    {
+      "doc_id": "S0050",
+      "source": "SVB_10-Q_2020-05-11",
+      "published_at": "2020-05-11T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 117734
+    },
+    {
+      "doc_id": "S0051",
+      "source": "SVB_8-K_2020-05-11",
+      "published_at": "2020-05-11T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2555
+    },
+    {
+      "doc_id": "S0052",
+      "source": "SVB_8-K_2020-06-05",
+      "published_at": "2020-06-05T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1886
+    },
+    {
+      "doc_id": "S0053",
+      "source": "SVB_8-K_2020-07-23",
+      "published_at": "2020-07-23T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1364
+    },
+    {
+      "doc_id": "S0054",
+      "source": "SVB_10-Q_2020-08-07",
+      "published_at": "2020-08-07T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 126041
+    },
+    {
+      "doc_id": "S0055",
+      "source": "SVB_8-K_2020-08-07",
+      "published_at": "2020-08-07T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1454
+    },
+    {
+      "doc_id": "S0056",
+      "source": "SVB_8-K_2020-10-22",
+      "published_at": "2020-10-22T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2708
+    },
+    {
+      "doc_id": "S0057",
+      "source": "SVB_8-K_2020-10-22",
+      "published_at": "2020-10-22T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1409
+    },
+    {
+      "doc_id": "S0058",
+      "source": "SVB_10-Q_2020-11-05",
+      "published_at": "2020-11-05T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 125992
+    },
+    {
+      "doc_id": "S0059",
+      "source": "SVB_8-K_2021-01-04",
+      "published_at": "2021-01-04T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 23013
+    },
+    {
+      "doc_id": "S0060",
+      "source": "SVB_8-K_2021-01-08",
+      "published_at": "2021-01-08T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 5533
+    },
+    {
+      "doc_id": "S0061",
+      "source": "SVB_8-K_2021-01-21",
+      "published_at": "2021-01-21T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1409
+    },
+    {
+      "doc_id": "S0062",
+      "source": "SVB_8-K_2021-02-02",
+      "published_at": "2021-02-02T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 3508
+    },
+    {
+      "doc_id": "S0063",
+      "source": "SVB_8-K_2021-02-26",
+      "published_at": "2021-02-26T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2274
+    },
+    {
+      "doc_id": "S0064",
+      "source": "SVB_10-K_2021-03-01",
+      "published_at": "2021-03-01T00:00:00Z",
+      "doc_type": "sec_10k",
+      "approx_tokens": 227090
+    },
+    {
+      "doc_id": "S0065",
+      "source": "SVB_DEF 14A_2021-03-04",
+      "published_at": "2021-03-04T00:00:00Z",
+      "doc_type": "sec_def 14a",
+      "approx_tokens": 82602
+    },
+    {
+      "doc_id": "S0066",
+      "source": "SVB_8-K_2021-03-22",
+      "published_at": "2021-03-22T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 10856
+    },
+    {
+      "doc_id": "S0067",
+      "source": "SVB_8-K_2021-03-25",
+      "published_at": "2021-03-25T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1446
+    },
+    {
+      "doc_id": "S0068",
+      "source": "SVB_8-K_2021-04-14",
+      "published_at": "2021-04-14T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1552
+    },
+    {
+      "doc_id": "S0069",
+      "source": "SVB_8-K_2021-04-22",
+      "published_at": "2021-04-22T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1407
+    },
+    {
+      "doc_id": "S0070",
+      "source": "SVB_8-K_2021-04-26",
+      "published_at": "2021-04-26T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1598
+    },
+    {
+      "doc_id": "S0071",
+      "source": "SVB_8-K_2021-04-27",
+      "published_at": "2021-04-27T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 5771
+    },
+    {
+      "doc_id": "S0072",
+      "source": "SVB_8-K_2021-04-30",
+      "published_at": "2021-04-30T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 5751
+    },
+    {
+      "doc_id": "S0073",
+      "source": "SVB_10-Q_2021-05-10",
+      "published_at": "2021-05-10T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 112670
+    },
+    {
+      "doc_id": "S0074",
+      "source": "SVB_8-K_2021-05-13",
+      "published_at": "2021-05-13T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 3489
+    },
+    {
+      "doc_id": "S0075",
+      "source": "SVB_8-K_2021-07-01",
+      "published_at": "2021-07-01T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2929
+    },
+    {
+      "doc_id": "S0076",
+      "source": "SVB_8-K_2021-07-22",
+      "published_at": "2021-07-22T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1501
+    },
+    {
+      "doc_id": "S0077",
+      "source": "SVB_10-Q_2021-08-06",
+      "published_at": "2021-08-06T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 118903
+    },
+    {
+      "doc_id": "S0078",
+      "source": "SVB_8-K_2021-08-12",
+      "published_at": "2021-08-12T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1376
+    },
+    {
+      "doc_id": "S0079",
+      "source": "SVB_8-K_2021-10-21",
+      "published_at": "2021-10-21T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1511
+    },
+    {
+      "doc_id": "S0080",
+      "source": "SVB_8-K_2021-10-28",
+      "published_at": "2021-10-28T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 3936
+    },
+    {
+      "doc_id": "S0081",
+      "source": "SVB_10-Q_2021-11-08",
+      "published_at": "2021-11-08T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 124888
+    },
+    {
+      "doc_id": "S0082",
+      "source": "SVB_8-K_2021-11-09",
+      "published_at": "2021-11-09T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2679
+    },
+    {
+      "doc_id": "S0083",
+      "source": "SVB_8-K_2022-01-20",
+      "published_at": "2022-01-20T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1705
+    },
+    {
+      "doc_id": "S0084",
+      "source": "SVB_8-K_2022-02-25",
+      "published_at": "2022-02-25T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1331
+    },
+    {
+      "doc_id": "S0085",
+      "source": "SVB_10-K_2022-03-01",
+      "published_at": "2022-03-01T00:00:00Z",
+      "doc_type": "sec_10k",
+      "approx_tokens": 217450
+    },
+    {
+      "doc_id": "S0086",
+      "source": "SVB_DEF 14A_2022-03-04",
+      "published_at": "2022-03-04T00:00:00Z",
+      "doc_type": "sec_def 14a",
+      "approx_tokens": 88430
+    },
+    {
+      "doc_id": "S0087",
+      "source": "SVB_8-K_2022-04-21",
+      "published_at": "2022-04-21T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1678
+    },
+    {
+      "doc_id": "S0088",
+      "source": "SVB_8-K_2022-04-22",
+      "published_at": "2022-04-22T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1693
+    },
+    {
+      "doc_id": "S0089",
+      "source": "SVB_8-K_2022-04-29",
+      "published_at": "2022-04-29T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2142
+    },
+    {
+      "doc_id": "S0090",
+      "source": "SVB_10-Q_2022-05-06",
+      "published_at": "2022-05-06T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 100478
+    },
+    {
+      "doc_id": "S0091",
+      "source": "SVB_8-K_2022-07-21",
+      "published_at": "2022-07-21T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1685
+    },
+    {
+      "doc_id": "S0092",
+      "source": "SVB_10-Q_2022-08-08",
+      "published_at": "2022-08-08T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 112703
+    },
+    {
+      "doc_id": "S0093",
+      "source": "SVB_8-K_2022-09-12",
+      "published_at": "2022-09-12T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1280
+    },
+    {
+      "doc_id": "S0094",
+      "source": "SVB_8-K_2022-09-14",
+      "published_at": "2022-09-14T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2659
+    },
+    {
+      "doc_id": "S0095",
+      "source": "SVB_8-K_2022-10-20",
+      "published_at": "2022-10-20T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1702
+    },
+    {
+      "doc_id": "S0096",
+      "source": "SVB_10-Q_2022-11-07",
+      "published_at": "2022-11-07T00:00:00Z",
+      "doc_type": "sec_10q",
+      "approx_tokens": 115715
+    },
+    {
+      "doc_id": "S0097",
+      "source": "SVB_8-K_2022-11-23",
+      "published_at": "2022-11-23T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1630
+    },
+    {
+      "doc_id": "S0098",
+      "source": "SVB_8-K_2022-12-06",
+      "published_at": "2022-12-06T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1317
+    },
+    {
+      "doc_id": "S0099",
+      "source": "SVB_8-K_2023-01-19",
+      "published_at": "2023-01-19T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 1703
+    },
+    {
+      "doc_id": "S0100",
+      "source": "SVB_10-K_2023-02-24",
+      "published_at": "2023-02-24T00:00:00Z",
+      "doc_type": "sec_10k",
+      "approx_tokens": 242854
+    },
+    {
+      "doc_id": "S0101",
+      "source": "SVB_8-K_2023-03-08",
+      "published_at": "2023-03-08T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 18605
+    },
+    {
+      "doc_id": "S0102",
+      "source": "SVB_8-K_2023-03-10",
+      "published_at": "2023-03-10T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 959
+    },
+    {
+      "doc_id": "S0103",
+      "source": "SVB_8-K_2023-03-13",
+      "published_at": "2023-03-13T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 3474
+    },
+    {
+      "doc_id": "S0104",
+      "source": "SVB_8-K_2023-03-13",
+      "published_at": "2023-03-13T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 2061
+    },
+    {
+      "doc_id": "S0105",
+      "source": "SVB_8-K_2023-03-14",
+      "published_at": "2023-03-14T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 976
+    },
+    {
+      "doc_id": "S0106",
+      "source": "SVB_8-K_2023-03-17",
+      "published_at": "2023-03-17T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 4698
+    },
+    {
+      "doc_id": "S0107",
+      "source": "SVB_8-K_2023-03-22",
+      "published_at": "2023-03-22T00:00:00Z",
+      "doc_type": "sec_8k",
+      "approx_tokens": 5701
+    }
+  ],
+  "telemetry": [
+    {
+      "batch_id": "batch_01a27d0d46fb73809d20feb46d98c6de",
+      "tier_label": "~3601k_tokens",
+      "pass_name": "pass1_entities",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 2747215,
+      "cached_tokens": 0,
+      "completion_tokens": 7135,
+      "reasoning_tokens": 5321,
+      "ttft_ms": 57646,
+      "elapsed_ms": 162439
+    },
+    {
+      "batch_id": "batch_01a27d0d46fb73809d20feb46d98c6de",
+      "tier_label": "~3601k_tokens",
+      "pass_name": "pass2_framing",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 2747181,
+      "cached_tokens": 2747008,
+      "completion_tokens": 6118,
+      "reasoning_tokens": 5276,
+      "ttft_ms": 11731,
+      "elapsed_ms": 118681
+    },
+    {
+      "batch_id": "batch_01a27d0d46fb73809d20feb46d98c6de",
+      "tier_label": "~3601k_tokens",
+      "pass_name": "pass3_omissions",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 2747280,
+      "cached_tokens": 2747008,
+      "completion_tokens": 14585,
+      "reasoning_tokens": 13080,
+      "ttft_ms": 9181,
+      "elapsed_ms": 267523
+    }
+  ],
+  "firewall_report": {
+    "batch_id": "batch_01a27d0d46fb73809d20feb46d98c6de",
+    "accepted_entities": 30,
+    "accepted_mentions": 42,
+    "rejected_mentions": 0,
+    "accepted_frames": 8,
+    "rejected_frame_edges": 0,
+    "accepted_omissions": 14,
+    "rejected_omissions": 4,
+    "rejected_unverified_quotes": 4,
+    "omission_candidates_total": 18,
+    "verified_exact": 14,
+    "verified_normalized": 0,
+    "rejected_audit_log": [
+      {
+        "kind": "omission_quote",
+        "doc_id": "S0100",
+        "secondary_doc_id": "S0057",
+        "claim": "Deposit growth mechanically reduces capital ratios.",
+        "quote": "The increase in on-balance sheet deposits also increases our assets and accordingly decreases our capital ratios for which assets (both total and risk-weighted) is the denominator.",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "S0044",
+        "secondary_doc_id": "S0029",
+        "claim": "Allowance may be inadequate for actual loan losses.",
+        "quote": "Our allowance for loan losses is determined based upon both objective and subjective factors, and may not be adequate to absorb loan losses.",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "S0064",
+        "secondary_doc_id": "S0054",
+        "claim": "Allowance for loan losses may not absorb losses.",
+        "quote": "Our allowance for loan losses is determined based upon both objective and subjective factors, and may not be adequate to absorb loan losses.",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "S0100",
+        "secondary_doc_id": "S0090",
+        "claim": "Interest rate spread has already declined and may continue declining.",
+        "quote": "Our interest rate spread has declined, and may continue to decline in the future.",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      }
+    ]
+  },
+  "pass1": {
+    "entities": [
+      {
+        "canonical_name": "SVB Financial Group",
+        "entity_type": "org",
+        "aliases": [
+          "SVB"
+        ]
+      },
+      {
+        "canonical_name": "Silicon Valley Bank",
+        "entity_type": "org",
+        "aliases": [
+          "Silicon Valley Bank",
+          "the Bank"
+        ]
+      },
+      {
+        "canonical_name": "Boston Private Financial Holdings, Inc.",
+        "entity_type": "org",
+        "aliases": [
+          "Boston Private"
+        ]
+      },
+      {
+        "canonical_name": "SVB Securities Holdings LLC",
+        "entity_type": "org",
+        "aliases": [
+          "SVB Securities"
+        ]
+      },
+      {
+        "canonical_name": "SVB Capital",
+        "entity_type": "org",
+        "aliases": [
+          "SVB Capital"
+        ]
+      },
+      {
+        "canonical_name": "SVB Private",
+        "entity_type": "org",
+        "aliases": [
+          "SVB Private Bank"
+        ]
+      },
+      {
+        "canonical_name": "Federal Reserve System",
+        "entity_type": "org",
+        "aliases": [
+          "Federal Reserve System",
+          "the Federal Reserve"
+        ]
+      },
+      {
+        "canonical_name": "Federal Deposit Insurance Corporation",
+        "entity_type": "org",
+        "aliases": [
+          "FDIC"
+        ]
+      },
+      {
+        "canonical_name": "California DFPI",
+        "entity_type": "org",
+        "aliases": [
+          "California Department of Financial Protection and Innovation",
+          "DFPI"
+        ]
+      },
+      {
+        "canonical_name": "SEC",
+        "entity_type": "org",
+        "aliases": [
+          "Securities and Exchange Commission"
+        ]
+      },
+      {
+        "canonical_name": "Nasdaq Stock Market",
+        "entity_type": "org",
+        "aliases": [
+          "The Nasdaq Stock Market LLC",
+          "Nasdaq"
+        ]
+      },
+      {
+        "canonical_name": "KPMG LLP",
+        "entity_type": "org",
+        "aliases": [
+          "KPMG"
+        ]
+      },
+      {
+        "canonical_name": "Sullivan & Cromwell LLP",
+        "entity_type": "org",
+        "aliases": [
+          "Sullivan & Cromwell"
+        ]
+      },
+      {
+        "canonical_name": "Goldman Sachs & Co. LLC",
+        "entity_type": "org",
+        "aliases": [
+          "Goldman Sachs"
+        ]
+      },
+      {
+        "canonical_name": "General Atlantic",
+        "entity_type": "org",
+        "aliases": [
+          "General Atlantic"
+        ]
+      },
+      {
+        "canonical_name": "Greg Becker",
+        "entity_type": "person",
+        "aliases": [
+          "Greg Becker",
+          "Mr. Becker"
+        ]
+      },
+      {
+        "canonical_name": "Daniel Beck",
+        "entity_type": "person",
+        "aliases": [
+          "Dan Beck",
+          "Daniel Beck",
+          "Mr. Beck"
+        ]
+      },
+      {
+        "canonical_name": "Michael Descheneaux",
+        "entity_type": "person",
+        "aliases": [
+          "Mr. Descheneaux"
+        ]
+      },
+      {
+        "canonical_name": "Philip Cox",
+        "entity_type": "person",
+        "aliases": [
+          "Mr. Cox"
+        ]
+      },
+      {
+        "canonical_name": "Michael Zuckert",
+        "entity_type": "person",
+        "aliases": [
+          "Mr. Zuckert"
+        ]
+      },
+      {
+        "canonical_name": "John China",
+        "entity_type": "person",
+        "aliases": [
+          "Mr. China"
+        ]
+      },
+      {
+        "canonical_name": "Marc Cadieux",
+        "entity_type": "person",
+        "aliases": [
+          "Mr. Cadieux"
+        ]
+      },
+      {
+        "canonical_name": "Karen Hon",
+        "entity_type": "person",
+        "aliases": [
+          "Ms. Hon"
+        ]
+      },
+      {
+        "canonical_name": "Roger Dunbar",
+        "entity_type": "person",
+        "aliases": [
+          "Mr. Dunbar"
+        ]
+      },
+      {
+        "canonical_name": "William Kosturos",
+        "entity_type": "person",
+        "aliases": [
+          "Mr. Kosturos"
+        ]
+      },
+      {
+        "canonical_name": "CECL (ASU 2016-13)",
+        "entity_type": "legislation",
+        "aliases": [
+          "CECL",
+          "ASU 2016-13"
+        ]
+      },
+      {
+        "canonical_name": "Dodd-Frank Act",
+        "entity_type": "legislation",
+        "aliases": [
+          "Dodd-Frank Act"
+        ]
+      },
+      {
+        "canonical_name": "Volcker Rule",
+        "entity_type": "legislation",
+        "aliases": [
+          "Volcker Rule"
+        ]
+      },
+      {
+        "canonical_name": "CARES Act",
+        "entity_type": "legislation",
+        "aliases": [
+          "CARES Act"
+        ]
+      },
+      {
+        "canonical_name": "Tax Cuts and Jobs Act",
+        "entity_type": "legislation",
+        "aliases": [
+          "TCJ Act"
+        ]
+      }
+    ],
+    "mentions": [
+      {
+        "doc_id": "S0001",
+        "canonical_name": "SVB Financial Group",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0085",
+        "canonical_name": "SVB Financial Group",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0106",
+        "canonical_name": "SVB Financial Group",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0107",
+        "canonical_name": "SVB Financial Group",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0003",
+        "canonical_name": "Silicon Valley Bank",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0102",
+        "canonical_name": "Silicon Valley Bank",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0106",
+        "canonical_name": "Silicon Valley Bank",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0075",
+        "canonical_name": "Boston Private Financial Holdings, Inc.",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "S0090",
+        "canonical_name": "Boston Private Financial Holdings, Inc.",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "S0085",
+        "canonical_name": "SVB Securities Holdings LLC",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "S0106",
+        "canonical_name": "SVB Securities Holdings LLC",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "S0106",
+        "canonical_name": "SVB Capital",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "S0107",
+        "canonical_name": "SVB Capital",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "S0086",
+        "canonical_name": "SVB Private",
+        "confidence": 0.95
+      },
+      {
+        "doc_id": "S0003",
+        "canonical_name": "Federal Reserve System",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "S0102",
+        "canonical_name": "Federal Reserve System",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "S0102",
+        "canonical_name": "Federal Deposit Insurance Corporation",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0107",
+        "canonical_name": "Federal Deposit Insurance Corporation",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "S0102",
+        "canonical_name": "California DFPI",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0107",
+        "canonical_name": "SEC",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "S0106",
+        "canonical_name": "Nasdaq Stock Market",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "S0100",
+        "canonical_name": "KPMG LLP",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0106",
+        "canonical_name": "Sullivan & Cromwell LLP",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "S0101",
+        "canonical_name": "Goldman Sachs & Co. LLC",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "S0101",
+        "canonical_name": "General Atlantic",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "S0102",
+        "canonical_name": "Greg Becker",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0103",
+        "canonical_name": "Greg Becker",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0101",
+        "canonical_name": "Daniel Beck",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0086",
+        "canonical_name": "Michael Descheneaux",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "S0086",
+        "canonical_name": "Philip Cox",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "S0086",
+        "canonical_name": "Michael Zuckert",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "S0086",
+        "canonical_name": "John China",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "S0086",
+        "canonical_name": "Marc Cadieux",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "S0100",
+        "canonical_name": "Karen Hon",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0086",
+        "canonical_name": "Roger Dunbar",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "S0106",
+        "canonical_name": "William Kosturos",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0107",
+        "canonical_name": "William Kosturos",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "S0100",
+        "canonical_name": "CECL (ASU 2016-13)",
+        "confidence": 0.96
+      },
+      {
+        "doc_id": "S0085",
+        "canonical_name": "Dodd-Frank Act",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "S0085",
+        "canonical_name": "Volcker Rule",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "S0085",
+        "canonical_name": "CARES Act",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "S0003",
+        "canonical_name": "Tax Cuts and Jobs Act",
+        "confidence": 0.97
+      }
+    ]
+  },
+  "pass2": {
+    "frames": [
+      {
+        "label": "CECL adoption: loan and allowance terminology reclassified",
+        "signature_terms": [
+          "Loans, net of unearned income→Loans, amortized cost",
+          "Allowance for loan losses→Allowance for credit losses: loans",
+          "risk-based segments/vintage disclosures"
+        ],
+        "first_seen_at": "2020-05-11T00:00:00Z",
+        "propagating_doc_ids": [
+          "S0050",
+          "S0054",
+          "S0058",
+          "S0064",
+          "S0073",
+          "S0077",
+          "S0081",
+          "S0085",
+          "S0090",
+          "S0092",
+          "S0096",
+          "S0100"
+        ]
+      },
+      {
+        "label": "HTM securities move from zero-credit-loss framing to explicit ACL and credit-quality indicators",
+        "signature_terms": [
+          "allowance for credit losses for HTM securities",
+          "ACL for HTM securities",
+          "municipal bonds and notes credit ratings"
+        ],
+        "first_seen_at": "2020-05-11T00:00:00Z",
+        "propagating_doc_ids": [
+          "S0050",
+          "S0054",
+          "S0058",
+          "S0064",
+          "S0073",
+          "S0077",
+          "S0081",
+          "S0085",
+          "S0090",
+          "S0092",
+          "S0096",
+          "S0100"
+        ]
+      },
+      {
+        "label": "Segment/entity renaming frame: SVB Leerink→SVB Securities and GCB/SVB Private Bank→Silicon Valley Bank/SVB Private",
+        "signature_terms": [
+          "SVB Securities",
+          "Silicon Valley Bank segment",
+          "SVB Private segment"
+        ],
+        "first_seen_at": "2022-03-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "S0085",
+          "S0086",
+          "S0090",
+          "S0092",
+          "S0096",
+          "S0100"
+        ]
+      },
+      {
+        "label": "Uninsured deposit concentration disclosed as a distinct liquidity-risk frame",
+        "signature_terms": [
+          "Uninsured Deposits in U.S. Offices",
+          "estimated uninsured deposits",
+          "foreign deposits not subject to U.S. deposit insurance"
+        ],
+        "first_seen_at": "2022-03-01T00:00:00Z",
+        "propagating_doc_ids": [
+          "S0085",
+          "S0100"
+        ]
+      },
+      {
+        "label": "Noncontrolling-interest presentation shifts from income-attributable wording to net loss/income sign-neutral wording",
+        "signature_terms": [
+          "Net (income)/loss attributable to noncontrolling interests",
+          "Net loss (income) attributable to noncontrolling interests"
+        ],
+        "first_seen_at": "2022-07-21T00:00:00Z",
+        "propagating_doc_ids": [
+          "S0092",
+          "S0096",
+          "S0100"
+        ]
+      },
+      {
+        "label": "AFS portfolio risk framing changes from duration-extension/portfolio-yield emphasis to shortening duration to mitigate OCI risk",
+        "signature_terms": [
+          "shortening AFS portfolio duration",
+          "mitigate OCI risk",
+          "asset sensitivity"
+        ],
+        "first_seen_at": "2022-05-06T00:00:00Z",
+        "propagating_doc_ids": [
+          "S0090",
+          "S0092",
+          "S0096",
+          "S0100"
+        ]
+      },
+      {
+        "label": "Liquidity-buffer framing shifts from cash target levels to available-liquidity capacity, Fed cash as percent of deposits and HTM cashflow levers",
+        "signature_terms": [
+          "Fed cash target 4-8% of total deposits",
+          "available liquidity",
+          "HTM securities cashflows",
+          "reposition balance sheet"
+        ],
+        "first_seen_at": "2023-03-08T00:00:00Z",
+        "propagating_doc_ids": [
+          "S0101",
+          "S0105"
+        ]
+      },
+      {
+        "label": "AFS risk frame reverses from hold/shorten to sell/reinvest and hedge for asset sensitivity",
+        "signature_terms": [
+          "sold substantially all AFS securities portfolio",
+          "reconstruct AFS portfolio",
+          "receive-floating swaps",
+          "realized loss"
+        ],
+        "first_seen_at": "2023-03-08T00:00:00Z",
+        "propagating_doc_ids": [
+          "S0101",
+          "S0105"
+        ]
+      }
+    ]
+  },
+  "pass3": {
+    "omissions": [
+      {
+        "outlet_doc_id": "S0030",
+        "primary_source_doc_id": "S0100",
+        "omitted_fact": "Liquidity risk and inability to fund operations in stress.",
+        "primary_quote": "Liquidity risk could impair our ability to fund operations and jeopardize our financial condition.",
+        "verification_tier": "exact",
+        "context_before": "ine further in the future. Any material reduction in our interest rate spread could have a material adverse effect on our business, results of operations or financial condition.\n\n•",
+        "context_after": "17\n\nTable of Contents\n\n•Our equity warrant assets, venture capital and private equity fund investments and direct equity investment portfolio gains and losses depend upon the per"
+      },
+      {
+        "outlet_doc_id": "S0008",
+        "primary_source_doc_id": "S0044",
+        "omitted_fact": "Liquidity risk could jeopardize financial condition.",
+        "primary_quote": "Liquidity risk could impair our ability to fund operations and jeopardize our financial condition.",
+        "verification_tier": "exact",
+        "context_before": "oposals will be broadly accepted, whether they will continue to evolve, and what the effect of their implementation may be on the markets for floating-rate financial instruments.",
+        "context_after": "Liquidity is essential to our business, both at the SVB Financial and the Bank level. We require sufficient liquidity to meet our expected financial obligations, as well as unexp"
+      },
+      {
+        "outlet_doc_id": "S0014",
+        "primary_source_doc_id": "S0044",
+        "omitted_fact": "Nonperforming assets and charge-offs can be volatile.",
+        "primary_quote": "Because of the credit profile of our loan portfolio, our levels of nonperforming assets and charge-offs can be volatile.",
+        "verification_tier": "exact",
+        "context_before": "circumstances described in the following factors occurs, our business, financial condition and/or results of operations could be materially and adversely affected.\n\nCredit Risks",
+        "context_after": "We may need to make material provisions for credit losses in any period, which could reduce net income, increase net losses or otherwise adversely affect our financial condition i"
+      },
+      {
+        "outlet_doc_id": "S0037",
+        "primary_source_doc_id": "S0044",
+        "omitted_fact": "Fraud and cyber incidents could materially harm results.",
+        "primary_quote": "The occurrence of fraudulent activity, breaches of our information security or cybersecurity-related incidents could have a material adverse effect on our business, financial condition or results of operations.",
+        "verification_tier": "exact",
+        "context_before": "t shares to grant to existing or new employees, there could be an adverse effect on our recruiting and retention efforts, which could impact our growth and results of operations.",
+        "context_after": "As a financial institution, we are susceptible to fraudulent activity, information security breaches and cybersecurity-related incidents that could be committed against us, our c"
+      },
+      {
+        "outlet_doc_id": "S0050",
+        "primary_source_doc_id": "S0064",
+        "omitted_fact": "Credit portfolio volatility and charge-off risk.",
+        "primary_quote": "Because of the credit profile of our loan portfolio, our levels of nonperforming assets and charge-offs can be volatile.",
+        "verification_tier": "exact",
+        "context_before": "osed Boston Private acquisition will be completed.\n\n•We may fail to realize growth prospects and benefits anticipated as a result of the Boston Private acquisition.\n\nCredit Risks",
+        "context_after": "We may need to make material provisions for credit losses in any period, which could reduce net income, increase net losses or otherwise adversely affect our financial condition i"
+      },
+      {
+        "outlet_doc_id": "S0058",
+        "primary_source_doc_id": "S0064",
+        "omitted_fact": "Fraud or cybersecurity incident can materially affect results.",
+        "primary_quote": "The occurrence of fraudulent activity, breaches of our information security or cybersecurity-related incidents could have a material adverse effect on our business, financial condition or results of operations.",
+        "verification_tier": "exact",
+        "context_before": "l Risks\n\n•Our business, financial condition, liquidity, capital and results of operations have been, and will likely continue to be, adversely affected by the COVID-19 pandemic.\n\n•",
+        "context_after": "•We face risks associated with the ability of our information technology systems and our people and processes to support our operations and future growth effectively.\n\n•Business"
+      },
+      {
+        "outlet_doc_id": "S0073",
+        "primary_source_doc_id": "S0085",
+        "omitted_fact": "Recent growth may not be sustainable.",
+        "primary_quote": "We have recently experienced, and continue to experience, significant growth, including deposit growth. Our current level of growth may not be sustainable.",
+        "verification_tier": "exact",
+        "context_before": "s subsidiaries for most of its cash revenues.\n\n•Climate change has the potential to disrupt our business and adversely impact the operations and creditworthiness of our clients.\n\n•",
+        "context_after": "Further, if our deposit growth continues at a similar or greater rate, we may need to raise additional equity to support our capital ratios.\n\nLegal and Regulatory Risks\n\n•We are s"
+      },
+      {
+        "outlet_doc_id": "S0077",
+        "primary_source_doc_id": "S0085",
+        "omitted_fact": "Balance-sheet growth can reduce capital ratios.",
+        "primary_quote": "The increase in on-balance sheet deposits also increases our assets and accordingly decreases our capital ratios for which assets (both total and risk-weighted) is the denominator.",
+        "verification_tier": "exact",
+        "context_before": "icant portion of their funds on our balance sheet, we are unable to predict whether they will continue to do so, and whether the recent level of deposit growth will be sustained.",
+        "context_after": "If there is further deposit growth we may need to raise additional capital, including common equity, as we have done in 2021. For example, to support this growth in 2021 we issued"
+      },
+      {
+        "outlet_doc_id": "S0081",
+        "primary_source_doc_id": "S0085",
+        "omitted_fact": "Interest rate spread may decline and materially hurt results.",
+        "primary_quote": "Our interest rate spread may decline in the future. Any material reduction in our interest rate spread could have a material adverse effect on our business, results of operations or financial condition.",
+        "verification_tier": "exact",
+        "context_before": "nvironment. We may not be able to meet our unfunded credit commitments, or adequately reserve for losses, which could have a material adverse effect.\n\nMarket and Liquidity Risks\n\n•",
+        "context_after": "•Liquidity risk could impair our ability to fund operations and jeopardize our financial condition.\n\n•Our equity warrant assets, venture capital and private equity fund investmen"
+      },
+      {
+        "outlet_doc_id": "S0092",
+        "primary_source_doc_id": "S0100",
+        "omitted_fact": "Allowance is subjective and may be inadequate.",
+        "primary_quote": "Our ACL is determined based upon both objective and subjective factors, and may not be adequate to absorb credit losses.",
+        "verification_tier": "exact",
+        "context_before": "See “Loans” under “Management’s Discussion and Analysis of Financial Condition and Results of Operations - Consolidated Financial Condition” under Part II, Item 7 of this report.",
+        "context_after": "As a lender, we face the risk that our borrower clients will fail to repay their loans when due. If borrower defaults cause large aggregate losses, it could have a material adver"
+      },
+      {
+        "outlet_doc_id": "S0096",
+        "primary_source_doc_id": "S0100",
+        "omitted_fact": "Large uninsured deposit concentration.",
+        "primary_quote": "As of December 31, 2022, and December 31, 2021, the amount of estimated uninsured deposits in U.S. offices that exceed the FDIC insurance limit were $151.5 billion and $166.0 billion, respectively.",
+        "verification_tier": "exact",
+        "context_before": "ia.\n\nAs of December 31, 2022, 53 percent of our total deposits were interest-bearing deposits, compared to 33 percent as of December 31, 2021.\n\nUninsured Deposits in U.S. Offices",
+        "context_after": "As of December 31, 2022, and December 31, 2021, foreign deposits of $13.9 billion and $16.1 billion, respectively, were not subject to any U.S. federal or state deposit\n\n80\n\nTable"
+      },
+      {
+        "outlet_doc_id": "S0101",
+        "primary_source_doc_id": "S0100",
+        "omitted_fact": "AFS securities were assumed not to be sold at an unrealized loss.",
+        "primary_quote": "we do not intend to sell any of our securities in an unrealized loss position prior to recovery of our amortized cost basis",
+        "verification_tier": "exact",
+        "context_before": "omprehensive income. Market valuations and credit loss analyses on assets in the AFS securities portfolio are reviewed and monitored on a quarterly basis. As of December 31, 2022,",
+        "context_after": ", and it is more likely than not that we will not be required to sell any of our securities prior to recovery of our amortized cost basis. None of the investments in our AFS securi"
+      },
+      {
+        "outlet_doc_id": "S0103",
+        "primary_source_doc_id": "S0100",
+        "omitted_fact": "Holding company depends on subsidiary distributions and market-sensitive income.",
+        "primary_quote": "Our holding company, SVB Financial, relies on equity warrant assets income, investment distributions and dividends from its subsidiaries for most of its cash revenues.",
+        "verification_tier": "exact",
+        "context_before": "acy and completeness of information about customers and counterparties.\n\n•We face risks associated with our current international operations and ongoing international expansion.\n\n•",
+        "context_after": "•Climate change has the potential to disrupt our business and adversely impact the operations and creditworthiness of our clients.\n\n•The COVID-19 pandemic created significant eco"
+      },
+      {
+        "outlet_doc_id": "S0016",
+        "primary_source_doc_id": "S0100",
+        "omitted_fact": "Capital stock ranks behind existing and future debt.",
+        "primary_quote": "Our capital stock, including our common stock and depositary shares representing fractional interests in our preferred stock, ranks junior to all of SVB Financial’s existing and future indebtedness",
+        "verification_tier": "exact",
+        "context_before": "rs and could lead to costly and disruptive securities litigation, as well as the loss of key employees.\n\nOur capital stock is subordinate to our existing and future indebtedness.",
+        "context_after": "and other non-equity claims with respect to assets available to satisfy claims against us, including claims in the event of our liquidation. We may incur additional indebtedness i"
+      }
+    ]
+  }
+}
