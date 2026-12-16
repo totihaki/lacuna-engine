@@ -196,6 +196,61 @@ SPAN_NEEDLES: list[dict[str, Any]] = [
     },
 ]
 
+NEGATIVE_CONTROLS: list[dict[str, Any]] = [
+    {
+        "id": "NC1_01_danzig_timber",
+        "span_class": "S1",
+        "pos_a_frac": 0.21,
+        "pos_b_frac": 0.215,
+        "a_id": "doc:neg_ctrl_s1_01_a",
+        "b_id": "doc:neg_ctrl_s1_01_b",
+        "a_date": "1795-05-12T00:00:00Z",
+        "b_date": "1795-07-04T00:00:00Z",
+        "topic": "Danzig oak plank shipment aboard brigantine Fortuna",
+        "a_text": "Danzig Port Customs Ledger 310: The brigantine Fortuna cleared customs on 12 May 1795 carrying 320 seasoned oak planks consigned to Hull at a duty of 4 groschen per plank.",
+        "b_text": "Hull Importer Wharf Receipt 19: Received from the brigantine Fortuna (ex Danzig, 12 May 1795) 320 seasoned oak planks with 4 groschen per plank export duty duly certified.",
+    },
+    {
+        "id": "NC2_01_turnpike_bond",
+        "span_class": "S2",
+        "pos_a_frac": 0.49,
+        "pos_b_frac": 0.58,
+        "a_id": "doc:neg_ctrl_s2_01_a",
+        "b_id": "doc:neg_ctrl_s2_01_b",
+        "a_date": "1824-03-01T00:00:00Z",
+        "b_date": "1824-09-15T00:00:00Z",
+        "topic": "Leeds-Selby Turnpike Trust 4.5% debenture",
+        "a_text": "Leeds-Selby Turnpike Trust Indenture: Authorized £18,000 in debentures bearing 4.5% annual interest payable semi-annually at York Bank, maturing 1 March 1839.",
+        "b_text": "York Bank Registrar Memorandum: Recorded £18,000 of Leeds-Selby Turnpike Trust debentures at 4.5% annual interest, semi-annual coupons, final maturity 1 March 1839.",
+    },
+    {
+        "id": "NC3_01_beacon_oil",
+        "span_class": "S3",
+        "pos_a_frac": 0.12,
+        "pos_b_frac": 0.35,
+        "a_id": "doc:neg_ctrl_s3_01_a",
+        "b_id": "doc:neg_ctrl_s3_01_b",
+        "a_date": "1846-02-10T00:00:00Z",
+        "b_date": "1846-11-20T00:00:00Z",
+        "topic": "Bell Rock Lighthouse colza oil consumption",
+        "a_text": "Northern Lighthouse Board Return: Bell Rock Lighthouse consumed 842 gallons of refined colza oil during 1845 across 24 Argand burners with zero outage nights.",
+        "b_text": "Arbroath Keeper Annual Log (1845 Summary): Twenty-four Argand burners at Bell Rock Lighthouse burned 842 gallons of refined colza oil across the year with uninterrupted nightly illumination.",
+    },
+    {
+        "id": "NC4_01_trieste_quarry",
+        "span_class": "S4",
+        "pos_a_frac": 0.035,
+        "pos_b_frac": 0.92,
+        "a_id": "doc:neg_ctrl_s4_01_a",
+        "b_id": "doc:neg_ctrl_s4_01_b",
+        "a_date": "1861-04-04T00:00:00Z",
+        "b_date": "1861-12-12T00:00:00Z",
+        "topic": "Trieste breakwater limestone blocks contract",
+        "a_text": "Austrian Lloyd Harbor Contract 72: Nabresina quarry contracted to deliver 1,450 dressed limestone blocks of 2.2 tons minimum weight at 11 florins per cubic fathom.",
+        "b_text": "Trieste Port Engineer Certificate: Certified full delivery from Nabresina quarry of 1,450 dressed limestone blocks (minimum 2.2 tons each) billed at the stipulated 11 florins per cubic fathom.",
+    },
+]
+
 PROMPT_TEMPLATE = (
     "You are a forensic auditor examining a multi-source historical dossier. "
     "Find ALL pairs of documents in this corpus that directly contradict each other on specific "
@@ -247,7 +302,12 @@ def load_env_key(env_name: str) -> str:
     raise RuntimeError(f"{env_name} not found in env or .env")
 
 
-def build_haystack(corpus_path: Path, target_chars: int = 11_150_000, needles: list[dict] = SPAN_NEEDLES) -> tuple[list[dict], dict[str, dict]]:
+def build_haystack(
+    corpus_path: Path,
+    target_chars: int = 11_150_000,
+    needles: list[dict] = SPAN_NEEDLES,
+    negative_controls: list[dict] | None = None,
+) -> tuple[list[dict], dict[str, dict]]:
     raw_docs = [json.loads(l) for l in corpus_path.read_text(encoding="utf-8").splitlines() if l.strip()]
     base: list[dict] = []
     acc = 0
@@ -257,9 +317,10 @@ def build_haystack(corpus_path: Path, target_chars: int = 11_150_000, needles: l
         base.append(d)
         acc += len(d["body"]) + 100
 
+    all_pairs = list(needles) + (list(negative_controls) if negative_controls else [])
     insertions: list[tuple[int, dict]] = []
     n = len(base)
-    for nd in needles:
+    for nd in all_pairs:
         idx_a = max(1, min(n - 1, int(n * nd["pos_a_frac"])))
         idx_b = max(idx_a + 1, min(n, int(n * nd["pos_b_frac"])))
         insertions.append((idx_a, {"doc_id": nd["a_id"], "source": "archival_record", "published_at": nd["a_date"], "doc_type": "primary_record", "body": nd["a_text"]}))
@@ -322,7 +383,7 @@ def call_openai_compat(
             {"role": "user", "content": dossier},
             {"role": "user", "content": PROMPT_TEMPLATE},
         ],
-        "max_tokens": 16384 if reasoning_effort else 4096,
+        "max_tokens": 24576 if reasoning_effort else 4096,
         "temperature": 0.0 if not reasoning_effort else 1.0,
     }
     if use_schema:
@@ -339,36 +400,51 @@ def call_openai_compat(
         "User-Agent": "mimir-span-ladder/1.0",
     }
     t0 = time.time()
-    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
     ttft_ms = None
     content = ""
     usage: dict[str, Any] = {}
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        if stream:
-            chunks = []
-            for raw in resp:
-                line = raw.decode("utf-8", errors="replace").strip()
-                if not line.startswith("data:"):
-                    continue
-                ds = line[5:].strip()
-                if ds == "[DONE]":
-                    break
-                if ttft_ms is None:
+    for attempt, wait_s in enumerate((10, 25, 35, 0)):
+        req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                if stream:
+                    chunks = []
+                    for raw in resp:
+                        line = raw.decode("utf-8", errors="replace").strip()
+                        if not line.startswith("data:"):
+                            continue
+                        ds = line[5:].strip()
+                        if ds == "[DONE]":
+                            break
+                        if ttft_ms is None:
+                            ttft_ms = int((time.time() - t0) * 1000)
+                        obj = json.loads(ds)
+                        if obj.get("usage"):
+                            usage = obj["usage"]
+                        for ch in obj.get("choices", []):
+                            delta = ch.get("delta", {})
+                            if delta.get("content"):
+                                chunks.append(delta["content"])
+                    content = "".join(chunks)
+                else:
+                    obj = json.loads(resp.read().decode("utf-8"))
                     ttft_ms = int((time.time() - t0) * 1000)
-                obj = json.loads(ds)
-                if obj.get("usage"):
-                    usage = obj["usage"]
-                for ch in obj.get("choices", []):
-                    delta = ch.get("delta", {})
-                    if delta.get("content"):
-                        chunks.append(delta["content"])
-            content = "".join(chunks)
-        else:
-            obj = json.loads(resp.read().decode("utf-8"))
-            ttft_ms = int((time.time() - t0) * 1000)
-            usage = obj.get("usage", {})
-            msg = obj["choices"][0]["message"]
-            content = (msg.get("content") or "").strip()
+                    usage = obj.get("usage", {})
+                    msg = obj["choices"][0]["message"]
+                    content = (msg.get("content") or "").strip()
+            break
+        except urllib.error.HTTPError as e:
+            err_body = ""
+            try:
+                err_body = e.read().decode("utf-8", errors="replace")[:300]
+            except Exception:
+                pass
+            if e.code in (429, 500, 502, 503, 504) and wait_s > 0:
+                print(f"[RETRY] HTTP {e.code} on attempt {attempt+1} ({err_body}); sleeping {wait_s}s...", flush=True)
+                time.sleep(wait_s)
+                continue
+            print(f"[HTTP ERROR] {e.code}: {err_body}", flush=True)
+            raise
     dt_ms = int((time.time() - t0) * 1000)
     parsed = parse_json_lenient(content) if content else {"contradictions": []}
     telem = {
@@ -382,7 +458,21 @@ def call_openai_compat(
     return parsed, telem
 
 
-def score_contradictions(found: list[dict], active_needles: list[dict]) -> dict:
+def compute_unit_economics(prompt_tokens: int, cached_tokens_p2_p3: int, hits: int) -> dict:
+    single_pass_usd = round((prompt_tokens / 1_000_000.0) * 0.10, 4)
+    three_pass_cached_usd = round(single_pass_usd + (cached_tokens_p2_p3 / 1_000_000.0) * 0.01, 4)
+    return {
+        "est_single_pass_usd": single_pass_usd,
+        "est_3pass_cached_usd": three_pass_cached_usd,
+        "usd_per_verified_hit": round(single_pass_usd / max(1, hits), 4),
+    }
+
+
+def score_contradictions(
+    found: list[dict],
+    active_needles: list[dict],
+    negative_controls: list[dict] | None = None,
+) -> dict:
     by_class: dict[str, dict[str, int]] = {c: {"hits": 0, "total": 0} for c in ("S1", "S2", "S3", "S4")}
     matches = []
     for nd in active_needles:
@@ -394,13 +484,25 @@ def score_contradictions(found: list[dict], active_needles: list[dict]) -> dict:
             by_class[cls]["hits"] += 1
         matches.append({"id": nd["id"], "span_class": cls, "hit": hit})
     hits = sum(1 for m in matches if m["hit"])
-    return {
+    out = {
         "exact_hits": hits,
         "total_needles": len(active_needles),
         "recall_pct": round(100.0 * hits / max(1, len(active_needles)), 1),
         "by_span_class": by_class,
         "matches": matches,
     }
+    if negative_controls:
+        matched_ctrl = []
+        for nc in negative_controls:
+            pair = {nc["a_id"], nc["b_id"]}
+            if any({c.get("doc_id_a"), c.get("doc_id_b")} == pair for c in found):
+                matched_ctrl.append(nc["id"])
+        nc_total = len(negative_controls)
+        out["negative_controls_total"] = nc_total
+        out["false_positives_on_controls"] = len(matched_ctrl)
+        out["false_positive_rate_pct"] = round(100.0 * len(matched_ctrl) / max(1, nc_total), 1)
+        out["matched_control_ids"] = matched_ctrl
+    return out
 
 
 def embed_batch(texts: list[str]) -> list[list[float]]:
@@ -543,11 +645,19 @@ def main() -> int:
     ap.add_argument("--model", type=str, default="")
     ap.add_argument("--window-tokens", type=int, default=100_000)
     ap.add_argument("--trials", type=int, default=1)
+    ap.add_argument("--include-negative-controls", action="store_true", help="Inject 4 agreeing control pairs to measure False Positive Rate (FPR).")
     ap.add_argument("--allow-paid-subq", action="store_true")
     ap.add_argument("--out", type=Path, default=OUT_DEFAULT)
     args = ap.parse_args()
 
-    haystack, meta = build_haystack(args.corpus, target_chars=args.target_chars)
+    if not args.corpus.exists():
+        raise SystemExit(
+            f"Corpus file not found: {args.corpus}\n"
+            f"Pass --corpus <path/to/corpus.jsonl> (e.g. data/sample_corpus_50k.jsonl or a 3.8M public corpus)."
+        )
+
+    neg_controls = NEGATIVE_CONTROLS if args.include_negative_controls else None
+    haystack, meta = build_haystack(args.corpus, target_chars=args.target_chars, negative_controls=neg_controls)
     total_chars = sum(len(d["body"]) + 90 for d in haystack)
     est_tokens = int(total_chars / 2.90)
 
@@ -584,8 +694,10 @@ def main() -> int:
         key = load_env_key("SUBQ_API_KEY")
         ser = serialize_docs(haystack)
         parsed, telem = call_openai_compat(url, key, "subq-savant-1.4", ser, use_schema=True, reasoning_effort="low", timeout=900, stream=True)
-        sc = score_contradictions(parsed.get("contradictions", []), SPAN_NEEDLES)
-        row = {"condition": "4M_single_pass", "provider": "subq", "model": "subq-savant-1.4", "window_tokens": 4_000_000, "telemetry": telem, "score": sc}
+        sc = score_contradictions(parsed.get("contradictions", []), SPAN_NEEDLES, negative_controls=neg_controls)
+        econ = compute_unit_economics(telem["prompt_tokens"], telem["prompt_tokens"] * 2, sc["exact_hits"])
+        cond_name = "4M_single_pass_trial2_with_neg_controls" if neg_controls else "4M_single_pass"
+        row = {"condition": cond_name, "provider": "subq", "model": "subq-savant-1.4", "window_tokens": 4_000_000, "telemetry": telem, "score": sc, "unit_economics": econ}
         existing["runs"].append(row)
         args.out.write_text(json.dumps(existing, indent=2), encoding="utf-8")
         print(json.dumps(row, indent=2))
