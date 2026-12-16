@@ -277,8 +277,11 @@ impl CitationFirewall {
         } = validate_against_manifest(dossier, pass1, pass2, pass3);
 
         // 4. Atomic, Idempotent Graph Writeback using composite UNIQUE indexes
+        //    Batch-resolve doc_id -> record id once via IN (4.1 index-backed up to 256/4096 keys)
         let commit_sql = "
             BEGIN TRANSACTION;
+
+            LET $doc_rows = (SELECT id, doc_id FROM document WHERE doc_id IN $valid_ids);
 
             FOR $e IN $entities {
                 UPSERT type::record('entity', $e.slug) SET
@@ -289,7 +292,7 @@ impl CitationFirewall {
             };
 
             FOR $m IN $mentions {
-                LET $doc = (SELECT VALUE id FROM document WHERE doc_id = $m.doc_id LIMIT 1)[0];
+                LET $doc = (SELECT VALUE id FROM $doc_rows WHERE doc_id = $m.doc_id LIMIT 1)[0];
                 IF $doc != NONE {
                     INSERT RELATION INTO mentions {
                         in:         $doc,
@@ -318,7 +321,7 @@ impl CitationFirewall {
                 RETURN NONE;
 
                 FOR $d_id IN $f.doc_ids {
-                    LET $doc = (SELECT VALUE id FROM document WHERE doc_id = $d_id LIMIT 1)[0];
+                    LET $doc = (SELECT VALUE id FROM $doc_rows WHERE doc_id = $d_id LIMIT 1)[0];
                     IF $doc != NONE {
                         INSERT RELATION INTO propagates_frame {
                             in:         $doc,
@@ -337,8 +340,8 @@ impl CitationFirewall {
             };
 
             FOR $o IN $omissions {
-                LET $outlet  = (SELECT VALUE id FROM document WHERE doc_id = $o.outlet_doc_id LIMIT 1)[0];
-                LET $primary = (SELECT VALUE id FROM document WHERE doc_id = $o.primary_doc_id LIMIT 1)[0];
+                LET $outlet  = (SELECT VALUE id FROM $doc_rows WHERE doc_id = $o.outlet_doc_id LIMIT 1)[0];
+                LET $primary = (SELECT VALUE id FROM $doc_rows WHERE doc_id = $o.primary_doc_id LIMIT 1)[0];
                 IF $outlet != NONE AND $primary != NONE {
                     INSERT RELATION INTO omits_fact {
                         in:            $outlet,
@@ -381,6 +384,33 @@ impl CitationFirewall {
             .check()?;
 
         Ok(report)
+    }
+
+    /// Traces multi-hop omission chains using SurrealDB 4.1 weighted, cycle-safe traversal
+    /// (`+weight`, `+budget`, `+acyclic`) over `omits_fact.friction`.
+    pub async fn trace_weighted_omissions(
+        &self,
+        start_doc_id: &str,
+        max_budget: f64,
+    ) -> Result<Vec<String>, FirewallError> {
+        let sql = "
+            LET $start = (SELECT VALUE id FROM document WHERE doc_id = $doc_id LIMIT 1)[0];
+            RETURN IF $start != NONE {
+                $start.{..+collect+acyclic+weight=(
+                        IF $e.friction != NONE THEN $e.friction ELSE 0.0 END
+                    )+budget=$budget}(->($e = omits_fact)->document).doc_id
+            } ELSE {
+                []
+            };
+        ";
+        let mut res = self
+            .db
+            .query(sql)
+            .bind(("doc_id", start_doc_id.to_string()))
+            .bind(("budget", max_budget.max(0.0)))
+            .await?;
+        let docs: Vec<String> = res.take(1)?;
+        Ok(docs)
     }
 }
 

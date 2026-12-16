@@ -86,10 +86,10 @@ As detailed in [ENGINES_BRIEFING.md](ENGINES_BRIEFING.md), the Rust core lives i
              1. Tier 1 (Exact): Trimmed verbatim substring match + ~180-char context capture
              2. Tier 2 (NormalizedExact): OCR hyphen rejoining + long-s (ſ→s) + quote/space norm
              3. Tier 3 (Rejected): Drops paraphrases & unknown DOC_IDs into rejected_audit_log
-             4. Atomic UPSERT / INSERT RELATION ON DUPLICATE KEY UPDATE (SurrealDB)
+             4. Atomic UPSERT / INSERT RELATION ON DUPLICATE KEY UPDATE (SurrealDB 4.1)
           │
           ▼
-[JSON DemoBundle + 4M Span Viewer]  +  [Optional SurrealDB Knowledge Graph]
+[JSON DemoBundle + 4M Span Viewer]  +  [Optional SurrealDB 4.1 Graph (`QUANTIZER BINARY` + `BM25` + `+weight`)]
 ```
 
 1. **`sec-disclosure-audit`** ([guide](showcases/sec-disclosure-audit/README.md)): Packs 107 public SEC EDGAR filings (`10-K`, `10-Q`, `8-K` + `EX-99.1`, `DEF 14A`) for **SVB Financial Group (`2018–March 2023`)** to contrast upbeat `8-K` releases against buried Risk Factors.

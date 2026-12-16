@@ -9,9 +9,9 @@ This briefing provides an honest architectural assessment of the engines inside 
 A fair technical review must be explicit about what is distinct systems code versus prompt/corpus specialization:
 
 1. **The Core Engine (`src/` — genuine Rust systems contribution):**
-   - `SmartBatcher` (`src/batcher.rs`): Chronologically locks a deterministic dossier prefix up to `3.85M–3.98M` tokens so prefix caches hit reliably across multi-pass sweeps.
+   - `SmartBatcher` (`src/batcher.rs`): Chronologically locks a deterministic dossier prefix up to `3.85M–3.98M` tokens so prefix caches hit reliably across multi-pass sweeps, with SurrealDB 4.1 unfiltered `QUANTIZER BINARY OVERSAMPLE 8` HNSW retrieval and `search::rrf()` BM25+vector hybrid dossier packing.
    - `SavantClient` (`src/savant.rs`): Prefix-cached SSE streaming client with `429`/5xx backoff retry, uniform `reasoning_effort` enforcement, flexible historical date parsing (`deserialize_flexible_utc`), `TruncatedByReasoning` detection, and UTF-8 / control-char / invalid-escape JSON sanitization.
-   - `CitationFirewall` (`src/firewall.rs`): Zero-trust **3-tier deterministic** verification layer (`Exact` → `NormalizedExact` → `Rejected`) that validates every cited `DOC_ID` against the locked manifest, extracts ~180 chars of surrounding context (`context_before`/`context_after`), records every dropped hallucination/paraphrase into `rejected_audit_log`, and commits atomically via idempotent SurrealDB `UPSERT` / `INSERT RELATION ... ON DUPLICATE KEY UPDATE`.
+   - `CitationFirewall` (`src/firewall.rs`): Zero-trust **3-tier deterministic** verification layer (`Exact` → `NormalizedExact` → `Rejected`) that validates every cited `DOC_ID` against the locked manifest, extracts ~180 chars of surrounding context (`context_before`/`context_after`), records every dropped hallucination/paraphrase into `rejected_audit_log`, commits atomically via idempotent SurrealDB 4.1 batch-resolved `UPSERT` / `INSERT RELATION ... ON DUPLICATE KEY UPDATE`, and traces cycle-safe weighted omission chains via `+weight`/`+budget`/`+acyclic`.
 2. **Four Registered Rust Showcases (`src/showcases.rs` — selectable via `--engine`):**
    - `sec-disclosure-audit` (SEC EDGAR SVB Financial Group 2018–2023)
    - `edition-diff` (255-year encyclopedia & treatise drift)

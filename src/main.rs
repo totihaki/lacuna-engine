@@ -18,7 +18,7 @@ use uuid::Uuid;
 #[derive(Parser)]
 #[command(
     name = "lacuna-engine",
-    about = "Rust + SurrealDB 4.0 macro-synthesis engine for SubQ Savant 1.4 (4M context)"
+    about = "Rust + SurrealDB 4.1 macro-synthesis engine for SubQ Savant 1.4 (4M context)"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -306,6 +306,7 @@ async fn execute_corpus_pipeline(
         .surreal_url
         .or_else(|| std::env::var("SURREAL_WS_URL").ok());
     if let Some(url) = surreal_url {
+        // SurrealDB 4.1 SDK defaults to 128 MiB; kept explicit for clarity.
         let config = Config::new()
             .websocket(WebsocketConfig::new().max_message_size(Some(128 * 1024 * 1024)))?;
         let db = any::connect((url, config)).await?;

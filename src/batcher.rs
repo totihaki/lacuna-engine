@@ -35,24 +35,31 @@ impl SmartBatcher {
     }
 
     /// Packs a thematically coherent, chronologically sorted dossier and locks its manifest.
+    /// Uses an unfiltered inner KNN (`k * 2`) so SurrealDB 4.1 `QUANTIZER BINARY` activates.
     pub async fn build_and_lock_dossier(
         &self,
         seed_embedding: Vec<f32>,
         lookback_days: i64,
     ) -> Result<LockedDossier, BatcherError> {
+        let k_over = (self.knn_k * 2).max(self.knn_k);
         let sql = format!(
-            "SELECT
-                doc_id,
-                source,
-                published_at,
-                body,
-                token_count,
-                vector::distance::knn() AS dist
-             FROM document
-             WHERE embedding <|{k}, {ef}|> $seed_vec
-               AND published_at >= time::now() - type::duration(string::concat($days, 'd'))
+            "SELECT * FROM (
+                SELECT
+                    doc_id,
+                    source,
+                    published_at,
+                    body,
+                    token_count,
+                    synth_status,
+                    vector::distance::knn() AS dist
+                FROM document
+                WHERE embedding <|{k_over}, {ef}|> $seed_vec
+             )
+             WHERE published_at >= time::now() - type::duration(string::concat($days, 'd'))
                AND synth_status IN ['pending', 'synthesized']
-             ORDER BY dist ASC;",
+             ORDER BY dist ASC
+             LIMIT {k};",
+            k_over = k_over,
             k = self.knn_k,
             ef = self.knn_effort
         );
@@ -65,6 +72,61 @@ impl SmartBatcher {
             .await?;
 
         let candidates: Vec<CandidateDoc> = response.take(0)?;
+        self.pack_and_lock(candidates).await
+    }
+
+    /// Hybrid BM25 + binary-quantized HNSW dossier builder using SurrealDB 4.1 `search::rrf()`.
+    pub async fn build_hybrid_dossier(
+        &self,
+        query_text: &str,
+        seed_embedding: Vec<f32>,
+        lookback_days: i64,
+    ) -> Result<LockedDossier, BatcherError> {
+        let k_over = (self.knn_k * 2).max(self.knn_k);
+        let sql = format!(
+            "LET $ft = (
+                SELECT
+                    id, doc_id, source, published_at, body, token_count,
+                    search::score(1) AS score
+                FROM document
+                WHERE body @1@ $query_text
+                  AND published_at >= time::now() - type::duration(string::concat($days, 'd'))
+                  AND synth_status IN ['pending', 'synthesized']
+                ORDER BY score DESC
+                LIMIT {k}
+            );
+            LET $vs = (
+                SELECT * FROM (
+                    SELECT
+                        id, doc_id, source, published_at, body, token_count, synth_status,
+                        vector::similarity::cosine(embedding, $seed_vec) AS score
+                    FROM document
+                    WHERE embedding <|{k_over}, {ef}|> $seed_vec
+                )
+                WHERE published_at >= time::now() - type::duration(string::concat($days, 'd'))
+                  AND synth_status IN ['pending', 'synthesized']
+                ORDER BY score DESC
+                LIMIT {k}
+            );
+            RETURN search::rrf([$ft, $vs], {k});",
+            k_over = k_over,
+            k = self.knn_k,
+            ef = self.knn_effort
+        );
+
+        let mut response = self
+            .db
+            .query(sql)
+            .bind(("query_text", query_text.to_string()))
+            .bind(("seed_vec", seed_embedding))
+            .bind(("days", lookback_days))
+            .await?;
+
+        let candidates: Vec<CandidateDoc> = response.take(2)?;
+        self.pack_and_lock(candidates).await
+    }
+
+    async fn pack_and_lock(&self, candidates: Vec<CandidateDoc>) -> Result<LockedDossier, BatcherError> {
         if candidates.is_empty() {
             return Err(BatcherError::EmptyCluster);
         }

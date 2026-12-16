@@ -5,10 +5,10 @@ name = "lacuna-engine"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-description = "Rust + SurrealDB 4.0 macro-synthesis engine for SubQ Savant 1.4 (4M-token context)"
+description = "Rust + SurrealDB 4.1 macro-synthesis engine for SubQ Savant 1.4 (4M-token context)"
 
 [dependencies]
-surrealdb = { version = "4", features = ["protocol-ws", "protocol-grpc"] }
+surrealdb = { version = "4.1", features = ["protocol-ws", "protocol-grpc"] }
 reqwest = { version = "0.13", features = ["json"] }
 tokio = { version = "1", features = ["full"] }
 serde = { version = "1", features = ["derive"] }
@@ -22,5 +22,5 @@ clap = { version = "4", features = ["derive"] }
 dotenvy = "0.15"
 
 [dev-dependencies]
-surrealdb = { version = "4", features = ["kv-mem"] }
+surrealdb = { version = "4.1", features = ["kv-mem"] }
 wiremock = "0.6"
