@@ -397,7 +397,7 @@ impl SavantClient {
 
         let headers = build_auth_headers(&self.api_key, Some(&dossier.batch_id))?;
 
-        let backoff_secs = [5u64, 15u64, 30u64];
+        let backoff_secs = [10u64, 25u64, 35u64];
         let mut last_err: Option<SavantError> = None;
         let mut final_content = String::new();
         let mut final_finish_reason = String::from("unknown");

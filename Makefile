@@ -1,5 +1,5 @@
 SHELL := /bin/bash
-ENGINE ?= propaganda-analysis
+ENGINE ?= sec-disclosure-audit
 PORT ?= 8099
 
 .PHONY: test build demo dry-run run audit
@@ -25,4 +25,4 @@ run: build
 
 # Verify verbatim primary quotes and token-span distribution of an output bundle
 audit:
-	python3 scripts/audit_bundle.py --bundle viewer/edition_diff_3_7m_bundle.json --corpus showcases/edition-diff/sample_edition_diff.jsonl
+	python3 scripts/audit_bundle.py --bundle viewer/edition_diff_1771_2026_bundle.json --corpus showcases/edition-diff/sample_edition_diff.jsonl --check

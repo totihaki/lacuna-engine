@@ -81,7 +81,7 @@ enum Commands {
         glossary: String,
     },
 
-    /// List or execute one of the Core Showcase Engines (propaganda-analysis, edition-diff, polyglot-etymology)
+    /// List or execute one of the Core Showcase Engines (sec-disclosure-audit, edition-diff, press-vs-primary, polyglot-etymology)
     Showcase {
         /// List available showcase engines and exit
         #[arg(long)]

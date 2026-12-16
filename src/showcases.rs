@@ -3,12 +3,15 @@ use clap::ValueEnum;
 /// Selectable Showcase Engine built atop the core `lacuna-engine` 4M-context engine.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
 pub enum ShowcaseEngine {
-    /// Coordinated press framing, statutory omissions & disinformation detection
-    #[value(name = "propaganda-analysis")]
-    PropagandaAnalysis,
+    /// Contemporaneous SEC EDGAR filings: 8-K/MD&A claims vs. buried 10-K/10-Q risk factors & footnotes
+    #[value(name = "sec-disclosure-audit")]
+    SecDisclosureAudit,
     /// Diachronic encyclopedia drift & erasure audit (1771 -> 1842 -> 1911 -> 1922 -> 2026)
     #[value(name = "edition-diff")]
     EditionDiff,
+    /// Coordinated press framing, statutory omissions & narrative discrepancy detection
+    #[value(name = "press-vs-primary", alias = "propaganda-analysis")]
+    PressVsPrimary,
     /// Multilingual comparative philology, cognate chains & semantic drift across language families
     #[value(name = "polyglot-etymology")]
     PolyglotEtymology,
@@ -30,27 +33,34 @@ pub struct ShowcaseSpec {
     pub pass3_prompt: &'static str,
 }
 
+const STRICT_QUOTE_RULE: &str =
+    "`primary_quote` MUST be copied character-for-character from `primary_source_doc_id` \
+     (12 to 35 continuous words, exact punctuation/case, NO ellipses `...`, NO paraphrasing, \
+     NO silent spelling corrections). Prioritize high-signal document pairs separated by >128K tokens where possible.";
+
 pub fn get_showcase(engine: ShowcaseEngine) -> ShowcaseSpec {
     match engine {
-        ShowcaseEngine::PropagandaAnalysis => ShowcaseSpec {
+        ShowcaseEngine::SecDisclosureAudit => ShowcaseSpec {
             engine,
-            id: "propaganda-analysis",
-            name: "Propaganda & Structural Omission Showcase",
-            tagline: "Correlates synchronized press framing, diplomatic cables & statutory notices across 2.35M+ tokens to isolate omitted primary facts.",
-            default_input: "data/sample_corpus_50k.jsonl",
-            default_bundle: "viewer/live_dec2026_bundle.json",
-            default_db: "awareness",
-            glossary: "- Bank for International Settlements (org)\n- European Commission (org)\n- Federal Reserve System (org)\n- Dutch Republic / States General (org)",
-            pass1_prompt: "TASK: PASS 1 — ENTITY & INSTITUTIONAL ACTOR RESOLUTION.\n\
-Identify 20 to 30 key statesmen, journalists, central banks, intelligence/regulatory agencies, treaties, or news outlets \
-(`entity_type` MUST be `person`, `org`, `legislation`, or `think_tank`) and emit AT MOST 45 high-confidence mentions. \
-Every `mentions[i].doc_id` MUST be ONLY a bare single exact DOC_ID string from a header (e.g. `D0042`), NEVER extra JSON keys, embedded quotes, or comma-separated lists. Reason briefly and emit compact JSON.",
-            pass2_prompt: "TASK: PASS 2 — SYNCHRONIZED FRAMING & LEXICON PROPAGATION.\n\
-Detect 6 to 10 coordinated narratives, recurring tropes, or abrupt terminology shifts propagating across disparate sources. \
+            id: "sec-disclosure-audit",
+            name: "SEC Disclosure & Risk-Factor Drift Audit (EDGAR 4M)",
+            tagline: "Contrasts upbeat 8-K press releases & MD&A commentary against multi-year 10-K/10-Q Risk Factors and footnotes across 3.6M+ tokens.",
+            default_input: "showcases/sec-disclosure-audit/sample_sec_svb.jsonl",
+            default_bundle: "viewer/sec_disclosure_3_6m_bundle.json",
+            default_db: "sec_audit",
+            glossary: "- SVB Financial Group (org)\n- Silicon Valley Bank (org)\n- Federal Reserve Board (org)\n- FDIC (org)\n- Greg Becker (person)\n- Daniel Beck (person)",
+            pass1_prompt: "TASK: PASS 1 — ISSUER, EXECUTIVE, REGULATOR & BALANCE-SHEET ENTITY RESOLUTION.\n\
+Identify 20 to 30 key issuers, subsidiaries, executives, regulators, accounting standards, and financial instruments (`entity_type` MUST be `person`, `org`, `legislation`, or `think_tank`) \
+and emit AT MOST 45 high-confidence mentions. Every `mentions[i].doc_id` MUST be ONLY a bare single exact DOC_ID string from a header (e.g. `S0001`), NEVER extra keys or lists. Reason briefly and emit compact JSON.",
+            pass2_prompt: "TASK: PASS 2 — DISCLOSURE TERMINOLOGY DRIFT & RISK RECLASSIFICATION FRAMES.\n\
+Detect 6 to 10 systematic disclosure shifts across filings (e.g., held-to-maturity securities duration risk, uninsured deposit concentration, interest-rate sensitivity language softened or omitted, liquidity buffer framing). \
 Emit RFC3339 `first_seen_at` and exact `propagating_doc_ids`. Reason briefly and emit compact JSON.",
-            pass3_prompt: "TASK: PASS 3 — STRUCTURAL OMISSION & CONTRADICTION MATRIX.\n\
-Contrast secondary/press/chronicle narratives (`outlet_doc_id`) against primary regulatory, statutory, research, or treatise evidence (`primary_source_doc_id`). \
-Emit 6 to 10 items where `outlet_doc_id` and `primary_source_doc_id` are TWO DISTINCT single exact DOC_IDs from the headers, and `primary_quote` is a concise exact verbatim substring copied directly from `primary_source_doc_id` (NOT from `outlet_doc_id`). Reason briefly and emit compact JSON.",
+            pass3_prompt: "TASK: PASS 3 — MATERIAL DISCLOSURE OMISSIONS & RISK-FACTOR CONTRADICTIONS.\n\
+Emit 12 to 18 high-signal material omissions or contradictions contrasting upbeat `8-K` press releases, investor letters, or `MD&A` summaries (`outlet_doc_id`) \
+against buried `10-K` / `10-Q` Risk Factors, HTM/AFS securities notes, or deposit concentration disclosures (`primary_source_doc_id`). \
+`outlet_doc_id` and `primary_source_doc_id` MUST be TWO DISTINCT single exact DOC_IDs from the headers. \
+`primary_quote` MUST be copied character-for-character from `primary_source_doc_id` (12 to 35 continuous words, exact punctuation/case, NO ellipses `...`, NO paraphrasing, NO silent corrections). \
+Prioritize cross-filing pairs separated by >128K tokens. Reason briefly and emit compact JSON.",
         },
         ShowcaseEngine::EditionDiff => ShowcaseSpec {
             engine,
@@ -68,8 +78,31 @@ Identify 20 to 30 real historical authorities, scientists, jurists, encyclopedis
 Identify 6 to 10 systematic disciplinary or doctrinal shifts (e.g., aether -> relativity, alchemy -> chemistry, sovereign immunity narrowing, \
 miasma -> germ theory, gold standard -> fiat central banking). Cite exact `propagating_doc_ids`. Reason briefly and emit compact JSON.",
             pass3_prompt: "TASK: PASS 3 — CROSS-EDITION OMISSIONS & ANACHRONISMS.\n\
-Identify 6 to 10 concrete erasures or paradigm compressions comparing an earlier stratum (`primary_source_doc_id`) against a later edition (`outlet_doc_id`). \
-Use TWO DISTINCT single exact DOC_IDs and a concise verbatim `primary_quote`. Reason briefly and emit compact JSON.",
+Identify 12 to 18 concrete erasures or paradigm compressions comparing an earlier stratum (`primary_source_doc_id`) against a later edition (`outlet_doc_id`). \
+Use TWO DISTINCT single exact DOC_IDs. `primary_quote` MUST be copied character-for-character from `primary_source_doc_id` (12 to 35 continuous words, exact punctuation/case, NO ellipses `...`, NO paraphrasing, NO silent spelling corrections). \
+Prioritize pairs separated by >128K tokens. Reason briefly and emit compact JSON.",
+        },
+        ShowcaseEngine::PressVsPrimary => ShowcaseSpec {
+            engine,
+            id: "press-vs-primary",
+            name: "Press-vs-Primary Structural Omission Showcase",
+            tagline: "Correlates contemporaneous press coverage against primary regulatory, statutory, and economic records to isolate omitted facts.",
+            default_input: "data/sample_corpus_50k.jsonl",
+            default_bundle: "viewer/live_dec2026_bundle.json",
+            default_db: "awareness",
+            glossary: "- Bank for International Settlements (org)\n- European Commission (org)\n- Federal Reserve System (org)\n- Dutch Republic / States General (org)",
+            pass1_prompt: "TASK: PASS 1 — ENTITY & INSTITUTIONAL ACTOR RESOLUTION.\n\
+Identify 20 to 30 key statesmen, journalists, central banks, intelligence/regulatory agencies, treaties, or news outlets \
+(`entity_type` MUST be `person`, `org`, `legislation`, or `think_tank`) and emit AT MOST 45 high-confidence mentions. \
+Every `mentions[i].doc_id` MUST be ONLY a bare single exact DOC_ID string from a header (e.g. `D0042`), NEVER extra JSON keys, embedded quotes, or comma-separated lists. Reason briefly and emit compact JSON.",
+            pass2_prompt: "TASK: PASS 2 — SYNCHRONIZED FRAMING & LEXICON PROPAGATION.\n\
+Detect 6 to 10 coordinated narratives, recurring tropes, or abrupt terminology shifts propagating across disparate sources. \
+Emit RFC3339 `first_seen_at` and exact `propagating_doc_ids`. Reason briefly and emit compact JSON.",
+            pass3_prompt: "TASK: PASS 3 — STRUCTURAL OMISSION & CONTRADICTION MATRIX.\n\
+Emit 12 to 18 high-signal omissions contrasting secondary press narratives (`outlet_doc_id`) against primary regulatory, statutory, or research evidence (`primary_source_doc_id`). \
+FORBID cross-century genre mismatches unless the secondary article explicitly cites or summarizes that historical event/treaty; explain in `omitted_fact` why the omitted primary fact is directly material to the secondary article's specific claim. \
+Use TWO DISTINCT single exact DOC_IDs. `primary_quote` MUST be copied character-for-character from `primary_source_doc_id` (12 to 35 continuous words, NO ellipses `...`, NO paraphrasing, NO silent spelling corrections). \
+Prioritize pairs separated by >128K tokens. Reason briefly and emit compact JSON.",
         },
         ShowcaseEngine::PolyglotEtymology => ShowcaseSpec {
             engine,
@@ -87,16 +120,19 @@ Identify 20 to 30 key philologists, linguists, Sanskrit/Dravidian scholars, clas
 Extract 6 to 10 systematic cognate shifts, sound-law correspondences, or cross-family semantic fields uniting Indo-European (Sanskrit/Greek/Latin/Germanic), \
 Sino-Tibetan/CJK (Unihan), Dravidian, Uralic, Turkic, and Afro-Asiatic witnesses with exact `propagating_doc_ids`. Reason briefly and emit compact JSON.",
             pass3_prompt: "TASK: PASS 3 — PHILOLOGICAL OMISSIONS & CROSS-FAMILY COLLISIONS.\n\
-Flag 6 to 10 concrete empirical gaps or collisions comparing 19th-century classical treatises against modern \
-cross-family CLDF/Concepticon/NorthEuraLex/ASJP/Glottolog/Unihan evidence. `primary_source_doc_id` MUST be the exact document from which `primary_quote` is copied verbatim, and `outlet_doc_id` MUST be a distinct contrasting document (e.g. comparing a 19th-century treatise `primary_source_doc_id` against modern comparative taxonomy `outlet_doc_id`, or vice versa). Reason briefly and emit compact JSON.",
+Flag 12 to 18 concrete empirical gaps or collisions comparing 19th-century classical treatises against modern \
+cross-family CLDF/Concepticon/NorthEuraLex/ASJP/Glottolog/Unihan evidence. `primary_source_doc_id` MUST be the exact document from which `primary_quote` is copied character-for-character (12 to 35 continuous words, NO ellipses `...`, NO paraphrasing, NO silent spelling corrections), \
+and `outlet_doc_id` MUST be a distinct contrasting document separated by >128K tokens where possible. Reason briefly and emit compact JSON.",
         },
     }
 }
 
 pub fn all_showcases() -> Vec<ShowcaseSpec> {
+    let _ = STRICT_QUOTE_RULE;
     vec![
-        get_showcase(ShowcaseEngine::PropagandaAnalysis),
+        get_showcase(ShowcaseEngine::SecDisclosureAudit),
         get_showcase(ShowcaseEngine::EditionDiff),
+        get_showcase(ShowcaseEngine::PressVsPrimary),
         get_showcase(ShowcaseEngine::PolyglotEtymology),
     ]
 }
