@@ -14,6 +14,8 @@ pub const DEFAULT_MAX_TOKENS: u32 = 24_576;
 
 #[derive(Debug, Error)]
 pub enum SavantError {
+    #[error("Invalid API key header characters")]
+    InvalidApiKey,
     #[error("HTTP transport error: {0}")]
     Http(#[from] reqwest::Error),
     #[error("SubQ API returned HTTP {status}: {body}")]
@@ -192,13 +194,7 @@ impl SavantClient {
             response_format: None,
         };
 
-        let mut headers = HeaderMap::new();
-        headers.insert(CONTENT_TYPE, HeaderValue::from_static("application/json"));
-        headers.insert(
-            AUTHORIZATION,
-            HeaderValue::from_str(&format!("Bearer {}", self.api_key))
-                .expect("invalid API key header chars"),
-        );
+        let headers = build_auth_headers(&self.api_key, None)?;
 
         let resp = self
             .http
@@ -399,16 +395,7 @@ impl SavantClient {
             response_format: Some(response_format),
         };
 
-        let mut headers = HeaderMap::new();
-        headers.insert(CONTENT_TYPE, HeaderValue::from_static("application/json"));
-        headers.insert(
-            AUTHORIZATION,
-            HeaderValue::from_str(&format!("Bearer {}", self.api_key))
-                .expect("invalid API key header chars"),
-        );
-        if let Ok(sess) = HeaderValue::from_str(&dossier.batch_id) {
-            headers.insert("x-session-id", sess);
-        }
+        let headers = build_auth_headers(&self.api_key, Some(&dossier.batch_id))?;
 
         let backoff_secs = [5u64, 15u64, 30u64];
         let mut last_err: Option<SavantError> = None;
@@ -452,39 +439,43 @@ impl SavantClient {
                     let mut sse_buf: Vec<u8> = Vec::new();
                     let mut stream_err: Option<SavantError> = None;
 
+                    let mut saw_done = false;
                     loop {
                         match resp.chunk().await {
                             Ok(Some(bytes)) => {
                                 sse_buf.extend_from_slice(&bytes);
                                 while let Some(nl) = sse_buf.iter().position(|&b| b == b'\n') {
                                     let line_bytes: Vec<u8> = sse_buf.drain(..=nl).collect();
-                                    let line = String::from_utf8_lossy(&line_bytes).trim().to_string();
-                                    if !line.starts_with("data:") {
-                                        continue;
-                                    }
-                                    let data_str = line[5..].trim();
-                                    if data_str == "[DONE]" {
-                                        continue;
-                                    }
-                                    if ttft_ms.is_none() {
-                                        ttft_ms = Some(attempt_start.elapsed().as_millis());
-                                    }
-                                    if let Ok(chunk) = serde_json::from_str::<StreamChunk>(data_str) {
-                                        if let Some(u) = chunk.usage {
-                                            final_usage = u;
-                                        }
-                                        for ch in chunk.choices {
-                                            if let Some(c) = ch.delta.content {
-                                                final_content.push_str(&c);
-                                            }
-                                            if let Some(fr) = ch.finish_reason {
-                                                final_finish_reason = fr;
-                                            }
-                                        }
+                                    if process_sse_line(
+                                        &line_bytes,
+                                        attempt_start,
+                                        &mut ttft_ms,
+                                        &mut final_usage,
+                                        &mut final_content,
+                                        &mut final_finish_reason,
+                                    ) {
+                                        saw_done = true;
+                                        break;
                                     }
                                 }
+                                if saw_done {
+                                    break;
+                                }
                             }
-                            Ok(None) => break,
+                            Ok(None) => {
+                                if !sse_buf.is_empty() {
+                                    let tail: Vec<u8> = sse_buf.drain(..).collect();
+                                    let _ = process_sse_line(
+                                        &tail,
+                                        attempt_start,
+                                        &mut ttft_ms,
+                                        &mut final_usage,
+                                        &mut final_content,
+                                        &mut final_finish_reason,
+                                    );
+                                }
+                                break;
+                            }
                             Err(e) => {
                                 stream_err = Some(SavantError::Http(e));
                                 break;
@@ -587,6 +578,57 @@ impl SavantClient {
         let data: T = serde_json::from_str(&sanitized)?;
         Ok((data, telemetry))
     }
+}
+
+/// Builds request headers safely without panicking on invalid API key bytes.
+fn build_auth_headers(api_key: &str, session_id: Option<&str>) -> Result<HeaderMap, SavantError> {
+    let mut headers = HeaderMap::new();
+    headers.insert(CONTENT_TYPE, HeaderValue::from_static("application/json"));
+    let auth_val = HeaderValue::from_str(&format!("Bearer {}", api_key))
+        .map_err(|_| SavantError::InvalidApiKey)?;
+    headers.insert(AUTHORIZATION, auth_val);
+    if let Some(sid) = session_id {
+        if let Ok(sess) = HeaderValue::from_str(sid) {
+            headers.insert("x-session-id", sess);
+        }
+    }
+    Ok(headers)
+}
+
+/// Processes a single SSE line; returns `true` when `[DONE]` sentinel is reached.
+fn process_sse_line(
+    line_bytes: &[u8],
+    attempt_start: Instant,
+    ttft_ms: &mut Option<u128>,
+    final_usage: &mut Usage,
+    final_content: &mut String,
+    final_finish_reason: &mut String,
+) -> bool {
+    let line = String::from_utf8_lossy(line_bytes).trim().to_string();
+    if !line.starts_with("data:") {
+        return false;
+    }
+    let data_str = line[5..].trim();
+    if data_str == "[DONE]" {
+        return true;
+    }
+    if ttft_ms.is_none() {
+        *ttft_ms = Some(attempt_start.elapsed().as_millis());
+    }
+    if let Ok(chunk) = serde_json::from_str::<StreamChunk>(data_str) {
+        if let Some(u) = chunk.usage {
+            *final_usage = u;
+        }
+        for ch in chunk.choices {
+            if let Some(c) = ch.delta.content {
+                final_content.push_str(&c);
+            }
+            if let Some(fr) = ch.finish_reason {
+                *final_finish_reason = fr;
+            }
+        }
+    }
+    false
 }
 
 /// Strips optional markdown fences and escapes raw control characters (< 0x20) inside JSON strings.

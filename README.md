@@ -28,7 +28,8 @@ cargo test
 # 2. Explore prebuilt 3.48M-3.98M forensic bundles in the browser (no key needed)
 make demo        # opens http://127.0.0.1:8099
 
-# 3. Estimate exact tokens and projected USD cost before calling any paid API
+# 3. Build release binary & estimate packed tokens / projected USD cost (zero API calls)
+cargo build --release
 ./target/release/lacuna-engine showcase --engine edition-diff --dry-run-tokens
 ```
 
@@ -91,7 +92,7 @@ Recorded in `benchmarks/results.jsonl`, `benchmarks/needle_results_4m.json`, and
 |---|---:|---:|---:|---:|---:|---|
 | **8-Needle Contradiction Recall** | 161 | **`4,078,882`** | — *(1 pass)* | `105.5s` | `149.2s` | **`8 / 8` (`100.0%`)** exact pairs |
 | **12-Needle Span-Ladder (`S1–S4`)** | 161 | **`3,846,468`** | — *(1 pass)* | `94.5s` | `114.8s` | **`12 / 12` (`100.0%`)** exact pairs |
-| **`propaganda-analysis`** | 414 | **`3,422,235`** | **`99.997%`** (`3,422,080`) | `124.0s → 35.7s` (`3.47×`) | `466.1s` | `0` IDs dropped; `3` unverified quotes filtered; **`4/4` (`100%`)** kept quotes verified |
+| **`propaganda-analysis`** | 414 | **`3,422,235`** | **`99.995%`** (`3,422,080`) | `124.0s → 35.7s` (`3.47×`) | `466.1s` | `0` IDs dropped; `3` unverified quotes filtered; **`4/4` (`100%`)** kept quotes verified |
 | **`edition-diff` (`1771→2026`)** | 377 | **`3,482,952`** | **`99.998%`** (`3,482,880`) | `26.9s → 23.0s` *(warm)* | `348.0s` | `0` rejections; **`9/9` (`100%`)** verbatim quotes exact |
 | **`polyglot-etymology`** | 95 | **`3,736,918`** | **`99.994%`** (`3,736,704`) | `118.7s → 28.6s` (`4.15×`) | `646.0s` | `0` IDs dropped; `4` paraphrased quotes filtered; **`3/3` (`100%`)** kept quotes exact |
 

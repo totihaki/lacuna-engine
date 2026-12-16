@@ -239,7 +239,7 @@ async fn execute_corpus_pipeline(
             source: rec.source,
             published_at: rec.published_at,
             doc_type: rec.doc_type,
-            approx_tokens: (block_len / 4) as i64,
+            approx_tokens: ((block_len as f64) / 3.15).round() as i64,
         });
     }
 
@@ -302,7 +302,10 @@ async fn execute_corpus_pipeline(
         fs::write(out_path, serde_json::to_string_pretty(&prelim)?)?;
     }
 
-    if let Some(url) = cfg.surreal_url {
+    let surreal_url = cfg
+        .surreal_url
+        .or_else(|| std::env::var("SURREAL_WS_URL").ok());
+    if let Some(url) = surreal_url {
         let config = Config::new()
             .websocket(WebsocketConfig::new().max_message_size(Some(128 * 1024 * 1024)))?;
         let db = any::connect((url, config)).await?;
