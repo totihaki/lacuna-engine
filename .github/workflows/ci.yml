@@ -29,6 +29,25 @@ jobs:
         run: |
           ./target/release/lacuna-engine showcase --list
           ./target/release/lacuna-engine showcase --engine sec-disclosure-audit --dry-run-tokens
+          ./target/release/lacuna-engine showcase --engine fomc-statement-audit --dry-run-tokens
+
+      - name: Verify flagship bundle integrity & causal chronology
+        run: make audit
 
       - name: Verify Python tooling syntax
         run: python3 -m py_compile scripts/*.py
+
+  docker-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t lacuna-engine:ci .
+
+      - name: Smoke-test containerized CLI & dry-run preflight
+        run: |
+          docker run --rm lacuna-engine:ci showcase --list
+          docker run --rm lacuna-engine:ci showcase --engine sec-disclosure-audit --dry-run-tokens
+          docker run --rm lacuna-engine:ci showcase --engine fomc-statement-audit --dry-run-tokens

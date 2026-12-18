@@ -14,6 +14,7 @@ fn make_dossier(batch_id: &str) -> LockedDossier {
             .to_string(),
         valid_doc_ids: HashSet::from(["DOC-001".to_string()]),
         doc_bodies: HashMap::new(),
+        doc_dates: HashMap::new(),
     }
 }
 
@@ -166,10 +167,13 @@ async fn sse_retries_429_and_detects_truncation() {
 #[tokio::test]
 async fn showcase_registry_and_custom_three_pass_execution() {
     let specs = all_showcases();
-    assert_eq!(specs.len(), 4);
+    assert_eq!(specs.len(), 5);
     assert_eq!(specs[0].id, "sec-disclosure-audit");
+    assert_eq!(specs[1].id, "fomc-statement-audit");
     let sec = get_showcase(ShowcaseEngine::SecDisclosureAudit);
     assert_eq!(sec.default_db, "sec_audit");
+    let fomc = get_showcase(ShowcaseEngine::FomcStatementAudit);
+    assert_eq!(fomc.default_db, "fomc_audit");
     let press = get_showcase(ShowcaseEngine::PressVsPrimary);
     assert_eq!(press.id, "press-vs-primary");
     let polyglot = get_showcase(ShowcaseEngine::PolyglotEtymology);

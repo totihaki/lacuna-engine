@@ -163,18 +163,21 @@ impl SmartBatcher {
         let mut prefix = String::with_capacity((running_tokens as usize) * 4);
         let mut valid_doc_ids = HashSet::with_capacity(selected.len());
         let mut doc_bodies = HashMap::with_capacity(selected.len());
+        let mut doc_dates = HashMap::with_capacity(selected.len());
         let mut manifest_ids = Vec::with_capacity(selected.len());
 
         for doc in &selected {
+            let dt_str = doc.published_at.to_rfc3339();
             valid_doc_ids.insert(doc.doc_id.clone());
             doc_bodies.insert(doc.doc_id.clone(), doc.body.trim().to_string());
+            doc_dates.insert(doc.doc_id.clone(), dt_str.clone());
             manifest_ids.push(doc.doc_id.clone());
 
             prefix.push_str(&format!(
                 "=== DOC_ID: {} | SOURCE: {} | DATE: {} ===\n{}\n\n",
                 doc.doc_id,
                 doc.source,
-                doc.published_at.to_rfc3339(),
+                dt_str,
                 doc.body.trim()
             ));
         }
@@ -208,6 +211,7 @@ impl SmartBatcher {
             serialized_prefix: prefix,
             valid_doc_ids,
             doc_bodies,
+            doc_dates,
         })
     }
 }

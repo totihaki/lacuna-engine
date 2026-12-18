@@ -60,12 +60,59 @@ pub struct ValidatedBundle {
     pub accepted_pass3: Pass3OmissionOutput,
 }
 
+/// Parses RFC3339 timestamps, `YYYY-MM-DD`, or bare `YYYY` into a comparable tuple.
+pub fn parse_comparable_date(raw: &str) -> Option<(i32, u32, u32, u32, u32, u32)> {
+    let s = raw.trim();
+    if s.is_empty() {
+        return None;
+    }
+    if let Ok(dt) = chrono::DateTime::parse_from_rfc3339(s) {
+        let utc = dt.with_timezone(&chrono::Utc);
+        use chrono::{Datelike, Timelike};
+        return Some((
+            utc.year(),
+            utc.month(),
+            utc.day(),
+            utc.hour(),
+            utc.minute(),
+            utc.second(),
+        ));
+    }
+    if s.len() >= 10 {
+        if let Ok(d) = chrono::NaiveDate::parse_from_str(&s[..10], "%Y-%m-%d") {
+            use chrono::Datelike;
+            return Some((d.year(), d.month(), d.day(), 0, 0, 0));
+        }
+    }
+    for w in s.as_bytes().windows(4) {
+        if w.iter().all(|b| b.is_ascii_digit()) {
+            if let Ok(year) = std::str::from_utf8(w).unwrap_or("").parse::<i32>() {
+                if (1000..=2100).contains(&year) {
+                    return Some((year, 1, 1, 0, 0, 0));
+                }
+            }
+        }
+    }
+    None
+}
+
 /// Validates all 3 Savant passes in memory against the locked dossier manifest.
 pub fn validate_against_manifest(
     dossier: &LockedDossier,
     pass1: Pass1EntityOutput,
     pass2: Pass2FramingOutput,
     pass3: Pass3OmissionOutput,
+) -> ValidatedBundle {
+    validate_against_manifest_with_options(dossier, pass1, pass2, pass3, false)
+}
+
+/// Validates all 3 Savant passes in memory against the locked dossier manifest with optional causal chronology enforcement.
+pub fn validate_against_manifest_with_options(
+    dossier: &LockedDossier,
+    pass1: Pass1EntityOutput,
+    pass2: Pass2FramingOutput,
+    pass3: Pass3OmissionOutput,
+    enforce_chronology: bool,
 ) -> ValidatedBundle {
     let mut report = FirewallReport {
         batch_id: dossier.batch_id.clone(),
@@ -177,6 +224,42 @@ pub fn validate_against_manifest(
                 "Dropped unverified omission edge"
             );
             continue;
+        }
+        if enforce_chronology {
+            if let (Some(outlet_raw), Some(primary_raw)) = (
+                dossier.doc_dates.get(&o.outlet_doc_id),
+                dossier.doc_dates.get(&o.primary_source_doc_id),
+            ) {
+                if let (Some(outlet_dt), Some(primary_dt)) = (
+                    parse_comparable_date(outlet_raw),
+                    parse_comparable_date(primary_raw),
+                ) {
+                    if outlet_dt < primary_dt {
+                        report.rejected_omissions += 1;
+                        report.rejected_chronology_violations += 1;
+                        report.rejected_audit_log.push(RejectedAuditEntry {
+                            kind: "omission_chronology".to_string(),
+                            doc_id: o.primary_source_doc_id.clone(),
+                            secondary_doc_id: Some(o.outlet_doc_id.clone()),
+                            claim: o.omitted_fact.clone(),
+                            quote: Some(o.primary_quote.clone()),
+                            reason: format!(
+                                "Temporal violation: outlet {} ({}) predates primary source {} ({})",
+                                o.outlet_doc_id, outlet_raw, o.primary_source_doc_id, primary_raw
+                            ),
+                        });
+                        warn!(
+                            batch = %dossier.batch_id,
+                            outlet = %o.outlet_doc_id,
+                            outlet_date = %outlet_raw,
+                            primary = %o.primary_source_doc_id,
+                            primary_date = %primary_raw,
+                            "Dropped anachronistic omission edge (outlet predates primary source)"
+                        );
+                        continue;
+                    }
+                }
+            }
         }
         // 3-tier deterministic quote verification against the locked primary source body.
         if let Some(primary_body) = dossier.doc_bodies.get(&o.primary_source_doc_id) {
@@ -634,8 +717,15 @@ pub fn verify_quote_in_body(quote: &str, body: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{slugify, verify_quote_detailed, verify_quote_in_body};
-    use crate::models::VerificationTier;
+    use super::{
+        parse_comparable_date, slugify, validate_against_manifest_with_options,
+        verify_quote_detailed, verify_quote_in_body,
+    };
+    use crate::models::{
+        ExtractedOmission, LockedDossier, Pass1EntityOutput, Pass2FramingOutput,
+        Pass3OmissionOutput, VerificationTier,
+    };
+    use std::collections::{HashMap, HashSet};
 
     #[test]
     fn tier1_exact_match_extracts_surrounding_context() {
@@ -696,5 +786,99 @@ mod tests {
         assert!(res.context_before.is_some());
         assert!(res.context_after.is_some());
         assert!(slugify("中国人民银行").starts_with("u_"));
+    }
+
+    #[test]
+    fn chronology_gate_blocks_anachronistic_omission_and_logs_audit_entry() {
+        let dossier = LockedDossier {
+            batch_id: "b_chrono_1".to_string(),
+            total_tokens: 1000,
+            serialized_prefix: String::new(),
+            valid_doc_ids: HashSet::from(["S0030".to_string(), "S0100".to_string()]),
+            doc_bodies: HashMap::from([
+                ("S0030".to_string(), "2019 8-K press release.".to_string()),
+                ("S0100".to_string(), "2023 10-K risk factor regarding unrealized AFS losses.".to_string()),
+            ]),
+            doc_dates: HashMap::from([
+                ("S0030".to_string(), "2019-07-25T00:00:00Z".to_string()),
+                ("S0100".to_string(), "2023-02-24T00:00:00Z".to_string()),
+            ]),
+        };
+
+        let validated = validate_against_manifest_with_options(
+            &dossier,
+            Pass1EntityOutput { entities: vec![], mentions: vec![] },
+            Pass2FramingOutput { frames: vec![] },
+            Pass3OmissionOutput {
+                omissions: vec![ExtractedOmission {
+                    outlet_doc_id: "S0030".to_string(),
+                    primary_source_doc_id: "S0100".to_string(),
+                    omitted_fact: "2019 filing omitted 2023 disclosure".to_string(),
+                    primary_quote: "unrealized AFS losses".to_string(),
+                    ..Default::default()
+                }],
+            },
+            true,
+        );
+
+        assert_eq!(validated.report.accepted_omissions, 0);
+        assert_eq!(validated.report.rejected_omissions, 1);
+        assert_eq!(validated.report.rejected_chronology_violations, 1);
+        assert_eq!(validated.report.rejected_audit_log.len(), 1);
+        assert_eq!(validated.report.rejected_audit_log[0].kind, "omission_chronology");
+    }
+
+    #[test]
+    fn chronology_gate_allows_same_day_and_forward_omissions() {
+        assert!(parse_comparable_date("1771") < parse_comparable_date("2026"));
+        let dossier = LockedDossier {
+            batch_id: "b_chrono_2".to_string(),
+            total_tokens: 1000,
+            serialized_prefix: String::new(),
+            valid_doc_ids: HashSet::from([
+                "F0010".to_string(),
+                "F0011".to_string(),
+                "F0020".to_string(),
+            ]),
+            doc_bodies: HashMap::from([
+                ("F0010".to_string(), "Internal transcript warning about subprime spillovers.".to_string()),
+                ("F0011".to_string(), "Same-day statement notes moderate growth.".to_string()),
+                ("F0020".to_string(), "Later statement omits earlier warning.".to_string()),
+            ]),
+            doc_dates: HashMap::from([
+                ("F0010".to_string(), "2008-09-16T12:00:00Z".to_string()),
+                ("F0011".to_string(), "2008-09-16T18:15:00Z".to_string()),
+                ("F0020".to_string(), "2008-10-29T18:15:00Z".to_string()),
+            ]),
+        };
+
+        let validated = validate_against_manifest_with_options(
+            &dossier,
+            Pass1EntityOutput { entities: vec![], mentions: vec![] },
+            Pass2FramingOutput { frames: vec![] },
+            Pass3OmissionOutput {
+                omissions: vec![
+                    ExtractedOmission {
+                        outlet_doc_id: "F0011".to_string(),
+                        primary_source_doc_id: "F0010".to_string(),
+                        omitted_fact: "Same-day statement omits internal warning".to_string(),
+                        primary_quote: "Internal transcript warning about subprime spillovers.".to_string(),
+                        ..Default::default()
+                    },
+                    ExtractedOmission {
+                        outlet_doc_id: "F0020".to_string(),
+                        primary_source_doc_id: "F0010".to_string(),
+                        omitted_fact: "Later statement omits earlier warning".to_string(),
+                        primary_quote: "Internal transcript warning about subprime spillovers.".to_string(),
+                        ..Default::default()
+                    },
+                ],
+            },
+            true,
+        );
+
+        assert_eq!(validated.report.accepted_omissions, 2);
+        assert_eq!(validated.report.rejected_chronology_violations, 0);
+        assert_eq!(validated.report.rejected_omissions, 0);
     }
 }

@@ -150,6 +150,7 @@ async fn firewall_rejects_hallucinations_and_updates_edges_idempotently() {
         serialized_prefix: String::new(),
         valid_doc_ids,
         doc_bodies,
+        doc_dates: HashMap::new(),
     };
 
     let first_seen: DateTime<Utc> = DateTime::parse_from_rfc3339("2026-12-11T09:00:00Z")

@@ -1,0 +1,29 @@
+services:
+  viewer:
+    build: .
+    image: lacuna-engine:latest
+    entrypoint: ["python3", "-m", "http.server", "8099", "--directory", "/app/viewer"]
+    ports:
+      - "8099:8099"
+
+  lacuna:
+    build: .
+    image: lacuna-engine:latest
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./viewer:/app/viewer
+    profiles: ["cli"]
+
+  surrealdb:
+    image: surrealdb/surrealdb:latest
+    command: start --user root --pass root rocksdb:/data/lacuna.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - surreal_data:/data
+    profiles: ["full"]
+
+volumes:
+  surreal_data:

@@ -1,0 +1,7 @@
+target/
+.git/
+.github/
+.env
+*.jsonl.bak
+__pycache__/
+*.pyc

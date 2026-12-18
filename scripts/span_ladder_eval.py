@@ -27,7 +27,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CORPUS = Path(
     os.environ.get(
         "LADDER_CORPUS",
-        "/opt/mimir-dar/data/staging/savant_sweeps/competition_4m/needle_3_8m.jsonl",
+        str(REPO_ROOT / "data" / "needle_3_8m.jsonl"),
     )
 )
 EMBED_URL = os.environ.get("EMBED_URL", "http://127.0.0.1:8080/v1/embeddings")

@@ -23,6 +23,6 @@ dry-run: build
 run: build
 	./target/release/lacuna-engine showcase --engine $(ENGINE) --max-tokens 3850000
 
-# Verify verbatim primary quotes and token-span distribution of an output bundle
+# Verify verbatim primary quotes, chronology invariants, and token-span distribution across flagship bundles
 audit:
-	python3 scripts/audit_bundle.py --bundle viewer/edition_diff_1771_2026_bundle.json --corpus showcases/edition-diff/sample_edition_diff.jsonl --check
+	python3 scripts/audit_bundle.py --self-check --check

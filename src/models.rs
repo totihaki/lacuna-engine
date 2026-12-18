@@ -33,6 +33,8 @@ pub struct LockedDossier {
     pub valid_doc_ids: HashSet<String>,
     /// Ground-truth normalized/raw document bodies keyed by `doc_id` for deterministic quote checking.
     pub doc_bodies: HashMap<String, String>,
+    /// Publication timestamps/dates keyed by `doc_id` for causal chronology checks.
+    pub doc_dates: HashMap<String, String>,
 }
 
 // --- SubQ Savant Structured Output Payloads ---
@@ -117,7 +119,7 @@ pub enum VerificationTier {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RejectedAuditEntry {
-    pub kind: String, // "mention" | "frame_edge" | "omission_id" | "omission_quote"
+    pub kind: String, // "mention" | "frame_edge" | "omission_id" | "omission_chronology" | "omission_quote"
     pub doc_id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub secondary_doc_id: Option<String>,
@@ -159,6 +161,8 @@ pub struct FirewallReport {
     pub rejected_omissions: usize,
     #[serde(default)]
     pub rejected_unverified_quotes: usize,
+    #[serde(default)]
+    pub rejected_chronology_violations: usize,
     #[serde(default)]
     pub omission_candidates_total: usize,
     #[serde(default)]

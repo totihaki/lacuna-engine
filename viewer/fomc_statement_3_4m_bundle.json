@@ -1,0 +1,1519 @@
+{
+  "batch_id": "batch_01a288e263b8717ba58a3ab0c8526ccb",
+  "doc_count": 105,
+  "approx_tokens": 3327040,
+  "doc_sources": [
+    {
+      "doc_id": "F0001",
+      "source": "FOMC_Transcript_2007-01-31",
+      "published_at": "2007-01-31T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73659
+    },
+    {
+      "doc_id": "F0002",
+      "source": "FOMC_Statement_2007-01-31",
+      "published_at": "2007-01-31T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 405
+    },
+    {
+      "doc_id": "F0003",
+      "source": "FOMC_Transcript_2007-03-21",
+      "published_at": "2007-03-21T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73791
+    },
+    {
+      "doc_id": "F0004",
+      "source": "FOMC_Statement_2007-03-21",
+      "published_at": "2007-03-21T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 388
+    },
+    {
+      "doc_id": "F0005",
+      "source": "FOMC_Transcript_2007-05-09",
+      "published_at": "2007-05-09T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73657
+    },
+    {
+      "doc_id": "F0006",
+      "source": "FOMC_Statement_2007-05-09",
+      "published_at": "2007-05-09T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 383
+    },
+    {
+      "doc_id": "F0007",
+      "source": "FOMC_Statement_2007-06-18",
+      "published_at": "2007-06-18T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 413
+    },
+    {
+      "doc_id": "F0008",
+      "source": "FOMC_Transcript_2007-06-28",
+      "published_at": "2007-06-28T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73396
+    },
+    {
+      "doc_id": "F0009",
+      "source": "FOMC_Transcript_2007-08-07",
+      "published_at": "2007-08-07T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73063
+    },
+    {
+      "doc_id": "F0010",
+      "source": "FOMC_Statement_2007-08-07",
+      "published_at": "2007-08-07T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 481
+    },
+    {
+      "doc_id": "F0011",
+      "source": "FOMC_ConfCall_2007-08-10",
+      "published_at": "2007-08-10T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 7512
+    },
+    {
+      "doc_id": "F0012",
+      "source": "FOMC_Statement_2007-08-10",
+      "published_at": "2007-08-10T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 254
+    },
+    {
+      "doc_id": "F0013",
+      "source": "FOMC_ConfCall_2007-08-16",
+      "published_at": "2007-08-16T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 23243
+    },
+    {
+      "doc_id": "F0014",
+      "source": "FOMC_Statement_2007-08-17",
+      "published_at": "2007-08-17T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 313
+    },
+    {
+      "doc_id": "F0015",
+      "source": "FOMC_Transcript_2007-09-18",
+      "published_at": "2007-09-18T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73562
+    },
+    {
+      "doc_id": "F0016",
+      "source": "FOMC_Statement_2007-09-18",
+      "published_at": "2007-09-18T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 582
+    },
+    {
+      "doc_id": "F0017",
+      "source": "FOMC_Transcript_2007-10-31",
+      "published_at": "2007-10-31T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73057
+    },
+    {
+      "doc_id": "F0018",
+      "source": "FOMC_Statement_2007-10-31",
+      "published_at": "2007-10-31T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 666
+    },
+    {
+      "doc_id": "F0019",
+      "source": "FOMC_ConfCall_2007-12-06",
+      "published_at": "2007-12-06T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 31637
+    },
+    {
+      "doc_id": "F0020",
+      "source": "FOMC_Transcript_2007-12-11",
+      "published_at": "2007-12-11T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73213
+    },
+    {
+      "doc_id": "F0021",
+      "source": "FOMC_Statement_2007-12-11",
+      "published_at": "2007-12-11T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 643
+    },
+    {
+      "doc_id": "F0022",
+      "source": "FOMC_ConfCall_2008-01-09",
+      "published_at": "2008-01-09T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 33089
+    },
+    {
+      "doc_id": "F0023",
+      "source": "FOMC_ConfCall_2008-01-21",
+      "published_at": "2008-01-21T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 20179
+    },
+    {
+      "doc_id": "F0024",
+      "source": "FOMC_Statement_2008-01-22",
+      "published_at": "2008-01-22T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 569
+    },
+    {
+      "doc_id": "F0025",
+      "source": "FOMC_Transcript_2008-01-30",
+      "published_at": "2008-01-30T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73463
+    },
+    {
+      "doc_id": "F0026",
+      "source": "FOMC_Statement_2008-01-30",
+      "published_at": "2008-01-30T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 564
+    },
+    {
+      "doc_id": "F0027",
+      "source": "FOMC_ConfCall_2008-03-10",
+      "published_at": "2008-03-10T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 25228
+    },
+    {
+      "doc_id": "F0028",
+      "source": "FOMC_Statement_2008-03-11",
+      "published_at": "2008-03-11T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 932
+    },
+    {
+      "doc_id": "F0029",
+      "source": "FOMC_Transcript_2008-03-18",
+      "published_at": "2008-03-18T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73440
+    },
+    {
+      "doc_id": "F0030",
+      "source": "FOMC_Statement_2008-03-18",
+      "published_at": "2008-03-18T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 656
+    },
+    {
+      "doc_id": "F0031",
+      "source": "FOMC_Transcript_2008-04-30",
+      "published_at": "2008-04-30T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73283
+    },
+    {
+      "doc_id": "F0032",
+      "source": "FOMC_Statement_2008-04-30",
+      "published_at": "2008-04-30T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 691
+    },
+    {
+      "doc_id": "F0033",
+      "source": "FOMC_Transcript_2008-06-25",
+      "published_at": "2008-06-25T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73530
+    },
+    {
+      "doc_id": "F0034",
+      "source": "FOMC_Statement_2008-06-25",
+      "published_at": "2008-06-25T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 572
+    },
+    {
+      "doc_id": "F0035",
+      "source": "FOMC_ConfCall_2008-07-24",
+      "published_at": "2008-07-24T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 32428
+    },
+    {
+      "doc_id": "F0036",
+      "source": "FOMC_Transcript_2008-08-05",
+      "published_at": "2008-08-05T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73611
+    },
+    {
+      "doc_id": "F0037",
+      "source": "FOMC_Statement_2008-08-05",
+      "published_at": "2008-08-05T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 561
+    },
+    {
+      "doc_id": "F0038",
+      "source": "FOMC_Transcript_2008-09-16",
+      "published_at": "2008-09-16T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 57381
+    },
+    {
+      "doc_id": "F0039",
+      "source": "FOMC_Statement_2008-09-16",
+      "published_at": "2008-09-16T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 512
+    },
+    {
+      "doc_id": "F0040",
+      "source": "FOMC_ConfCall_2008-09-29",
+      "published_at": "2008-09-29T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 10566
+    },
+    {
+      "doc_id": "F0041",
+      "source": "FOMC_ConfCall_2008-10-07",
+      "published_at": "2008-10-07T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 20020
+    },
+    {
+      "doc_id": "F0042",
+      "source": "FOMC_Statement_2008-10-08",
+      "published_at": "2008-10-08T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 972
+    },
+    {
+      "doc_id": "F0043",
+      "source": "FOMC_Transcript_2008-10-29",
+      "published_at": "2008-10-29T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73676
+    },
+    {
+      "doc_id": "F0044",
+      "source": "FOMC_Statement_2008-10-29",
+      "published_at": "2008-10-29T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 661
+    },
+    {
+      "doc_id": "F0045",
+      "source": "FOMC_Transcript_2008-12-16",
+      "published_at": "2008-12-16T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73623
+    },
+    {
+      "doc_id": "F0046",
+      "source": "FOMC_Statement_2008-12-16",
+      "published_at": "2008-12-16T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 902
+    },
+    {
+      "doc_id": "F0047",
+      "source": "FOMC_ConfCall_2009-01-16",
+      "published_at": "2009-01-16T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 43936
+    },
+    {
+      "doc_id": "F0048",
+      "source": "FOMC_Transcript_2009-01-28",
+      "published_at": "2009-01-28T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73343
+    },
+    {
+      "doc_id": "F0049",
+      "source": "FOMC_Statement_2009-01-28",
+      "published_at": "2009-01-28T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 1057
+    },
+    {
+      "doc_id": "F0050",
+      "source": "FOMC_ConfCall_2009-02-07",
+      "published_at": "2009-02-07T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 39500
+    },
+    {
+      "doc_id": "F0051",
+      "source": "FOMC_Transcript_2009-03-18",
+      "published_at": "2009-03-18T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73906
+    },
+    {
+      "doc_id": "F0052",
+      "source": "FOMC_Statement_2009-03-18",
+      "published_at": "2009-03-18T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 917
+    },
+    {
+      "doc_id": "F0053",
+      "source": "FOMC_Transcript_2009-04-29",
+      "published_at": "2009-04-29T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73656
+    },
+    {
+      "doc_id": "F0054",
+      "source": "FOMC_Statement_2009-04-29",
+      "published_at": "2009-04-29T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 930
+    },
+    {
+      "doc_id": "F0055",
+      "source": "FOMC_ConfCall_2009-06-03",
+      "published_at": "2009-06-03T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 14196
+    },
+    {
+      "doc_id": "F0056",
+      "source": "FOMC_Transcript_2009-06-24",
+      "published_at": "2009-06-24T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73909
+    },
+    {
+      "doc_id": "F0057",
+      "source": "FOMC_Statement_2009-06-24",
+      "published_at": "2009-06-24T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 823
+    },
+    {
+      "doc_id": "F0058",
+      "source": "FOMC_Transcript_2009-08-12",
+      "published_at": "2009-08-12T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73209
+    },
+    {
+      "doc_id": "F0059",
+      "source": "FOMC_Statement_2009-08-12",
+      "published_at": "2009-08-12T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 908
+    },
+    {
+      "doc_id": "F0060",
+      "source": "FOMC_Transcript_2009-09-23",
+      "published_at": "2009-09-23T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73875
+    },
+    {
+      "doc_id": "F0061",
+      "source": "FOMC_Statement_2009-09-23",
+      "published_at": "2009-09-23T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 923
+    },
+    {
+      "doc_id": "F0062",
+      "source": "FOMC_Transcript_2009-11-04",
+      "published_at": "2009-11-04T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73567
+    },
+    {
+      "doc_id": "F0063",
+      "source": "FOMC_Statement_2009-11-04",
+      "published_at": "2009-11-04T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 1015
+    },
+    {
+      "doc_id": "F0064",
+      "source": "FOMC_Transcript_2009-12-16",
+      "published_at": "2009-12-16T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73609
+    },
+    {
+      "doc_id": "F0065",
+      "source": "FOMC_Statement_2009-12-16",
+      "published_at": "2009-12-16T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 1236
+    },
+    {
+      "doc_id": "F0066",
+      "source": "FOMC_Transcript_2019-01-30",
+      "published_at": "2019-01-30T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73734
+    },
+    {
+      "doc_id": "F0067",
+      "source": "FOMC_Statement_2019-01-30",
+      "published_at": "2019-01-30T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 771
+    },
+    {
+      "doc_id": "F0068",
+      "source": "FOMC_Transcript_2019-03-20",
+      "published_at": "2019-03-20T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73623
+    },
+    {
+      "doc_id": "F0069",
+      "source": "FOMC_Statement_2019-03-20",
+      "published_at": "2019-03-20T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 801
+    },
+    {
+      "doc_id": "F0070",
+      "source": "FOMC_Transcript_2019-05-01",
+      "published_at": "2019-05-01T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73622
+    },
+    {
+      "doc_id": "F0071",
+      "source": "FOMC_Statement_2019-05-01",
+      "published_at": "2019-05-01T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 748
+    },
+    {
+      "doc_id": "F0072",
+      "source": "FOMC_Transcript_2019-06-19",
+      "published_at": "2019-06-19T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73627
+    },
+    {
+      "doc_id": "F0073",
+      "source": "FOMC_Statement_2019-06-19",
+      "published_at": "2019-06-19T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 824
+    },
+    {
+      "doc_id": "F0074",
+      "source": "FOMC_Transcript_2019-07-31",
+      "published_at": "2019-07-31T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73488
+    },
+    {
+      "doc_id": "F0075",
+      "source": "FOMC_Statement_2019-07-31",
+      "published_at": "2019-07-31T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 915
+    },
+    {
+      "doc_id": "F0076",
+      "source": "FOMC_Transcript_2019-09-18",
+      "published_at": "2019-09-18T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73638
+    },
+    {
+      "doc_id": "F0077",
+      "source": "FOMC_Statement_2019-09-18",
+      "published_at": "2019-09-18T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 883
+    },
+    {
+      "doc_id": "F0078",
+      "source": "FOMC_ConfCall_2019-10-04",
+      "published_at": "2019-10-04T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 48403
+    },
+    {
+      "doc_id": "F0079",
+      "source": "FOMC_Statement_2019-10-11",
+      "published_at": "2019-10-11T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 1588
+    },
+    {
+      "doc_id": "F0080",
+      "source": "FOMC_Transcript_2019-10-30",
+      "published_at": "2019-10-30T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73762
+    },
+    {
+      "doc_id": "F0081",
+      "source": "FOMC_Statement_2019-10-30",
+      "published_at": "2019-10-30T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 811
+    },
+    {
+      "doc_id": "F0082",
+      "source": "FOMC_Transcript_2019-12-11",
+      "published_at": "2019-12-11T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73729
+    },
+    {
+      "doc_id": "F0083",
+      "source": "FOMC_Statement_2019-12-11",
+      "published_at": "2019-12-11T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 747
+    },
+    {
+      "doc_id": "F0084",
+      "source": "FOMC_Transcript_2020-01-29",
+      "published_at": "2020-01-29T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73760
+    },
+    {
+      "doc_id": "F0085",
+      "source": "FOMC_Statement_2020-01-29",
+      "published_at": "2020-01-29T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 749
+    },
+    {
+      "doc_id": "F0086",
+      "source": "FOMC_ConfCall_2020-03-02",
+      "published_at": "2020-03-02T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 12266
+    },
+    {
+      "doc_id": "F0087",
+      "source": "FOMC_Statement_2020-03-03",
+      "published_at": "2020-03-03T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 338
+    },
+    {
+      "doc_id": "F0088",
+      "source": "FOMC_Transcript_2020-03-15",
+      "published_at": "2020-03-15T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 70598
+    },
+    {
+      "doc_id": "F0089",
+      "source": "FOMC_Statement_2020-03-15",
+      "published_at": "2020-03-15T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 1538
+    },
+    {
+      "doc_id": "F0090",
+      "source": "FOMC_Statement_2020-03-19",
+      "published_at": "2020-03-19T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 537
+    },
+    {
+      "doc_id": "F0091",
+      "source": "FOMC_Statement_2020-03-23",
+      "published_at": "2020-03-23T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 1370
+    },
+    {
+      "doc_id": "F0092",
+      "source": "FOMC_Statement_2020-03-31",
+      "published_at": "2020-03-31T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 619
+    },
+    {
+      "doc_id": "F0093",
+      "source": "FOMC_Transcript_2020-04-29",
+      "published_at": "2020-04-29T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73429
+    },
+    {
+      "doc_id": "F0094",
+      "source": "FOMC_Statement_2020-04-29",
+      "published_at": "2020-04-29T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 971
+    },
+    {
+      "doc_id": "F0095",
+      "source": "FOMC_Transcript_2020-06-10",
+      "published_at": "2020-06-10T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73697
+    },
+    {
+      "doc_id": "F0096",
+      "source": "FOMC_Statement_2020-06-10",
+      "published_at": "2020-06-10T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 971
+    },
+    {
+      "doc_id": "F0097",
+      "source": "FOMC_Transcript_2020-07-29",
+      "published_at": "2020-07-29T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73741
+    },
+    {
+      "doc_id": "F0098",
+      "source": "FOMC_Statement_2020-07-29",
+      "published_at": "2020-07-29T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 1014
+    },
+    {
+      "doc_id": "F0099",
+      "source": "FOMC_Statement_2020-08-27",
+      "published_at": "2020-08-27T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 1438
+    },
+    {
+      "doc_id": "F0100",
+      "source": "FOMC_Transcript_2020-09-16",
+      "published_at": "2020-09-16T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73779
+    },
+    {
+      "doc_id": "F0101",
+      "source": "FOMC_Statement_2020-09-16",
+      "published_at": "2020-09-16T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 1203
+    },
+    {
+      "doc_id": "F0102",
+      "source": "FOMC_Transcript_2020-11-05",
+      "published_at": "2020-11-05T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73786
+    },
+    {
+      "doc_id": "F0103",
+      "source": "FOMC_Statement_2020-11-05",
+      "published_at": "2020-11-05T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 1037
+    },
+    {
+      "doc_id": "F0104",
+      "source": "FOMC_Transcript_2020-12-16",
+      "published_at": "2020-12-16T12:00:00Z",
+      "doc_type": "fomc_transcript",
+      "approx_tokens": 73477
+    },
+    {
+      "doc_id": "F0105",
+      "source": "FOMC_Statement_2020-12-16",
+      "published_at": "2020-12-16T18:15:00Z",
+      "doc_type": "fomc_statement",
+      "approx_tokens": 1072
+    }
+  ],
+  "telemetry": [
+    {
+      "batch_id": "batch_01a288e263b8717ba58a3ab0c8526ccb",
+      "tier_label": "~3327k_tokens",
+      "pass_name": "pass1_entities",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 2161790,
+      "cached_tokens": 0,
+      "completion_tokens": 8148,
+      "reasoning_tokens": 6394,
+      "ttft_ms": 49866,
+      "elapsed_ms": 126936
+    },
+    {
+      "batch_id": "batch_01a288e263b8717ba58a3ab0c8526ccb",
+      "tier_label": "~3327k_tokens",
+      "pass_name": "pass2_framing",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 2161774,
+      "cached_tokens": 2161664,
+      "completion_tokens": 8916,
+      "reasoning_tokens": 8057,
+      "ttft_ms": 9247,
+      "elapsed_ms": 114996
+    },
+    {
+      "batch_id": "batch_01a288e263b8717ba58a3ab0c8526ccb",
+      "tier_label": "~3327k_tokens",
+      "pass_name": "pass3_omissions",
+      "model": "subq-savant-1.4",
+      "prompt_tokens": 2162046,
+      "cached_tokens": 2161664,
+      "completion_tokens": 17061,
+      "reasoning_tokens": 15291,
+      "ttft_ms": 8021,
+      "elapsed_ms": 186825
+    }
+  ],
+  "firewall_report": {
+    "batch_id": "batch_01a288e263b8717ba58a3ab0c8526ccb",
+    "accepted_entities": 27,
+    "accepted_mentions": 45,
+    "rejected_mentions": 0,
+    "accepted_frames": 8,
+    "rejected_frame_edges": 0,
+    "accepted_omissions": 8,
+    "rejected_omissions": 12,
+    "rejected_unverified_quotes": 12,
+    "rejected_chronology_violations": 0,
+    "omission_candidates_total": 20,
+    "verified_exact": 8,
+    "verified_normalized": 0,
+    "rejected_audit_log": [
+      {
+        "kind": "omission_quote",
+        "doc_id": "F0005",
+        "secondary_doc_id": "F0006",
+        "claim": "The transcript flags subprime losses still working through the system at a delicate moment.",
+        "quote": "I think that we are at a delicate moment. The losses in subprime are still working their way through the system.",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "F0009",
+        "secondary_doc_id": "F0010",
+        "claim": "The transcript warns that dealers may interpret policy as a reaction to financial markets rather than real data.",
+        "quote": "I think it’s important that the statement be read in the context of our reaction to incoming real data",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "F0015",
+        "secondary_doc_id": "F0016",
+        "claim": "The transcript raises a non-negligible risk of a messy adjustment feeding back on confidence, wealth and spending.",
+        "quote": "a non-negligible chance of a prolonged and very messy adjustment period that would feed back substantially on confidence, wealth, and spending",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "F0025",
+        "secondary_doc_id": "F0026",
+        "claim": "The transcript describes a gradual, non-V-shaped recovery rather than the statement’s more generic activity outlook.",
+        "quote": "I think the odds are that we will not have a V-shaped recovery. It will be much more gradual than that.",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "F0029",
+        "secondary_doc_id": "F0030",
+        "claim": "The transcript attaches roughly a 50 percent probability to an NBER recession this year.",
+        "quote": "You don’t like to use the R word, but the probability of recession is, I think, nearing 50 percent",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "F0082",
+        "secondary_doc_id": "F0083",
+        "claim": "The transcript reveals the Chair’s caution about fine-tuning, which is absent from the public statement.",
+        "quote": "This may come as a surprise to some of you, but I am not a fine-tuner.",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "F0093",
+        "secondary_doc_id": "F0094",
+        "claim": "The transcript records concerns about leveraged firms shedding employees and pushing unemployment above the natural rate.",
+        "quote": "I fear that we will observe these leveraged firms shedding employees more quickly, pushing the unemployment rate noticeably above the natural rate.",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "F0003",
+        "secondary_doc_id": "F0010",
+        "claim": "The transcript describes the crisis as entering a dangerous phase with intermediaries pulling back sharply; the later statement does not carry that warning.",
+        "quote": "we may have entered a new, dangerous phase of the crisis. Major financial intermediaries are pulling back more sharply",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "F0008",
+        "secondary_doc_id": "F0010",
+        "claim": "The transcript reports financial markets becoming more resilient to bad news; the later statement instead emphasizes volatile financial conditions.",
+        "quote": "Financial markets have become more resilient to bad news in recent weeks.",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "F0013",
+        "secondary_doc_id": "F0016",
+        "claim": "The transcript warns that price discovery in the markets will take many more weeks.",
+        "quote": "The process of achieving some price discovery in these markets, however, will likely take many more weeks.",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "F0019",
+        "secondary_doc_id": "F0024",
+        "claim": "The transcript identifies the shallowness of the non-investment-grade market as the underlying problem.",
+        "quote": "The underlying problem is that the depth of the market for non-investment-grade rated loans and debt—excluding CDO and CLO demand—is far shallower than the market for investment-grade products.",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      },
+      {
+        "kind": "omission_quote",
+        "doc_id": "F0031",
+        "secondary_doc_id": "F0034",
+        "claim": "The transcript warns of an uncomfortably high chance of a severe recession; the later statement does not reflect that severity.",
+        "quote": "the possibility that we could have a severe recession is uncomfortably high, and I find the prospect pretty scary",
+        "reason": "primary_quote failed Tier 1 (Exact) and Tier 2 (NormalizedExact) checks"
+      }
+    ]
+  },
+  "pass1": {
+    "entities": [
+      {
+        "canonical_name": "Jerome H. Powell",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "John C. Williams",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Lael Brainard",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Richard H. Clarida",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Randal K. Quarles",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "James Bullard",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Charles L. Evans",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Esther L. George",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Eric S. Rosengren",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Neel Kashkari",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Loretta J. Mester",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Thomas Laubach",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Lorie K. Logan",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Ben S. Bernanke",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Donald L. Kohn",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Timothy F. Geithner",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Janet L. Yellen",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "William C. Dudley",
+        "entity_type": "person",
+        "aliases": []
+      },
+      {
+        "canonical_name": "Federal Open Market Committee",
+        "entity_type": "org",
+        "aliases": [
+          "FOMC"
+        ]
+      },
+      {
+        "canonical_name": "Board of Governors of the Federal Reserve System",
+        "entity_type": "org",
+        "aliases": [
+          "Board"
+        ]
+      },
+      {
+        "canonical_name": "Federal Reserve Bank of New York",
+        "entity_type": "org",
+        "aliases": [
+          "New York Fed"
+        ]
+      },
+      {
+        "canonical_name": "European Central Bank",
+        "entity_type": "org",
+        "aliases": [
+          "ECB"
+        ]
+      },
+      {
+        "canonical_name": "Bank of Japan",
+        "entity_type": "org",
+        "aliases": [
+          "BOJ"
+        ]
+      },
+      {
+        "canonical_name": "Bank of England",
+        "entity_type": "org",
+        "aliases": [
+          "BOE"
+        ]
+      },
+      {
+        "canonical_name": "U.S. Department of the Treasury",
+        "entity_type": "org",
+        "aliases": [
+          "Treasury"
+        ]
+      },
+      {
+        "canonical_name": "Term Auction Facility",
+        "entity_type": "org",
+        "aliases": [
+          "TAF"
+        ]
+      },
+      {
+        "canonical_name": "Commercial Paper Funding Facility",
+        "entity_type": "org",
+        "aliases": [
+          "CPFF"
+        ]
+      }
+    ],
+    "mentions": [
+      {
+        "doc_id": "F0066",
+        "canonical_name": "Jerome H. Powell",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "Jerome H. Powell",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "F0066",
+        "canonical_name": "John C. Williams",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "John C. Williams",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "F0066",
+        "canonical_name": "Lael Brainard",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "Lael Brainard",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "F0066",
+        "canonical_name": "Richard H. Clarida",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "Richard H. Clarida",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "F0066",
+        "canonical_name": "Randal K. Quarles",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "Randal K. Quarles",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "F0066",
+        "canonical_name": "James Bullard",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "James Bullard",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0066",
+        "canonical_name": "Charles L. Evans",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "Charles L. Evans",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0066",
+        "canonical_name": "Esther L. George",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "Esther L. George",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0066",
+        "canonical_name": "Eric S. Rosengren",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "Eric S. Rosengren",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0076",
+        "canonical_name": "Neel Kashkari",
+        "confidence": 0.96
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "Neel Kashkari",
+        "confidence": 0.96
+      },
+      {
+        "doc_id": "F0066",
+        "canonical_name": "Loretta J. Mester",
+        "confidence": 0.96
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "Loretta J. Mester",
+        "confidence": 0.96
+      },
+      {
+        "doc_id": "F0100",
+        "canonical_name": "Thomas Laubach",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "F0102",
+        "canonical_name": "Lorie K. Logan",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "Lorie K. Logan",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0001",
+        "canonical_name": "Ben S. Bernanke",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "F0003",
+        "canonical_name": "Ben S. Bernanke",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "F0001",
+        "canonical_name": "Donald L. Kohn",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0008",
+        "canonical_name": "Donald L. Kohn",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0001",
+        "canonical_name": "Timothy F. Geithner",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0008",
+        "canonical_name": "Timothy F. Geithner",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0001",
+        "canonical_name": "Janet L. Yellen",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0003",
+        "canonical_name": "Janet L. Yellen",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0001",
+        "canonical_name": "William C. Dudley",
+        "confidence": 0.96
+      },
+      {
+        "doc_id": "F0003",
+        "canonical_name": "William C. Dudley",
+        "confidence": 0.96
+      },
+      {
+        "doc_id": "F0066",
+        "canonical_name": "Federal Open Market Committee",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "Federal Open Market Committee",
+        "confidence": 0.99
+      },
+      {
+        "doc_id": "F0066",
+        "canonical_name": "Board of Governors of the Federal Reserve System",
+        "confidence": 0.98
+      },
+      {
+        "doc_id": "F0102",
+        "canonical_name": "Federal Reserve Bank of New York",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "European Central Bank",
+        "confidence": 0.96
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "Bank of Japan",
+        "confidence": 0.96
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "Bank of England",
+        "confidence": 0.96
+      },
+      {
+        "doc_id": "F0104",
+        "canonical_name": "U.S. Department of the Treasury",
+        "confidence": 0.97
+      },
+      {
+        "doc_id": "F0080",
+        "canonical_name": "Term Auction Facility",
+        "confidence": 0.94
+      },
+      {
+        "doc_id": "F0102",
+        "canonical_name": "Commercial Paper Funding Facility",
+        "confidence": 0.94
+      }
+    ]
+  },
+  "pass2": {
+    "frames": [
+      {
+        "label": "subprime sector risk -> systemic contagion risk",
+        "signature_terms": [
+          "could broaden",
+          "self-reinforcing",
+          "damaging the macroeconomy",
+          "credit conditions tighter",
+          "liquidity"
+        ],
+        "first_seen_at": "2007-08-07T12:00:00Z",
+        "propagating_doc_ids": [
+          "F0009",
+          "F0010",
+          "F0011",
+          "F0013",
+          "F0014",
+          "F0015",
+          "F0016"
+        ]
+      },
+      {
+        "label": "term-funding/FX-swap/ABCP strain -> generalized money-market stress",
+        "signature_terms": [
+          "term funding pressures",
+          "foreign exchange swap market",
+          "asset-backed commercial paper",
+          "money markets",
+          "dollar funding"
+        ],
+        "first_seen_at": "2007-12-06T12:00:00Z",
+        "propagating_doc_ids": [
+          "F0019",
+          "F0022",
+          "F0023",
+          "F0027",
+          "F0038",
+          "F0040",
+          "F0041"
+        ]
+      },
+      {
+        "label": "conventional rate policy -> zero lower bound and LSAP regime",
+        "signature_terms": [
+          "zero lower bound",
+          "target range of 0 to 1/4 percent",
+          "large-scale asset purchases",
+          "balance sheet tools",
+          "quantitative easing"
+        ],
+        "first_seen_at": "2008-12-16T12:00:00Z",
+        "propagating_doc_ids": [
+          "F0045",
+          "F0046",
+          "F0047",
+          "F0048",
+          "F0049",
+          "F0050",
+          "F0051",
+          "F0052"
+        ]
+      },
+      {
+        "label": "inflation-vigilance framing -> below-target/deflation-risk framing",
+        "signature_terms": [
+          "inflation could persist for a time below rates",
+          "deflation",
+          "subdued inflation",
+          "inflation expectations"
+        ],
+        "first_seen_at": "2009-01-28T18:15:00Z",
+        "propagating_doc_ids": [
+          "F0049",
+          "F0050",
+          "F0052",
+          "F0054",
+          "F0056",
+          "F0057"
+        ]
+      },
+      {
+        "label": "balance-sheet use as market liquidity -> macro QE stimulus",
+        "signature_terms": [
+          "promote economic recovery",
+          "purchase up to $300 billion",
+          "agency mortgage-backed securities",
+          "quantitative easing",
+          "accommodation"
+        ],
+        "first_seen_at": "2009-03-18T18:15:00Z",
+        "propagating_doc_ids": [
+          "F0052",
+          "F0053",
+          "F0054",
+          "F0055",
+          "F0056",
+          "F0057",
+          "F0058"
+        ]
+      },
+      {
+        "label": "balance-sheet expansion framed as technical reserve management, not QE",
+        "signature_terms": [
+          "technical measures",
+          "do not represent a change in the stance of monetary policy",
+          "reserve management purchases",
+          "Treasury bills",
+          "ample reserves"
+        ],
+        "first_seen_at": "2019-10-04T12:00:00Z",
+        "propagating_doc_ids": [
+          "F0078",
+          "F0079",
+          "F0080",
+          "F0081",
+          "F0082",
+          "F0083"
+        ]
+      },
+      {
+        "label": "coronavirus response: rate cut -> market-functioning, solvency, and financial-stability response",
+        "signature_terms": [
+          "coronavirus",
+          "market functioning",
+          "solvency",
+          "financial stability",
+          "13(3) facilities",
+          "fiscal support"
+        ],
+        "first_seen_at": "2020-03-02T12:00:00Z",
+        "propagating_doc_ids": [
+          "F0086",
+          "F0087",
+          "F0088",
+          "F0089",
+          "F0090",
+          "F0091",
+          "F0092",
+          "F0093",
+          "F0094"
+        ]
+      },
+      {
+        "label": "formal adoption of flexible average inflation targeting and employment 'shortfalls'",
+        "signature_terms": [
+          "averages 2 percent over time",
+          "moderately above 2 percent",
+          "shortfalls of employment",
+          "broad-based and inclusive",
+          "symmetric 2 percent"
+        ],
+        "first_seen_at": "2020-07-28T12:00:00Z",
+        "propagating_doc_ids": [
+          "F0097",
+          "F0099",
+          "F0100",
+          "F0101",
+          "F0102",
+          "F0103",
+          "F0104",
+          "F0105"
+        ]
+      }
+    ]
+  },
+  "pass3": {
+    "omissions": [
+      {
+        "outlet_doc_id": "F0012",
+        "primary_source_doc_id": "F0011",
+        "omitted_fact": "The transcript names funding concerns at two large U.S. financial entities.",
+        "primary_quote": "there are concerns about funding issues for two large U.S. financial entities",
+        "verification_tier": "exact",
+        "context_before": "o, firmer than the target— although it did go out on the softer side at the end of the day at 4.75 to 5 percent.\n\nIn terms of the markets, there are two broad sets of issues. One,",
+        "context_after": ". Washington Mutual and Countrywide have both made statements in their 10(q) filings that unnerved the market a little, Washington Mutual saying that they’re having some trouble in"
+      },
+      {
+        "outlet_doc_id": "F0077",
+        "primary_source_doc_id": "F0076",
+        "omitted_fact": "The transcript records severe money-market volatility, reserves falling $110 billion, and tax/settlement pressures.",
+        "primary_quote": "Money markets were highly volatile yesterday. This continued into this morning. Since last Thursday, corporate tax inflows to the TGA and midmonth Treasury settlement resulted in reserves declining $110 billion.",
+        "verification_tier": "exact",
+        "context_before": "ase bring us up to date on developments in the past few days and today. Thanks.\n\nMS. LOGAN.1 Thank you, Chair. I’ll be referring to the “Statement Regarding Repurchase Operation.”",
+        "context_after": "These resulted in deposit outflows from banks and withdrawals from money funds, while at the same time Treasury settlement increased dealers’ needs for funding in repo markets.\n\nA"
+      },
+      {
+        "outlet_doc_id": "F0105",
+        "primary_source_doc_id": "F0104",
+        "omitted_fact": "The transcript expresses concern that inflation risks remain weighted to the downside.",
+        "primary_quote": "the risks to inflation seem to me to remain weighted to the downside",
+        "verification_tier": "exact",
+        "context_before": "P and employment as balanced. The vaccines substantially reduce the negative tail risks. I also see December 15–16, 2020\n\nsignificant upside potential in the medium term. However,",
+        "context_after": ". With regard to tomorrow’s policy discussion, over the past nine months, we have reacted vigorously and effectively to the COVID crisis. Our aggressive and sustained actions have"
+      },
+      {
+        "outlet_doc_id": "F0024",
+        "primary_source_doc_id": "F0022",
+        "omitted_fact": "The transcript puts at least a 50 percent probability on an NBER recession that year.",
+        "primary_quote": "I do think the risks are at least 50 percent at this point that we will see an NBER recession this year.",
+        "verification_tier": "exact",
+        "context_before": "once a stall speed is reached, for the economy to slow quite considerably. Again, like David, I don’t know if we’re there yet.\n\nObviously, ex ante it’s extremely hard to tell, but",
+        "context_after": "Now, as I said, the concern I have is not just a slowdown but the possibility that it might become a much nastier episode. The main mechanism I have in mind—there are several poss"
+      },
+      {
+        "outlet_doc_id": "F0044",
+        "primary_source_doc_id": "F0041",
+        "omitted_fact": "The transcript reports that virtually all markets, especially credit markets, were not functioning or in extreme stress.",
+        "primary_quote": "Virtually all the markets—particularly the credit markets—are not functioning or are in extreme stress.",
+        "verification_tier": "exact",
+        "context_before": "e brief. It’s more than obvious that we have an extraordinary situation. It is not a single market. It’s not like the 1987 stock market crash or the 1970 commercial paper crisis.",
+        "context_after": "It’s really an extraordinary situation, and I think everyone can agree that it’s creating enormous risks for the global economy. What to do about it? The exchange we just had sugg"
+      },
+      {
+        "outlet_doc_id": "F0067",
+        "primary_source_doc_id": "F0064",
+        "omitted_fact": "The transcript describes walking on eggshells amid delicate issues of confidence, a warning absent from the later statement.",
+        "primary_quote": "I do feel we are, in some sense, walking on eggshells, because there are so many delicate issues of confidence",
+        "verification_tier": "exact",
+        "context_before": "the financial markets. Likewise, the surveys of forecasters and households are also fairly benign. So all of those th ings, I think, are moderately encouraging.\n\nThat being said,",
+        "context_after": "in financial institutions, in our fiscal position, in the Fed’s policies and exit strategy, that there just seems to be a greater and pervasive sense of instability and risk, give"
+      },
+      {
+        "outlet_doc_id": "F0081",
+        "primary_source_doc_id": "F0078",
+        "omitted_fact": "The transcript flags likely market sentiment that the Desk is behind the curve before any public announcement.",
+        "primary_quote": "I suspect there will be, well before that, a lot of sentiment, like, “Where are they?”",
+        "verification_tier": "exact",
+        "context_before": "r at the end of October. Second, as John pointed out, right now we’re right where we need to be with markets. If we don’t do anything for three and a half weeks—25 days or 26 days—",
+        "context_after": "So pretty soon we’ll be “behind the curve.” The third thing October 4, 2019\n\nis maybe a little less significant. That is, we can start purchases once we announce this, so we can g"
+      },
+      {
+        "outlet_doc_id": "F0089",
+        "primary_source_doc_id": "F0086",
+        "omitted_fact": "The transcript expresses hope that the expansion can continue and not end because of the virus; the later statement emphasizes downside risks instead.",
+        "primary_quote": "There’s a good chance that this expansion, in my view, can continue and not end as a result of the virus.",
+        "verification_tier": "exact",
+        "context_before": "sses. And with the economy facing, in addition to a supply shock, the possibility of a large demand shock, our tools will provide meaningful support to the economy at a key time.",
+        "context_after": "And I think our obligation is to do what we can to increase the chances of that. So I’m pleased to say that this proposal seems to have broad support, and I’d be glad to hear any"
+      }
+    ]
+  }
+}

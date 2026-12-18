@@ -489,11 +489,10 @@
   </div>
   <div class="controls">
     <button class="btn active" id="tabSec4m" type="button">SVB SEC Audit (2.75M)</button>
+    <button class="btn" id="tabFomc4m" type="button">Fed FOMC Audit (2.16M)</button>
     <button class="btn" id="tabDiff4m" type="button">3.48M Edition Diff</button>
-    <button class="btn" id="tabPress4m" type="button">3.42M Press vs Primary</button>
     <button class="btn" id="tabEty4m" type="button">3.74M Polyglot Etymology</button>
     <button class="btn" id="tabHist" type="button">2.35M Archive (+RAG)</button>
-    <button class="btn" id="tabLive" type="button">Live Dec 2026</button>
     <label class="btn" for="fileInput">Load JSON...</label>
     <input type="file" id="fileInput" accept=".json" />
   </div>
@@ -564,7 +563,13 @@ function render(data) {
   }
 
   const frames = [...(data.pass2?.frames || [])].sort((a, b) => (a.first_seen_at || "").localeCompare(b.first_seen_at || ""));
-  const omissions = data.pass3?.omissions || [];
+  const omissions = [...(data.pass3?.omissions || [])].sort((a, b) => {
+    const sa = (docPos(a.outlet_doc_id) !== null && docPos(a.primary_source_doc_id) !== null)
+      ? Math.abs(docPos(a.outlet_doc_id) - docPos(a.primary_source_doc_id)) : 0;
+    const sb = (docPos(b.outlet_doc_id) !== null && docPos(b.primary_source_doc_id) !== null)
+      ? Math.abs(docPos(b.outlet_doc_id) - docPos(b.primary_source_doc_id)) : 0;
+    return sb - sa;
+  });
   const entities = data.pass1?.entities || [];
   const mentions = data.pass1?.mentions || [];
 
@@ -631,7 +636,7 @@ function render(data) {
           ${auditLog.map(item => `
             <div class="audit-card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-                <span class="badge red">${esc(item.kind)}</span>
+                <span class="badge ${item.kind === "omission_chronology" ? "amber" : "red"}">${esc(item.kind === "omission_chronology" ? "CHRONOLOGY BLOCKED" : item.kind)}</span>
                 <span class="mono" style="font-size:12px;color:var(--sand);">${esc(item.doc_id)}${item.secondary_doc_id ? ` ← ${esc(item.secondary_doc_id)}` : ""}</span>
               </div>
               <div style="font-size:14px;font-weight:600;color:var(--text);">${esc(item.claim)}</div>
@@ -685,13 +690,16 @@ function render(data) {
             ? `${ctxBefore ? `…${esc(ctxBefore)} ` : ""}<mark class="quote-hl">${esc(o.primary_quote)}</mark>${ctxAfter ? ` ${esc(ctxAfter)}…` : ""}`
             : `<mark class="quote-hl">${esc(o.primary_quote)}</mark>`;
 
+          const dateA = metaA?.published_at ? String(metaA.published_at).slice(0, 10) : "";
+          const dateB = metaB?.published_at ? String(metaB.published_at).slice(0, 10) : "";
+
           return `
             <article class="om-card">
               <div class="om-head">
                 <div class="om-pair">
-                  <span class="chip outlet">Outlet: <b>${esc(o.outlet_doc_id)}</b>${metaA ? ` (${esc(metaA.source)})` : ""}</span>
-                  <span class="c-accent">vs.</span>
-                  <span class="chip primary">Primary: <b>${esc(o.primary_source_doc_id)}</b>${metaB ? ` (${esc(metaB.source)})` : ""}</span>
+                  <span class="chip primary">Primary: <b>${esc(o.primary_source_doc_id)}</b>${metaB ? ` (${esc(metaB.source)}${dateB ? ` · ${esc(dateB)}` : ""})` : ""}</span>
+                  <span class="c-accent">→</span>
+                  <span class="chip outlet">Outlet: <b>${esc(o.outlet_doc_id)}</b>${metaA ? ` (${esc(metaA.source)}${dateA ? ` · ${esc(dateA)}` : ""})` : ""}</span>
                 </div>
                 <div class="om-badges">
                   ${spanBadge}
@@ -863,12 +871,11 @@ fileInput.addEventListener("change", e => {
 });
 
 const tabSec4m = document.getElementById("tabSec4m");
+const tabFomc4m = document.getElementById("tabFomc4m");
 const tabDiff4m = document.getElementById("tabDiff4m");
-const tabPress4m = document.getElementById("tabPress4m");
 const tabEty4m = document.getElementById("tabEty4m");
 const tabHist = document.getElementById("tabHist");
-const tabLive = document.getElementById("tabLive");
-const allTabs = [tabSec4m, tabDiff4m, tabPress4m, tabEty4m, tabHist, tabLive];
+const allTabs = [tabSec4m, tabFomc4m, tabDiff4m, tabEty4m, tabHist];
 
 function loadBundle(url, activeBtn) {
   allTabs.forEach(b => b.classList.remove("active"));
@@ -882,11 +889,10 @@ function loadBundle(url, activeBtn) {
 }
 
 tabSec4m.addEventListener("click", () => loadBundle("./sec_disclosure_3_6m_bundle.json", tabSec4m));
+tabFomc4m.addEventListener("click", () => loadBundle("./fomc_statement_3_4m_bundle.json", tabFomc4m));
 tabDiff4m.addEventListener("click", () => loadBundle("./edition_diff_3_7m_bundle.json", tabDiff4m));
-tabPress4m.addEventListener("click", () => loadBundle("./press_vs_primary_3_4m_bundle.json", tabPress4m));
 tabEty4m.addEventListener("click", () => loadBundle("./polyglot_3_6m_bundle.json", tabEty4m));
 tabHist.addEventListener("click", () => loadBundle("./demo_bundle.json", tabHist));
-tabLive.addEventListener("click", () => loadBundle("./live_dec2026_bundle.json", tabLive));
 
 loadBundle("./sec_disclosure_3_6m_bundle.json", tabSec4m);
 </script>

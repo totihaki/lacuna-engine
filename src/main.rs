@@ -1,7 +1,9 @@
 use chrono::Utc;
 use clap::{Parser, Subcommand};
 use lacuna_engine::batcher::SmartBatcher;
-use lacuna_engine::firewall::{CitationFirewall, validate_against_manifest};
+use lacuna_engine::firewall::{
+    parse_comparable_date, validate_against_manifest_with_options, CitationFirewall,
+};
 use lacuna_engine::models::{DemoBundle, DocSummary, LockedDossier};
 use lacuna_engine::savant::{PassTelemetry, SavantClient};
 use lacuna_engine::showcases::{all_showcases, get_showcase, ShowcaseEngine};
@@ -79,9 +81,15 @@ enum Commands {
             default_value = "- British Crown / Privy Council (org)\n- Dutch Republic / States General (org)\n- East India Company (org)\n- Parliament of Great Britain (org)"
         )]
         glossary: String,
+        /// Enforce causal chronology (reject omissions where outlet predates primary source)
+        #[arg(long, default_value_t = true)]
+        enforce_chronology: bool,
+        /// Allow anachronistic / bidirectional comparisons (disables causal chronology gate)
+        #[arg(long)]
+        allow_anachronistic: bool,
     },
 
-    /// List or execute one of the Core Showcase Engines (sec-disclosure-audit, edition-diff, press-vs-primary, polyglot-etymology)
+    /// List or execute one of the Core Showcase Engines (sec-disclosure-audit, fomc-statement-audit, edition-diff, polyglot-etymology)
     Showcase {
         /// List available showcase engines and exit
         #[arg(long)]
@@ -115,6 +123,9 @@ enum Commands {
         surreal_user: Option<String>,
         #[arg(long)]
         surreal_pass: Option<String>,
+        /// Override showcase default to allow anachronistic / bidirectional comparisons
+        #[arg(long)]
+        allow_anachronistic: bool,
     },
 
     /// Run full SurrealDB SmartBatcher -> Savant 3-Pass -> CitationFirewall pipeline
@@ -149,7 +160,12 @@ fn default_doc_type() -> String {
 
 fn load_api_key() -> Result<String, Box<dyn std::error::Error>> {
     let _ = dotenvy::dotenv();
-    if std::env::var("SUBQ_API_KEY").is_err() {
+    if std::env::var("SUBQ_API_KEY").is_err()
+        && matches!(
+            std::env::var("LACUNA_ALLOW_PARENT_ENV").as_deref(),
+            Ok("1") | Ok("true")
+        )
+    {
         let _ = dotenvy::from_path("../.env");
     }
     Ok(std::env::var("SUBQ_API_KEY")?)
@@ -182,6 +198,7 @@ struct CorpusPipelineConfig {
     db_name: String,
     surreal_user: Option<String>,
     surreal_pass: Option<String>,
+    enforce_chronology: bool,
     prompts: (String, String, String),
 }
 
@@ -202,8 +219,10 @@ async fn execute_corpus_pipeline(
     }
 
     records.sort_by(|a, b| {
-        a.published_at
-            .cmp(&b.published_at)
+        let da = parse_comparable_date(&a.published_at);
+        let db = parse_comparable_date(&b.published_at);
+        da.cmp(&db)
+            .then_with(|| a.published_at.cmp(&b.published_at))
             .then_with(|| a.doc_id.cmp(&b.doc_id))
     });
 
@@ -212,6 +231,7 @@ async fn execute_corpus_pipeline(
     let mut prefix = String::with_capacity(max_chars.min(16 * 1024 * 1024));
     let mut valid_doc_ids = HashSet::new();
     let mut doc_bodies = HashMap::new();
+    let mut doc_dates = HashMap::new();
     let mut doc_summaries = Vec::new();
     let mut total_chars = 0usize;
 
@@ -230,6 +250,7 @@ async fn execute_corpus_pipeline(
             break;
         }
         doc_bodies.insert(rec.doc_id.clone(), body_clean.to_string());
+        doc_dates.insert(rec.doc_id.clone(), rec.published_at.clone());
         prefix.push_str(&header);
         prefix.push_str(body_clean);
         prefix.push_str("\n\n");
@@ -266,6 +287,7 @@ async fn execute_corpus_pipeline(
         serialized_prefix: prefix,
         valid_doc_ids,
         doc_bodies,
+        doc_dates,
     };
 
     let savant = SavantClient::new(api_key)?.with_max_tokens(49_152);
@@ -274,11 +296,12 @@ async fn execute_corpus_pipeline(
         .await?;
     append_telemetry(&cfg.log_file, &bundle.telemetry)?;
 
-    let validated = validate_against_manifest(
+    let validated = validate_against_manifest_with_options(
         &dossier,
         bundle.pass1.clone(),
         bundle.pass2.clone(),
         bundle.pass3.clone(),
+        cfg.enforce_chronology,
     );
     let mut firewall_report = validated.report.clone();
 
@@ -498,6 +521,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 serialized_prefix: prefix,
                 valid_doc_ids,
                 doc_bodies,
+                doc_dates: HashMap::new(),
             };
 
             let savant = SavantClient::new(api_key)?.with_max_tokens(24_576);
@@ -534,6 +558,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             surreal_user,
             surreal_pass,
             glossary,
+            enforce_chronology,
+            allow_anachronistic,
         } => {
             let p1 = format!(
                 "TASK: PASS 1 — GLOBAL ENTITY & COREFERENCE RESOLUTION.\n\
@@ -565,6 +591,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 db_name,
                 surreal_user,
                 surreal_pass,
+                enforce_chronology: enforce_chronology && !allow_anachronistic,
                 prompts: (p1, p2, p3),
             })
             .await?;
@@ -583,6 +610,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             db: db_override,
             surreal_user,
             surreal_pass,
+            allow_anachronistic,
         } => {
             if list || engine.is_none() {
                 println!("Available Showcase Engines (built on lacuna-engine Core Engine):");
@@ -608,6 +636,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 db_name: db_override.unwrap_or_else(|| spec.default_db.to_string()),
                 surreal_user,
                 surreal_pass,
+                enforce_chronology: spec.enforce_chronology && !allow_anachronistic,
                 prompts: (
                     spec.pass1_prompt.to_string(),
                     spec.pass2_prompt.to_string(),
